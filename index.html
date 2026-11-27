@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CANON — Career Tiers</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Poppins:wght@700&display=swap">
+<style>
+/* VOICE   quiet private ledger, calm and exact (CANON / PHATTRA family)
+   IDEA    a recruiter's shelf: companies are covers; the funnel is a row of shelves read left → right
+   PICTURE five shelves of logos ringed by chance-of-hire colour; the company shelf waits below to be pulled up
+   COLOUR  ink on white, stone bands, terracotta for tier S; four hire-chance rings that differ in lightness too
+   TYPE    Jost light + LINE Seed Sans TH; LAYOUT header, filter bar, funnel, dock, sheet from the right */
+@font-face{font-family:'LINE Seed Sans TH';src:url(fonts/LINESeedSansTH-Rg.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#181716);--stone:light-dark(#f6f5f4,#23211f);--ink:light-dark(#141414,#edebe8);
+ --muted:light-dark(#6b6b6b,#a4a098);--line:light-dark(#e7e6e4,#363330);--accent:light-dark(#8a4f2c,#cb7b4d);
+ --btn:light-dark(#171717,#edebe8);--onbtn:light-dark(#fff,#181716);
+ --c1:light-dark(#23794a,#5cc28a);--c2:light-dark(#2563a8,#6aa6e8);--c3:light-dark(#c9851a,#e6b04f);--c4:light-dark(#b23b2f,#e07a6e);
+ --f:"Jost","LINE Seed Sans TH",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f);display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+header{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mark{font-weight:300;letter-spacing:.4em;font-size:18px;line-height:1}
+.sub{display:flex;flex-direction:column;line-height:1.3;font-size:12px;color:var(--muted)}.sub b{font-weight:400;color:var(--ink)}
+.sp{flex:1}
+.seg{display:flex}.seg button+button{border-left:0}
+.tools{display:flex;gap:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:0;cursor:pointer;min-height:34px;padding:0 12px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+:is(button,input,select,textarea):focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.btnlike{display:inline-flex;align-items:center;border:1px solid var(--line);min-height:34px;padding:0 12px;font-size:12.5px;cursor:pointer}.btnlike:hover{border-color:var(--ink)}
+button.on,button.pri{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:7px 9px;font-size:16px;width:100%}
+textarea{resize:vertical;line-height:1.55}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+#fb{flex:none;display:flex;align-items:center;gap:6px;padding:6px 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;font-size:12px;color:var(--muted);min-height:41px}
+#fb::-webkit-scrollbar{display:none}
+#fb>*{flex:none;white-space:nowrap}
+#fb button{min-height:28px;padding:0 10px;font-size:12px}
+#fb b{font-weight:400;color:var(--ink)}
+#fb .div{width:1px;height:18px;background:var(--line);margin:0 4px}
+#fb input{width:170px;font-size:14px;padding:3px 8px;min-height:28px}
+.sortc{display:inline-flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted)}.sortc select{width:auto;border:0;background:none;padding:2px 18px 2px 2px;font-size:12px;color:var(--ink);min-height:0;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 8px) 55%,calc(100% - 4px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.lg-key{display:inline-flex;align-items:center;gap:5px}.lg-key i{width:7px;height:7px;border-radius:50%;background:var(--k);display:inline-block}
+#view{flex:1;min-height:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+/* logo tile */
+.tl{width:58px;position:relative;cursor:pointer;background:none;border:0;padding:0;min-height:0;text-align:left;letter-spacing:0;white-space:normal;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lg{width:100%;aspect-ratio:1;background:#fff;outline:1px solid var(--line);outline-offset:-1px;display:grid;place-items:center;overflow:hidden}
+.lg img{width:76%;height:76%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.lg.mono{background:var(--stone);font-weight:300;font-size:17px;letter-spacing:.04em;color:var(--ink)}
+.tl.ring{--dot:7px}.tl.ring::before{content:"";position:absolute;top:4px;right:4px;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--k,var(--line));box-shadow:0 0 0 2px #fff;z-index:1;pointer-events:none}
+.hero .tl.ring{--dot:10px}.hero .tl.ring::before{top:7px;right:7px}
+.tl .cap{text-align:center;font-size:9.5px;line-height:1.2;margin-top:3px;height:2.4em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--ink)}
+.tl .no{position:absolute;top:0;left:0;background:var(--bg);font-size:9px;line-height:1;padding:2px 3px;min-width:15px;text-align:center;outline:1px solid var(--line);color:var(--ink)}
+.tl .no.s{background:var(--accent);color:#fff;outline-color:var(--accent)}
+.tl .op{position:absolute;top:0;right:0;background:var(--btn);color:var(--onbtn);font-size:9px;line-height:1;padding:2px 4px}
+.tl .st{position:absolute;bottom:calc(2.4em + 8px);right:3px;font-size:8.5px;line-height:1;padding:2px 3px;background:var(--btn);color:var(--onbtn)}
+.tl:hover .lg{filter:brightness(.97)}
+.tl.sel .lg{outline:2px solid var(--accent);outline-offset:-2px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tl.sel::after{content:'✓';position:absolute;top:2px;right:3px;width:16px;height:16px;background:var(--accent);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.tl.dim{opacity:.18}
+.tl.busy .lg{outline:2px dashed var(--muted);outline-offset:-2px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.tl.ph{opacity:.25}
+/* funnel */
+.fun{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,1.6fr) repeat(4,minmax(160px,1fr));overflow-x:auto}
+.col{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.col:last-child{border-right:0}
+.ch{display:flex;align-items:baseline;gap:8px;padding:9px 12px 7px;background:var(--stone);border-bottom:1px solid var(--line);flex:none}
+.ch b{font-weight:400;font-size:15px}.ch span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch i{font-style:normal;margin-left:auto;font-size:12px;color:var(--muted)}
+.col[data-s=radar] .ch b{color:var(--accent)}
+.zone{flex:1;overflow-y:auto;padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px 6px;overscroll-behavior:contain}
+.zone .tl{width:46px}.zone .tl .lg.mono{font-size:14px}.zone .tl .cap{font-size:9px}.zone .tl.ring{--dot:6px}.zone .tl.ring::before{top:3px;right:3px}
+.zone.hot,.tz.hot{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.empty{color:var(--muted);font-size:12px;line-height:1.5;width:100%}
+/* dock */
+.dock{flex:none;border-top:1px solid var(--ink);display:flex;flex-direction:column;max-height:38vh;min-height:0;background:var(--bg)}
+.dock.min .dz{display:none}
+.dock.sized{max-height:none}.dock.sized .dz{flex:1;min-height:0}
+.dgrip{height:9px;margin-top:-5px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;touch-action:none;position:relative;z-index:2}
+.dgrip::after{content:"";width:36px;height:3px;border-radius:2px;background:var(--line);transition:background .15s}
+.dgrip:hover::after,.dock.resizing .dgrip::after{background:var(--muted)}
+.dh{cursor:ns-resize;touch-action:none}.dh button,.dh span{cursor:auto}.dock.resizing{user-select:none}
+.dh{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--stone)}
+.dh b{font-weight:400;font-size:13px;letter-spacing:.06em}.dh span{font-size:11.5px;color:var(--muted)}
+.dh button{min-height:28px;padding:0 10px;font-size:12px}
+.dz{overflow-y:auto;padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:8px 6px;align-content:flex-start;overscroll-behavior:contain}
+.dz .tl{width:46px}.dz .tl .lg.mono{font-size:14px}.dz .tl .cap{font-size:9px}
+.tg-lab{width:100%;display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted);margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+.tg-lab:first-child{border-top:0;margin-top:0;padding-top:0}
+.tg-lab b{font-weight:300;font-size:16px;color:var(--ink)}.tg-lab b.s{color:var(--accent)}
+/* tiers */
+.tw{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.tier{display:grid;grid-template-columns:72px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.lab{background:var(--stone);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 2px}
+.lab .l{font-size:26px;font-weight:300;line-height:1}.lab .l.w{font-size:13px;letter-spacing:.06em}.lab .n{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+.tier[data-t=S] .lab .l{color:var(--accent)}
+.tier[data-t=U] .lab{background:transparent;border-right:1px dashed var(--line)}
+.tz{display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px 7px;padding:9px;min-height:92px}
+.tz .tl{width:50px}.tz .tl .lg.mono{font-size:15px}
+.ind-lab{width:100%;font-size:10.5px;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:2px;margin-top:2px}
+.ind-lab:first-child{margin-top:0}
+/* bank */
+.bank{display:grid;grid-template-columns:minmax(0,1fr) 340px;flex:1;min-height:0}
+.bank .ed{display:flex;flex-direction:column;padding:14px 16px;gap:8px;min-height:0}
+.bank textarea{flex:1;font-size:14px;line-height:1.6;min-height:0}
+.bank aside{border-left:1px solid var(--line);padding:14px 16px;overflow-y:auto;background:var(--stone)}
+h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.bank ul{padding-left:16px;font-size:13px;line-height:1.55}.bank li{margin-bottom:6px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55}
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;top:0;right:0;bottom:0;width:min(660px,100%);z-index:64;background:var(--bg);border-left:1px solid var(--ink);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s ease}
+#sheet.on{transform:none}
+.shh{display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;height:48px;border-bottom:1px solid var(--line);flex:none}
+.shh b{font-weight:400;letter-spacing:.2em;font-size:13px}
+.shb{flex:1;overflow-y:auto;padding:14px 16px 40px;overscroll-behavior:contain}
+.hero{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.hero .tl{width:84px}.hero .lg.mono{font-size:24px}
+.hero h2{font-weight:400;font-size:20px;line-height:1.25}
+.hero .co{color:var(--muted);font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sh{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.chip{border:1px solid var(--line);padding:0 7px;font-size:11.5px;line-height:20px;color:var(--muted);white-space:nowrap}
+.chip.k{border-color:var(--k);color:var(--k)}
+.chip.s{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs{display:flex;margin-top:14px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}.tabs button+button{border-left:0}
+.pane{margin-top:12px}
+.jd{white-space:pre-wrap;font-size:13.5px;line-height:1.6}
+.cta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px;background:var(--stone)}
+.cta p{flex:1 1 220px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;font-size:13px;margin-top:8px}.kv>span{color:var(--muted)}
+.fitbig{font-size:44px;font-weight:300;line-height:1;color:var(--k)}
+.blist{padding-left:18px;font-size:13.5px;line-height:1.6}.blist li{margin-bottom:4px}
+.kw{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cvtxt{white-space:pre-wrap;border:1px solid var(--line);padding:16px;font-size:13.5px;line-height:1.65}
+.pv{border:1px solid var(--line);overflow:hidden;background:#fff}
+.lor{border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.55}.lor b{font-weight:500}
+
+/* map */
+.mapw{flex:1;overflow-y:auto;padding:16px 18px 40px}
+.mapw h2{font-size:17px;margin:0 0 4px}.mapw .lead{color:var(--muted);font-size:12.5px;margin:0 0 12px;max-width:900px}
+.nb{display:grid;grid-template-columns:26px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(150px,auto)) 34px;gap:4px;max-width:1280px}
+.nb .ya{grid-row:1/4;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.nb .xa{grid-column:2/5;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:0 4px}
+.cell{position:relative;padding:26px 8px 8px;background:color-mix(in srgb,var(--k) 13%,var(--bg));outline:1px solid color-mix(in srgb,var(--k) 35%,transparent);display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.cell .ct{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:color-mix(in srgb,var(--k) 70%,var(--ink))}
+.cell .ct i{font-style:normal;font-weight:400;color:var(--muted)}
+.cell .tl{width:40px}.cell .tl .cap{font-size:8.5px}.cell .tl .lg.mono{font-size:13px}
+.cell.top{outline-width:2px}
+.mkey{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0;max-width:1280px}
+.mkey b{color:var(--ink)}
+.sal{max-width:1280px;margin-top:34px}
+.srow{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.srow .nm{font-size:12.5px}.srow .nm span{display:block;color:var(--muted);font-size:10.5px;line-height:1.3}
+.track{position:relative;height:var(--h,46px)}
+.band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--c2) 12%,transparent);border-left:1px dashed color-mix(in srgb,var(--c2) 50%,transparent);border-right:1px dashed color-mix(in srgb,var(--c2) 50%,transparent)}
+.med{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--c2)}
+.cur{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--accent)}
+.pt{position:absolute;transform:translateX(-50%);width:24px;height:24px;cursor:pointer;background:var(--bg)}
+.pt .lg{width:24px;height:24px}.pt .lg.mono{font-size:9px}
+.pt.hi .lg{outline:2.5px solid var(--c1);outline-offset:-2.5px}.pt.lo .lg{outline:1px solid var(--line);outline-offset:-1px}
+.pt.est{opacity:.72}.pt.est .lg{outline-style:dashed}
+.rng{position:absolute;height:2px;background:var(--muted);opacity:.5}
+.axis{position:relative;height:20px;margin-left:180px;font-size:10.5px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.err{margin-top:10px;padding:10px 12px;outline:1px solid var(--c4);color:var(--c4);font-size:12.5px}
+
+/* location map */
+.locw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#lmapbox{position:relative;min-height:0}#lmap{position:absolute;inset:0}
+.lside{border-left:1px solid var(--line);overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
+.lside>*{flex:none}.lside .sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.lside h3{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+.lrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:7px 16px;cursor:pointer;border:0;background:none;width:100%;text-align:left;min-height:0;white-space:normal;letter-spacing:0}
+.lrow:hover,.lrow.lsel{background:var(--stone)}.lrow .lg{width:34px}.lrow .lg.mono{font-size:11px}
+.lrow b{display:block;font-weight:500;font-size:13px;line-height:1.25}.lrow small{display:block;color:var(--muted);font-size:11px;line-height:1.3}
+.lrow i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--k,var(--muted))}
+.lcard .hd{display:flex;gap:12px;align-items:center}.lcard .hd .lg{width:52px;flex:none}
+.lcard h2{font-size:17px;margin:0;line-height:1.2}.lcard .kv{margin-top:10px}
+.lcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lm{display:flex;flex-direction:column;align-items:center;cursor:pointer;transform:translateY(-6px)}
+.lm .lgs{display:flex;background:#fff;border-radius:22px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.22);gap:2px;align-items:center}
+.lm .lgs .lg{width:30px;border-radius:50%;outline:0}.lm .lgs .lg img{width:70%;height:70%}.lm .lgs .lg.mono{font-size:10px}
+.lm .lgs span{font-size:11px;padding:0 6px 0 3px;color:#333}
+.lm .nm{margin-top:3px;font-size:11.5px;font-weight:600;color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.lm.on .lgs{box-shadow:0 0 0 2.5px var(--accent),0 2px 8px rgba(0,0,0,.25)}
+.lm.dim{opacity:.35}
+#lmap.far .lm .nm{display:none}#lmap.far .lm .lgs .lg{width:26px}
+.home{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.3)}
+.lmode{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--btn);color:var(--onbtn);padding:8px 14px;font-size:13px;z-index:5;display:flex;gap:10px;align-items:center}
+.lmode button{min-height:26px;color:inherit;border-color:currentColor}
+.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:5px;vertical-align:1px}
+.tleg{position:absolute;left:10px;bottom:10px;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:7px 10px;display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:10.5px;color:var(--muted);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dist1{--k:var(--c1)}.dist2{--k:var(--c3)}.dist3{--k:var(--c4)}
+@media(max-width:820px){.locw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 42%}.lside{border-left:0;border-top:1px solid var(--line)}}
+#trash{position:fixed;right:18px;bottom:18px;z-index:70;padding:14px 18px;background:var(--bg);outline:2px dashed var(--c4);color:var(--c4);font-size:13px;display:none}
+#trash.on{display:block}#trash.hot{background:var(--c4);color:#fff}
+#toast.on{pointer-events:auto}#toast button{margin-left:10px;min-height:26px;color:inherit;border-color:currentColor}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--btn);color:var(--onbtn);padding:9px 14px;font-size:13px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#tip{position:fixed;z-index:85;pointer-events:none;background:var(--btn);color:var(--onbtn);padding:8px 10px;font-size:12px;line-height:1.45;max-width:260px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}#tip b{font-weight:500}
+.ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.25);width:58px}
+.danger{color:#b3261e;border-color:color-mix(in srgb,#b3261e 40%,var(--line))}
+@media(max-width:820px){.bank{grid-template-columns:minmax(0,1fr)}.bank aside{border-left:0;border-top:1px solid var(--line);max-height:40vh}}
+@media(max-width:600px){header{gap:8px;padding:8px 12px}.sub{display:none}.fun{grid-template-columns:repeat(5,76vw)}.kv{grid-template-columns:90px minmax(0,1fr)}.dock{max-height:30vh}}
+@media(prefers-reduced-motion:reduce){#sheet,#scrim,#toast{transition:none}.tl.busy .lg{animation:none}}
+/* ---- PHATTRA resume template (from Oat's Resume.dc.html) ---- */
+.rs{position:relative;width:1190px;min-height:1684px;overflow:hidden;background:#fff;color:#111;font-family:'Helvetica Neue',Helvetica,Arial,'LINE Seed Sans TH',sans-serif;-webkit-font-smoothing:antialiased;padding:59px 64px 70px 62px}
+.rs .bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 75% at 100% 0%,rgba(150,132,196,.62) 0%,rgba(170,156,206,.42) 22%,rgba(214,208,232,.22) 40%,rgba(255,255,255,0) 58%),radial-gradient(80% 48% at 0% 100%,rgba(255,242,175,.62) 0%,rgba(255,248,210,.3) 40%,rgba(255,255,255,0) 72%),#fff}
+.rs .grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.32;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(120% 75% at 100% 0%,#000 0%,rgba(0,0,0,.55) 35%,transparent 60%);mask-image:radial-gradient(120% 75% at 100% 0%,#000 0%,rgba(0,0,0,.55) 35%,transparent 60%)}
+.rs>*{position:relative}
+.rs .nm{font-family:'Poppins',sans-serif;font-weight:700;font-size:64px;line-height:.99;color:#0a0a0a;letter-spacing:.005em}
+.rs .hl{font-weight:700;font-size:28px;line-height:1.15;margin-top:12px;color:#0d0d0d}
+.rs .ct{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:18px;font-size:15px}
+.rs .ct span{display:inline-flex;align-items:center;gap:9px}.rs .ct svg{width:16px;height:16px}
+.rs .cols{display:grid;grid-template-columns:555px 447px;gap:0 62px;margin-top:30px}
+.rs h5{font-size:28px;font-weight:700;color:#0d0d0d;margin:0 0 16px;line-height:1.1}
+.rs .blk{margin-bottom:34px}
+.rs .job{margin-bottom:20px}
+.rs .jt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rs .jt b{font-size:16px}.rs .jt span{font-size:9.7px;color:#7a7a7a;white-space:nowrap}
+.rs .jo{display:flex;justify-content:space-between;gap:12px;font-size:11.7px;margin-top:4px}.rs .jo i{color:#111}.rs .jo span{font-size:9.7px;color:#7a7a7a;white-space:nowrap}
+.rs ul{margin:10px 0 0;padding-left:18px}.rs li{font-size:12px;line-height:1.5;color:#5f5f5f;margin-bottom:5px}
+.rs .ps{font-size:11.6px;line-height:1.6;color:#5f5f5f}
+.rs .q{font-family:'Times New Roman',Times,serif;font-weight:700;font-style:italic;color:#111;font-size:13.6px}
+.rs h6{font-size:14px;font-weight:700;margin:0 0 6px}
+.rs .sk{margin-bottom:16px}.rs .sk p{font-size:11.7px;line-height:1.55;color:#5f5f5f}
+.rs .ach{margin-bottom:12px}.rs .ach b{font-size:13px;display:block}.rs .ach span{font-size:12px;color:#6f6f6f}
+.rs .cert{font-size:11.9px;color:#5f5f5f;margin-bottom:6px}.rs .cert b{color:#111}
+.rs .ed{margin-bottom:12px}.rs .ed .jt b{font-size:14px}.rs .ed p{font-size:12px;color:#111;margin-top:3px}
+.rs .lu{position:absolute;right:64px;bottom:34px;font-family:'Times New Roman',Times,serif;font-style:italic;color:#7a7a7a;font-size:12px}
+.rs.letter .body{max-width:880px;margin-top:56px;font-size:17px;line-height:1.75;color:#222;white-space:pre-wrap}
+</style>
+<link rel="stylesheet" href="map/maplibre-gl.css">
+</head>
+<body>
+<header>
+  <div class="mark">CAREER</div>
+  <div class="sub"><b id="hsub">Career Tiers</b><span>เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
+  <div class="sp"></div>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="bank">Experience Bank</button></nav>
+  <div class="tools"><button id="addNames">+ เพิ่มรายชื่อบริษัท</button><button id="addJob">+ ตำแหน่ง</button></div>
+</header>
+<div id="fb"></div>
+<main id="view" aria-live="polite"></main>
+<div id="trash" data-drop-x="1">🗑 ลากมาวางเพื่อลบ</div>
+<div id="scrim"></div>
+<aside id="sheet" aria-hidden="true"><div class="shh"><b id="shTitle">ตำแหน่ง</b><div class="sp"></div><button id="shClose" aria-label="ปิด">ปิด</button></div><div class="shb" id="shBody"></div></aside>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const IND=[["ai","AI Transformation"],["strat","Strategy & Consulting"],["pevc","PE / VC"],["wealth","Wealth & Asset Mgmt"],["crypto","Crypto & Digital Assets"],["fintech","Fintech & Investing"],["tech","Tech & Platforms"],["re","Real Estate"],["hosp","Hospitality & Luxury"],["well","Wellness & Longevity"],["other","อื่น ๆ"]];
+const INDK=IND.map(i=>i[0]);
+const TIERS=[["U","Buffer","ยังไม่จัด"],["S","S","อยากเข้าที่สุด"],["A","A","อยากเข้ามาก"],["B","B","น่าสนใจ"],["C","C","สำรอง"]];
+const STAGES=[["radar","Radar","ตำแหน่งที่เปิด"],["prepared","Prepared","AI เตรียมเอกสารแล้ว"],["applied","Applied","ส่งแล้ว"],["interview","Interview","สัมภาษณ์"],["closed","Closed","ได้ / ไม่ได้ / ถอนตัว"]];
+const LANG={TH:"ใช้ไทยเป็นหลัก",MIX:"ไทย + อังกฤษ",EN:"อังกฤษล้วน"};
+const CH=[[75,"โอกาสสูง","--c1"],[60,"โอกาสดี","--c2"],[45,"พอลุ้น","--c3"],[0,"ยาก","--c4"]];
+const chance=f=>CH.find(c=>(f||0)>=c[0]);
+const TW={S:1.15,A:1,B:.88,C:.75,U:.8};
+const FC="Firecrawl";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={co:{},jobs:{},bank:"",settings:{},view:"funnel",hide:new Set(),q:"",busy:{},scan:{},sel:new Set(),sheet:null,tab:"jd",group:false,dockMin:false,dockH:(()=>{try{return +localStorage.getItem("cc-dockh")||0}catch(e){return 0}})(),sort:(()=>{try{return localStorage.getItem("cc-sort")||"chance"}catch(e){return"chance"}})()};
+let db=null,sample=null,downloads=null,mcp=null;
+const toast=(m,act)=>{const t=$("#toast");t.textContent=m;if(act){const b=document.createElement("button");b.textContent=act[0];b.onclick=()=>{t.classList.remove("on");act[1]()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),act?7000:3200)};
+const days=iso=>{if(!iso)return"";const d=Math.floor((Date.now()-new Date(iso))/864e5);return d<=0?"วันนี้":d+" วันที่แล้ว"};
+const now=()=>new Date().toISOString();
+const coOf=j=>st.co[j.companyId]||{name:j.companyName||"ไม่ระบุบริษัท",tier:"C"};
+const jobFit=j=>(j.docs&&j.docs.fit&&j.docs.fit.score)||j.fit||coOf(j).fit||0;
+const prio=j=>jobFit(j)*(TW[coOf(j).tier]||.8);
+const salMin=s=>{const m=String(s||"").match(/฿?\s*([\d,]{5,})/);return m?+m[1].replace(/,/g,""):0};
+function logoBox(c){
+  if(c&&c.logo)return `<div class="lg"><img src="logos/${esc(c.logo)}.png" alt="" draggable="false"></div>`;
+  const n=(c&&c.name||"?").replace(/\(.*?\)/g,"").replace(/[^A-Za-z0-9ก-๙ ]/g," ").split(/\s+/).filter(Boolean);
+  const ini=n.length>1?n[0][0]+n[1][0]:(n[0]||"?").slice(0,2);
+  return `<div class="lg mono" aria-hidden="true">${esc(ini.toUpperCase())}</div>`;
+}
+
+/* ---------- writes ---------- */
+const wq={};
+function save(col,id,obj){
+  if(!db){toast("ยังไม่ได้เชื่อมฐานข้อมูล — เปิดหน้านี้จากลิงก์ artifact");return Promise.resolve()}
+  const key=col+"/"+id;
+  wq[key]=(wq[key]||Promise.resolve()).then(()=>db.collection(col).doc(id).set(JSON.parse(JSON.stringify(obj)))).catch(e=>toast(e&&e.code==="quota_exceeded"?"ฐานข้อมูลเต็ม ลบรายการเก่าก่อน":"บันทึกไม่สำเร็จ ("+(e&&e.code||"error")+")"));
+  return wq[key];
+}
+const saveJob=j=>save("jobs",j.id,j),saveCo=c=>save("companies",c.id,c);
+const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("ลบไม่สำเร็จ"));
+
+/* ---------- routing ---------- */
+function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
+document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","tiers","map","loc","bank"].includes(h)&&h!==st.view){st.view=h;render()}});
+function render(){
+  hideTip();
+  document.querySelectorAll("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===st.view));
+  const js=Object.values(st.jobs),cs=Object.values(st.co);
+  $("#hsub").textContent=`${cs.length} บริษัท · ${js.filter(j=>j.stage==="radar").length} ตำแหน่งใน Radar · ${js.filter(j=>["applied","interview"].includes(j.stage)).length} กำลังดำเนินการ`;
+  if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="bank")renderBank();else renderFunnel();
+  if(st.sync&&db)offerSync();
+}
+
+/* ---------- funnel ---------- */
+function jobTile(j){
+  const c=coOf(j),f=jobFit(j),k=chance(f),b=st.busy[j.id];
+  return `<button class="tl ring ${b?"busy":""}" style="--k:var(${k[2]})" data-kind="job" data-id="${esc(j.id)}" aria-label="${esc(c.name+" — "+j.title)}">${logoBox(c)}${j.docs?`<span class="st">v${esc(j.docs.v)}</span>`:""}<div class="cap">${esc(j.title)}</div></button>`;
+}
+const SORTS=[["chance","โอกาสติด"],["pay","เงินเดือน"],["company","ชื่อบริษัท"],["title","ชื่อตำแหน่ง ก–ฮ"],["recent","ล่าสุด"]];
+const payMid=j=>{const p=jobPay(j);return p?(p.lo+p.hi)/2:-1};
+function sortJobs(L,s){const by=st.sort,nm=x=>String(x||"").toLowerCase(),cmp=(a,b)=>a.localeCompare(b,"th");
+  const f={chance:(a,b)=>jobFit(b)-jobFit(a)||prio(b)-prio(a),pay:(a,b)=>payMid(b)-payMid(a)||jobFit(b)-jobFit(a),company:(a,b)=>cmp(nm(coOf(a).name),nm(coOf(b).name))||cmp(nm(a.title),nm(b.title)),
+    title:(a,b)=>cmp(nm(a.title),nm(b.title)),recent:(a,b)=>new Date((b.stageAt||{})[s]||b.createdAt||0)-new Date((a.stageAt||{})[s]||a.createdAt||0)}[by]||((a,b)=>0);
+  return L.sort(f)}
+function renderFunnel(){
+  const js=Object.values(st.jobs);
+  const applied=js.filter(j=>(j.stageAt||{}).applied).length,iv=js.filter(j=>(j.stageAt||{}).interview).length;
+  $("#fb").innerHTML=`${CH.map(c=>`<span class="lg-key" style="--k:var(${c[2]})"><i></i>${c[1]}${c[0]?" ("+c[0]+"+)":""}</span>`).join("")}<span class="div"></span>
+   <span>คลิกโลโก้เพื่อดูรายละเอียด · ลากจาก <b>Radar</b> ไป <b>Prepared</b> แล้ว AI จะเขียน Resume + Cover Letter ให้</span><span class="div"></span><span>ส่งแล้ว <b>${applied}</b> · ได้สัมภาษณ์ <b>${iv}</b></span><label class="sortc">เรียงตาม<select id="sortBy" aria-label="เรียงตาม">${SORTS.map(([v,n])=>`<option value="${v}" ${st.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
+  $("#sortBy").onchange=e=>{st.sort=e.target.value;try{localStorage.setItem("cc-sort",st.sort)}catch(_){}renderFunnel()};
+  const scanning=Object.keys(st.scan).map(id=>st.co[id]).filter(Boolean);
+  $("#view").innerHTML=`<div class="fun">${STAGES.map(([s,n,d])=>{
+    const L=sortJobs(js.filter(j=>j.stage===s),s);
+    const sc=s==="radar"?scanning.map(c=>`<div class="tl busy" title="กำลังหา ${esc(c.name)}">${logoBox(c)}<div class="cap">กำลังหา…</div></div>`).join(""):"";
+    return `<section class="col" data-s="${s}"><div class="ch"><b>${n}</b><span>${d}</span><i>${L.length}</i></div><div class="zone" data-drop="${s}">${sc}${L.map(jobTile).join("")||(sc?"":`<div class="empty">${s==="radar"?"ลากบริษัทจากชั้นด้านล่างมาวาง แล้ว AI จะหาตำแหน่งที่เปิดให้":"ลากโลโก้มาวางที่นี่"}</div>`)}</div></section>`}).join("")}</div>${dockHtml()}`;
+  bindDock();
+}
+function dockHtml(){
+  const cs=Object.values(st.co);const n=st.sel.size;
+  const grp=["S","A","B","C","U"].map(t=>{const L=cs.filter(c=>(c.tier||"U")===t).sort((a,b)=>(b.fit||0)-(a.fit||0));if(!L.length)return"";
+    return `<div class="tg-lab"><b class="${t==="S"?"s":""}">${t==="U"?"Buffer":t}</b>${esc((TIERS.find(x=>x[0]===t)||[])[2]||"")} · ${L.length}</div>${L.map(c=>coTile(c,"dock")).join("")}`}).join("");
+  return `<section class="dock ${st.dockMin?"min":""} ${st.dockH&&!st.dockMin?"sized":""}" ${st.dockH&&!st.dockMin?`style="height:${st.dockH}px"`:""} aria-label="บริษัทเป้าหมาย"><div class="dgrip" role="separator" aria-orientation="horizontal" aria-label="ลากเพื่อปรับความสูง" title="ลากขึ้น-ลงเพื่อปรับความสูง · ดับเบิลคลิกเพื่อคืนค่าเดิม"></div><div class="dh"><b>บริษัทเป้าหมาย</b><span>คลิกเพื่อเลือกหลายบริษัท หรือลากโลโก้ขึ้นไปที่ Radar แล้ว AI จะหาตำแหน่งจาก LinkedIn, JobsDB และเว็บของบริษัท</span><span class="sp"></span>
+  ${n?`<button class="pri" id="dScan">ให้ AI หาตำแหน่ง (${n})</button><button id="dClear">ล้าง</button>`:""}<button id="dAdd">+ เพิ่มรายชื่อ</button><button id="dMin">${st.dockMin?"แสดง":"ย่อ"}</button></div><div class="dz">${grp||`<div class="empty">ยังไม่มีบริษัท</div>`}</div></section>`;
+}
+function bindDock(){
+  $("#dScan")&&($("#dScan").onclick=()=>{const ids=[...st.sel];st.sel.clear();scanMany(ids)});
+  $("#dClear")&&($("#dClear").onclick=()=>{st.sel.clear();render()});
+  $("#dAdd")&&($("#dAdd").onclick=namesForm);
+  $("#dMin")&&($("#dMin").onclick=()=>{st.dockMin=!st.dockMin;render()});
+  const dock=document.querySelector(".dock");if(!dock)return;
+  const saveH=()=>{try{localStorage.setItem("cc-dockh",st.dockH||"")}catch(_){}};
+  const startRs=e=>{if(e.button>0||e.target.closest("button,input,select,a"))return;e.preventDefault();
+    const y0=e.clientY,h0=dock.getBoundingClientRect().height,maxH=Math.round(innerHeight*.78);let moved=false;
+    dock.classList.add("resizing");
+    const mv=ev=>{const h=Math.max(44,Math.min(maxH,h0+(y0-ev.clientY)));if(Math.abs(ev.clientY-y0)>2)moved=true;if(!moved)return;
+      if(st.dockMin){st.dockMin=false;dock.classList.remove("min")}
+      dock.classList.add("sized");dock.style.height=h+"px";st.dockH=Math.round(h)};
+    const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);dock.classList.remove("resizing");
+      if(moved){if(st.dockH<70){st.dockMin=true;st.dockH=0;render()}saveH()}};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)};
+  dock.querySelector(".dgrip").onpointerdown=startRs;dock.querySelector(".dh").onpointerdown=startRs;
+  const reset=()=>{st.dockH=0;saveH();render()};dock.querySelector(".dgrip").ondblclick=reset;dock.querySelector(".dh").ondblclick=e=>{if(!e.target.closest("button"))reset()};
+}
+function coTile(c,kind){
+  const open=Object.values(st.jobs).filter(j=>j.companyId===c.id&&j.stage!=="closed").length;
+  const dim=st.q&&!c.name.toLowerCase().includes(st.q.toLowerCase());
+  return `<button class="tl ${st.sel.has(c.id)&&kind==="dock"?"sel":""} ${st.scan[c.id]||c.enriching?"busy":""} ${dim?"dim":""}" data-kind="${kind}" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${logoBox(c)}<span class="no ${c.tier==="S"?"s":""}">${esc(c.fit||"–")}</span>${open?`<span class="op">${open}</span>`:""}<div class="cap">${esc(c.name)}</div></button>`;
+}
+
+/* ---------- tiers ---------- */
+function renderTiers(){
+  $("#fb").innerHTML=`<input id="q" type="search" placeholder="ค้นหาบริษัท" value="${esc(st.q)}" aria-label="ค้นหาบริษัท"><span class="div"></span>
+  <div class="seg"><button id="gOff" class="${st.group?"":"on"}">ไม่แบ่งหมวด</button><button id="gOn" class="${st.group?"on":""}">แบ่งตามอุตสาหกรรม</button></div>
+  <button id="aiCat">ให้ AI จัดหมวด</button><button id="addN2">+ เพิ่มรายชื่อ (AI หาข้อมูลให้)</button><span class="div"></span><span>ลากโลโก้ขึ้นลงเพื่อเปลี่ยน Tier · ตัวเลข = Fit · ป้ายดำ = จำนวนตำแหน่งที่บันทึกไว้</span>`;
+  $("#q").oninput=e=>{st.q=e.target.value;document.querySelectorAll(".tz .tl").forEach(t=>{const c=st.co[t.dataset.id];t.classList.toggle("dim",!!st.q&&!c.name.toLowerCase().includes(st.q.toLowerCase()))})};
+  $("#gOff").onclick=()=>{st.group=false;renderTiers()};$("#gOn").onclick=()=>{st.group=true;renderTiers()};
+  $("#aiCat").onclick=categorize;$("#addN2").onclick=namesForm;
+  const cs=Object.values(st.co);
+  $("#view").innerHTML=`<div class="tw">${TIERS.map(([t,l,n])=>{
+    let L=cs.filter(c=>(c.tier||"U")===t);
+    if(t==="U"&&!L.length)return "";
+    let inner;
+    if(st.group){inner=INDK.concat([undefined]).map(k=>{const G=L.filter(c=>k===undefined?!INDK.includes(c.ind):c.ind===k).sort((a,b)=>(b.fit||0)-(a.fit||0));return G.length?`<div class="ind-lab">${esc(k?(IND.find(i=>i[0]===k)||[])[1]:"ยังไม่จัดหมวด")} · ${G.length}</div>${G.map(c=>coTile(c,"co")).join("")}`:""}).join("")}
+    else inner=L.sort((a,b)=>(b.fit||0)-(a.fit||0)).map(c=>coTile(c,"co")).join("");
+    return `<section class="tier" data-t="${t}"><div class="lab"><div class="l ${t==="U"?"w":""}">${l}</div><div class="n">${n}<br>${L.length}</div></div><div class="tz" data-drop-t="${t}">${inner||`<div class="empty">ลากโลโก้มาวาง</div>`}</div></section>`}).join("")}</div>`;
+}
+
+/* ---------- map: 9-box + pay vs market ---------- */
+const TS={S:100,A:75,B:50,C:25,U:45};
+function coChance(c){const js=Object.values(st.jobs).filter(j=>j.companyId===c.id&&j.stage!=="closed");return Math.max(c.fit||0,...js.map(j=>(j.docs&&j.docs.fit&&j.docs.fit.score)||0))}
+function coAttr(c){return Math.round(.55*(TS[c.tier||"U"]??45)+.45*((c.pay||2)*25))}
+const XB=v=>v>=70?2:v>=50?1:0,YB=v=>v>=75?2:v>=50?1:0;
+const CELL={"2,2":["ลุยเลย","สมัครก่อน · เตรียมเอกสารเต็มที่","--c1",1],"1,2":["เตรียมให้พร้อม","อยากได้มาก โอกาสกลาง: อุดช่องว่างก่อนสมัคร","--c1"],"2,1":["ตัวเลือกดี","โอกาสสูง ใช้เป็นแผนหลักรองได้","--c1"],
+ "0,2":["เป้ายืด","อยากได้มาก แต่โอกาสต่ำ: ต้องมีคนแนะนำ / อัปสกิล","--c3"],"1,1":["พิจารณา","กลางทั้งคู่ ทำเมื่อมีเวลา","--c3"],"2,0":["แผนสำรอง","ได้ง่ายแต่ไม่ค่อยอยากไป ใช้ซ้อมสัมภาษณ์","--c3"],
+ "1,0":["ข้ามไปก่อน","โอกาสต่ำ และไม่ใช่เป้าหลัก","--c4"],"0,1":["ข้ามไปก่อน","ไม่คุ้มเวลา","--c4"],"0,0":["ข้าม","ลบออกได้เลย","--c4"]};
+/* market reference, Bangkok 2026, THB/month. lo–hi = Evantis Thailand Salary Guide 2026 (experienced specialist / manager, gross base); med = Glassdoor Bangkok median for the closest role (Nov 2026) */
+const MKT={ai:[100000,230000,138000,"AI/Data manager band · Transformation Manager median"],strat:[110000,250000,133000,"Finance/Strategy band · Strategy Manager median"],pevc:[110000,250000,147000,"Finance band · Corporate Strategy Manager median"],
+ wealth:[110000,250000,147000,"Finance band · Corporate Strategy Manager median"],crypto:[100000,220000,93000,"Tech & Digital band · Product Manager median"],fintech:[100000,220000,93000,"Tech & Digital band · Product Manager median"],
+ tech:[100000,220000,93000,"Tech & Digital band · Product Manager median"],re:[90000,220000,83000,"Marketing band · Marketing Manager median"],hosp:[90000,220000,83000,"Marketing band · Marketing Manager median"],
+ well:[90000,220000,83000,"Marketing band · Marketing Manager median"],other:[90000,220000,93000,"ช่วงระดับผู้จัดการทั่วไป"]};
+function salRange(t){t=String(t||"");const n=[...t.matchAll(/(\d[\d,.]*)\s*(k|K|พัน)?/g)].map(m=>{let v=+m[1].replace(/,/g,"");if(m[2])v*=1000;return v}).filter(v=>v>=15000&&v<2e6);
+  if(!n.length)return null;return[Math.min(...n),Math.max(...n)]}
+function jobPay(j){const r=salRange(j.salary);if(r)return{lo:r[0],hi:r[1],est:false};if(j.estPay&&j.estPay.lo)return{lo:j.estPay.lo,hi:j.estPay.hi||j.estPay.lo,est:true,basis:j.estPay.basis};return null}
+function renderMap(){
+  const cs=Object.values(st.co),cur=+st.settings.currentSalary||0;
+  const noPay=Object.values(st.jobs).filter(j=>j.stage!=="closed"&&!jobPay(j)).length;
+  $("#fb").innerHTML=`<span>แกน X = <b>โอกาสได้งาน</b> · แกน Y = <b>ความน่าไป</b> · คลิกโลโก้เพื่อดู/แก้ Tier, Fit, รายได้</span><span class="div"></span><button id="estPay" ${!sample||st.estimating||!noPay?"disabled":""}>${st.estimating?"AI กำลังประเมิน…":`ให้ AI ประเมินเงินเดือนตำแหน่งที่ไม่ระบุ (${noPay})`}</button>`;
+  const cells={};cs.forEach(c=>{const x=coChance(c),y=coAttr(c),k=XB(x)+","+YB(y);(cells[k]=cells[k]||[]).push([c,x,y])});
+  let g=`<div class="ya">ความน่าไป ↑ &nbsp; (Tier 55% + รายได้ 45%)</div>`;
+  for(const yb of [2,1,0])for(const xb of [0,1,2]){const k=xb+","+yb,[t,d,col,top]=CELL[k],L=(cells[k]||[]).sort((a,b)=>(b[1]+b[2])-(a[1]+a[2]));
+    g+=`<div class="cell ${top?"top":""}" style="--k:var(${col})" title="${esc(d)}"><div class="ct"><span>${t}</span><i>${L.length}</i></div>${L.map(([c,x,y])=>`<button class="tl" data-kind="map" data-id="${esc(c.id)}" aria-label="${esc(c.name)} โอกาส ${x} ความน่าไป ${y}">${logoBox(c)}<div class="cap">${esc(c.name)}</div></button>`).join("")||`<span class="note" style="font-size:11px">${esc(d)}</span>`}</div>`}
+  g+=`<div></div><div class="xa"><span>โอกาสต่ำ (&lt;50)</span><span>โอกาสได้งาน → &nbsp;(Fit จากโปรไฟล์ หรือ Fit ที่ AI วิเคราะห์จาก JD)</span><span>โอกาสสูง (70+)</span></div>`;
+  // salary rows
+  const MAX=300000,pct=v=>Math.max(0,Math.min(100,v/MAX*100));
+  const rows=IND.map(([k,n])=>{const js=Object.values(st.jobs).filter(j=>j.stage!=="closed"&&(coOf(j).ind||"other")===k).map(j=>[j,jobPay(j)]).filter(x=>x[1]);
+    const m=MKT[k];if(!js.length&&!cs.some(c=>c.ind===k))return"";
+    js.sort((a,b)=>(a[1].lo+a[1].hi)-(b[1].lo+b[1].hi));
+    const lanes=[];const pts=js.map(([j,p])=>{const mid=(p.lo+p.hi)/2,x=pct(mid);let ln=0;while(lanes[ln]!=null&&x-lanes[ln]<2.6)ln++;lanes[ln]=x;
+      const cls=mid>m[2]?"hi":"lo",c=coOf(j);
+      return `<div class="rng" style="left:${pct(p.lo)}%;width:${Math.max(.3,pct(p.hi)-pct(p.lo))}%;top:${ln*27+11}px"></div><button class="pt tl ${cls} ${p.est?"est":""}" data-kind="mapjob" data-id="${esc(j.id)}" style="left:${x}%;top:${ln*27}px" aria-label="${esc(c.name+" — "+j.title+": "+Math.round(p.lo/1000)+"–"+Math.round(p.hi/1000)+"k"+(p.est?" (ประเมิน)":""))}">${logoBox(c)}</button>`}).join("");
+    const above=js.filter(([j,p])=>(p.lo+p.hi)/2>m[2]).length;
+    return `<div class="srow"><div class="nm">${esc(n)}<span>ตลาด ${Math.round(m[0]/1000)}–${Math.round(m[1]/1000)}k · กลาง ${Math.round(m[2]/1000)}k<br>${js.length?`สูงกว่าตลาด ${above}/${js.length}`:"ยังไม่มีข้อมูลตำแหน่ง"}</span></div>
+     <div class="track" style="--h:${Math.max(30,lanes.length*27+4)}px"><div class="band" style="left:${pct(m[0])}%;width:${pct(m[1])-pct(m[0])}%" title="${esc(m[3])}"></div><div class="med" style="left:${pct(m[2])}%" title="ค่ากลางตลาด ${m[2].toLocaleString()} บาท"></div>${cur?`<div class="cur" style="left:${pct(cur)}%" title="เงินเดือนปัจจุบัน"></div>`:""}${pts}</div></div>`}).join("");
+  const ticks=[0,50,100,150,200,250,300].map(v=>`<span style="left:${v/3}%">${v}k</span>`).join("");
+  $("#view").innerHTML=`<div class="mapw"><h2>แผนที่ 9 ช่อง: ควรทุ่มเวลากับบริษัทไหน</h2>
+   <p class="lead">ช่องขวาบน (เขียวเข้ม) คือบริษัทที่ทั้งอยากไปและมีโอกาสสูง ควรสมัครก่อน · ซ้ายล่าง (แดง) ลบออกได้ · ย้ายบริษัทข้ามช่องได้ด้วยการเปลี่ยน Tier, Fit หรือระดับรายได้ในแผงด้านขวา</p>
+   <div class="nb">${g}</div>
+   <div class="mkey"><span><b>โอกาสได้งาน</b> = ค่า Fit สูงสุดของบริษัท (AI ประเมินจากโปรไฟล์ หรือจากการเทียบ JD จริง)</span><span><b>ความน่าไป</b> = Tier (S 100 · A 75 · B 50 · C 25 · Buffer 45) × 55% + รายได้ (฿ = 25 … ฿฿฿฿ = 100) × 45%</span></div>
+   <div class="sal"><h2>เงินเดือนเทียบตลาด แยกตามอุตสาหกรรม</h2>
+   <p class="lead">แถบฟ้า = ช่วงเงินเดือนตลาดระดับผู้จัดการในกรุงเทพฯ · เส้นฟ้า = ค่ากลางตลาดของสายงานนั้น · เส้นน้ำตาล = เงินเดือนปัจจุบันของ Oat · โลโก้กรอบเขียว = ตำแหน่งที่จ่ายสูงกว่าค่ากลางตลาด · กรอบเส้นประจาง = AI ประเมิน (ประกาศไม่ระบุเงินเดือน) · ขีดเทา = ช่วงต่ำสุด–สูงสุด</p>
+   <div class="axis">${ticks}</div>${rows}
+   <p class="note" style="margin-top:12px">ที่มา: ช่วงตลาดจาก Evantis Thailand Salary Guide 2026 (เงินเดือนฐานรายเดือน ระดับ experienced specialist / manager) · ค่ากลางจาก Glassdoor กรุงเทพฯ (พ.ย. 2026): Product Manager 93k, Strategy Manager 133k, Transformation Manager 138k, Corporate Strategy Manager 147k, Marketing Manager 83k · Adecco Salary Guide 2026: ค่ากลางระดับประสบการณ์ 5–7 ปี ≈ 60k, ผู้บริหารระดับกลาง-สูง 150k+ — ตัวเลขเป็นแนวทาง ไม่ใช่ข้อเสนอจริง</p></div></div>`;
+  $("#estPay")&&($("#estPay").onclick=estimatePay);
+}
+async function estimatePay(){
+  const js=Object.values(st.jobs).filter(j=>j.stage!=="closed"&&!jobPay(j)).slice(0,40);if(!js.length||!sample)return;
+  st.estimating=true;render();
+  try{const R=await askJSON(`Estimate the likely monthly gross base salary in THB for each Bangkok job below (2026 market). Use title seniority, company type and size, and the JD snippet. Reference medians in Bangkok: Product Manager ~93k, Senior PM ~198k, Strategy Manager ~133k, Transformation Manager ~138k, Marketing Manager ~83k, Senior Marketing Manager ~175k; manager-level bands 90k–250k; Agoda/MNC tech pay above market.
+${js.map(j=>`${j.id} | ${coOf(j).name} | ${j.title} | ${(j.jd||"").replace(/\s+/g," ").slice(0,260)}`).join("\n")}
+Return ONLY JSON {"items":[{"id":"","lo":number,"hi":number,"basis":"Thai, very short"}]}.`,["items"]);
+    let n=0;for(const it of R.items||[]){const j=st.jobs[it.id];if(!j||!(it.lo>10000))continue;j.estPay={lo:Math.round(it.lo),hi:Math.round(Math.max(it.lo,it.hi||it.lo)),basis:it.basis||"",at:now()};await saveJob(j);n++}
+    toast(`ประเมินแล้ว ${n} ตำแหน่ง`)}
+  catch(e){toast("ประเมินไม่สำเร็จ: "+((e&&(e.message||e.code))||""))}
+  finally{st.estimating=false;render()}
+}
+
+/* ---------- location map (OpenFreeMap / OpenMapTiles / OSM, tiles shipped with the page) ---------- */
+const HOME0={lat:13.7466,lng:100.5393,label:"จุดอ้างอิง (สยาม) — กด ⌂ ตั้งตำแหน่งบ้าน"};
+const LOC={map:null,el:null,ready:false,markers:{},off:null,stations:null,sel:null,mode:null,filt:new Set(["S","A","B","C","U"]),openOnly:false};
+const hav=(a,b)=>{const R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180,x=Math.sin(dLa/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const home=()=>Object.assign({},HOME0,st.settings.home||{});
+const offOf=c=>c&&(c.office&&c.office.lat?c.office:(LOC.off&&LOC.off[c.id])||null);
+function nearSt(o){if(!LOC.stations||!o)return null;let b=null,bd=1e9;for(const s of LOC.stations){const d=hav(o,{lat:s.lat,lng:s.lon});if(d<bd){bd=d;b=s}}return b&&{n:b.n,th:b.th,code:b.code,svc:b.svc,color:b.color,m:Math.round(bd*1000)}}
+const distCls=km=>km<=6?"dist1":km<=12?"dist2":"dist3";
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function initLoc(){
+  if(LOC.el)return;
+  LOC.el=document.createElement("div");LOC.el.id="lmap";
+    try{
+    const [o,tr]=await Promise.all([fetch("map/offices.json").then(r=>r.json()).catch(()=>({})),fetch("map/transit.json").then(r=>r.json()).catch(()=>null)]);
+    LOC.off=o;LOC.tr=tr;LOC.stations=tr?tr.stations.features.map(f=>({n:f.properties.name,th:f.properties.th,code:f.properties.code,svc:f.properties.svc,color:f.properties.color,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})):[];
+    if(!window.maplibregl)await loadScript("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js");
+    if(!LOC.proto){LOC.proto=1;const packs={},pack=n=>packs[n]||(packs[n]=fetch("map/t/"+n+".json").then(r=>{if(!r.ok)throw new Error("pack "+n);return r.json()}).catch(e=>{delete packs[n];throw e}));
+      const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+      const pn=(z,x,y)=>z<=11?"lo":z<=13?`${z}_${x>>1}_${y>>1}`:`14_${x>>2}_${y>>2}`;
+      maplibregl.addProtocol("bkk",async p=>{const [z,x,y]=p.url.slice(6).split("/").map(Number);if(z>14)return{data:new ArrayBuffer(0)};try{const d=await pack(pn(z,x,y));const v=d[`${z}/${x}/${y}`];return{data:v?b64(v):new ArrayBuffer(0)}}catch(e){return{data:new ArrayBuffer(0)}}});
+      maplibregl.addProtocol("bkkg",async p=>{const k=decodeURIComponent(p.url.slice(7)).split(",")[0];try{const d=await pack("glyphs");const v=d[k];return{data:v?b64(v):new ArrayBuffer(0)}}catch(e){return{data:new ArrayBuffer(0)}}})}
+    const style=await (await fetch("map/style.json")).json();
+    const h=home();
+    const m=LOC.map=new maplibregl.Map({container:LOC.el,style,center:[100.548,13.735],zoom:12.6,pitch:45,bearing:-12,minZoom:10,maxZoom:18,maxBounds:[[100.38,13.58],[100.74,13.94]],attributionControl:{compact:true}});
+    m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-left");
+    const zc=()=>LOC.el.classList.toggle("far",m.getZoom()<14);m.on("zoom",zc);zc();
+    m.on("load",()=>{
+      if(LOC.tr){const T=LOC.tr,before=m.getLayer("building-3d")?"building-3d":undefined;
+        m.addSource("tr-lines",{type:"geojson",data:T.lines});m.addSource("tr-st",{type:"geojson",data:T.stations});m.addSource("tr-via",{type:"geojson",data:T.viaduct});m.addSource("tr-mass",{type:"geojson",data:T.structures});
+        m.addLayer({id:"tr-casing",type:"line",source:"tr-lines",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#fff","line-width":["interpolate",["linear"],["zoom"],10,3,14,6,17,10],"line-opacity":.85}},before);
+        m.addLayer({id:"tr-line",type:"line",source:"tr-lines",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","color"],"line-width":["interpolate",["linear"],["zoom"],10,1.8,14,3.5,17,6],"line-opacity":.95}},before);
+        m.addLayer({id:"tr-via",type:"fill-extrusion",source:"tr-via",minzoom:13,paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-base":9,"fill-extrusion-height":11.5,"fill-extrusion-opacity":.88}});
+        for(const [src,wall,roof] of [["osm",.75,.88],["generated",.45,.58]]){
+          m.addLayer({id:"st-wall-"+src,type:"fill-extrusion",source:"tr-mass",minzoom:14,filter:["==",["get","src"],src],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["get","h"],"fill-extrusion-base":0,"fill-extrusion-opacity":wall,"fill-extrusion-vertical-gradient":true}});
+          m.addLayer({id:"st-roof-"+src,type:"fill-extrusion",source:"tr-mass",minzoom:14,filter:["==",["get","src"],src],paint:{"fill-extrusion-color":["get","roof"],"fill-extrusion-base":["get","h"],"fill-extrusion-height":["get","top"],"fill-extrusion-opacity":roof,"fill-extrusion-vertical-gradient":false}})}
+        m.addLayer({id:"tr-st",type:"circle",source:"tr-st",minzoom:11,paint:{"circle-radius":["interpolate",["linear"],["zoom"],11,2.2,14,4,17,6],"circle-color":"#fff","circle-stroke-color":["get","color"],"circle-stroke-width":["interpolate",["linear"],["zoom"],11,1.4,15,2.4]}});
+        m.addLayer({id:"tr-st-lab",type:"symbol",source:"tr-st",minzoom:13,layout:{"text-field":["format",["get","name"],{},"\n",{},["get","th"],{"font-scale":.85}],"text-font":["NotoSansRegular"],"text-size":11,"text-offset":[0,1],"text-anchor":"top","text-optional":true},paint:{"text-color":"#333","text-halo-color":"#fff","text-halo-width":1.5}});
+      }
+      m.addSource("rings",{type:"geojson",data:ringsGeo()});
+      m.addLayer({id:"rings",type:"line",source:"rings",paint:{"line-color":"#8a4f2c","line-width":1.2,"line-dasharray":[3,3],"line-opacity":.55}});
+      m.addLayer({id:"rings-lab",type:"symbol",source:"rings",layout:{"symbol-placement":"line","text-field":["get","t"],"text-font":["NotoSansRegular"],"text-size":11},paint:{"text-color":"#8a4f2c","text-halo-color":"#fff","text-halo-width":1.5}});
+      LOC.ready=true;if(st.view==="loc")renderLoc();else drawMarkers();
+    });
+    m.on("click",e=>{if(!LOC.mode)return;const {lng,lat}=e.lngLat;const md=LOC.mode;LOC.mode=null;
+      if(md.t==="home"){st.settings=Object.assign({},st.settings,{home:{lat,lng,label:"บ้าน"},updatedAt:now()});save("profile","settings",st.settings);toast("ตั้งตำแหน่งบ้านแล้ว")}
+      else{const c=st.co[md.id];if(c){c.office=Object.assign({},offOf(c)||{},{lat,lng,manual:true});saveCo(c);LOC.sel=c.id;toast("ย้ายหมุดแล้ว")}}
+      renderLoc()});
+  }catch(e){LOC.err=String(e&&e.message||e);renderLoc()}
+}
+function ringsGeo(){const h=home(),F=[];for(const km of [5,10,15]){const cs=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;cs.push([h.lng+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.cos(a),h.lat+km/110.57*Math.sin(a)])}F.push({type:"Feature",properties:{t:km+" กม. จากบ้าน"},geometry:{type:"LineString",coordinates:cs}})}return{type:"FeatureCollection",features:F}}
+function locList(){return Object.values(st.co).filter(c=>LOC.filt.has(c.tier||"U")&&(!LOC.openOnly||Object.values(st.jobs).some(j=>j.companyId===c.id&&j.stage!=="closed")))}
+function drawMarkers(){
+  if(!LOC.ready)return;const m=LOC.map,h=home();
+  Object.values(LOC.markers).forEach(x=>x.remove());LOC.markers={};
+  const groups={};
+  for(const c of locList()){const o=offOf(c);if(!o||!o.lat)continue;const k=o.lat.toFixed(4)+","+o.lng.toFixed(4);(groups[k]=groups[k]||{o,cs:[]}).cs.push(c)}
+  for(const [k,g] of Object.entries(groups)){
+    g.cs.sort((a,b)=>"SABCU".indexOf(a.tier||"U")-"SABCU".indexOf(b.tier||"U"));
+    const el=document.createElement("div");el.className="lm"+(g.cs.some(c=>c.id===LOC.sel)?" on":"");
+    el.innerHTML=`<div class="lgs">${g.cs.slice(0,3).map(c=>logoBox(c)).join("")}${g.cs.length>3?`<span>+${g.cs.length-3}</span>`:""}</div><div class="nm">${esc(g.o.b||g.cs[0].name)}</div>`;
+    el.title=g.cs.map(c=>c.name).join(", ")+(g.o.b?" · "+g.o.b:"");
+    el.onclick=ev=>{ev.stopPropagation();if(LOC.mode)return;LOC.sel=g.cs[0].id;LOC.top=1;LOC.grp=g.cs.map(c=>c.id);renderLoc()};
+    LOC.markers[k]=new maplibregl.Marker({element:el,anchor:"bottom"}).setLngLat([g.o.lng,g.o.lat]).addTo(m);
+  }
+  const he=document.createElement("div");he.className="home";he.textContent="⌂";he.title=h.label;
+  LOC.markers.__home=new maplibregl.Marker({element:he}).setLngLat([h.lng,h.lat]).addTo(m);
+  const src=m.getSource("rings");src&&src.setData(ringsGeo());
+}
+function renderLoc(){
+  const tiers=[["S","S"],["A","A"],["B","B"],["C","C"],["U","Buffer"]];
+  $("#fb").innerHTML=`<div class="seg">${tiers.map(([t,n])=>`<button data-lt="${t}" class="${LOC.filt.has(t)?"on":""}">${n}</button>`).join("")}</div><button id="lOpen" class="${LOC.openOnly?"pri":""}">เฉพาะที่มีตำแหน่งเปิด</button><span class="div"></span><button id="lHome">⌂ ตั้งตำแหน่งบ้าน</button><span>วงประ = ระยะ 5 / 10 / 15 กม. จากบ้าน · คลิกโลโก้เพื่อดูตึก ชั้น และสถานีใกล้สุด</span>`;
+  document.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{const t=b.dataset.lt;LOC.filt.has(t)?LOC.filt.delete(t):LOC.filt.add(t);renderLoc()});
+  $("#lOpen").onclick=()=>{LOC.openOnly=!LOC.openOnly;renderLoc()};
+  $("#lHome").onclick=()=>{LOC.mode={t:"home"};renderLoc()};
+  if(!$("#lmapbox")){$("#view").innerHTML=`<div class="locw"><div id="lmapbox"></div><aside class="lside" id="lside"></aside></div>`}
+  const box=$("#lmapbox");
+  if(!LOC.el){initLoc().then(()=>{if(st.view==="loc"){$("#lmapbox")&&$("#lmapbox").prepend(LOC.el);LOC.map&&LOC.map.resize()}})}
+  else if(LOC.el.parentNode!==box){box.prepend(LOC.el);LOC.map&&setTimeout(()=>LOC.map.resize(),0)}
+  if(LOC.tr&&!box.querySelector(".tleg")){box.insertAdjacentHTML("beforeend",`<div class="tleg">${LOC.tr.legend.map(l=>`<span><i class="tdot" style="--k:${esc(l.color)}"></i>${esc(l.svc)} ${esc(l.name.replace(/ Line$/,""))}</span>`).join("")}</div>`)}
+  box.querySelectorAll(".lmode").forEach(x=>x.remove());
+  if(LOC.mode){const d=document.createElement("div");d.className="lmode";d.innerHTML=`<span>${LOC.mode.t==="home"?"คลิกบนแผนที่ตรงที่พักของ Oat":"คลิกบนแผนที่ตรงตึกของบริษัทนี้"}</span><button>ยกเลิก</button>`;d.querySelector("button").onclick=()=>{LOC.mode=null;renderLoc()};box.appendChild(d)}
+  if(LOC.err)box.insertAdjacentHTML("beforeend",`<div class="lmode">โหลดแผนที่ไม่สำเร็จ: ${esc(LOC.err)}</div>`);
+  drawMarkers();
+  // side panel
+  const h=home(),cs=locList().map(c=>{const o=offOf(c);return{c,o,km:o&&o.lat?hav(h,o):null}});
+  const on=cs.filter(x=>x.km!=null).sort((a,b)=>a.km-b.km),off=cs.filter(x=>x.km==null);
+  const sel=LOC.sel&&st.co[LOC.sel];let card="";
+  if(sel){const o=offOf(sel),km=o&&o.lat?hav(h,o):null,ns=o&&o.lat?nearSt(o):null,js=Object.values(st.jobs).filter(j=>j.companyId===sel.id&&j.stage!=="closed");
+    const others=(LOC.grp||[]).filter(id=>id!==sel.id&&st.co[id]);
+    const gm=o&&o.lat?`https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lng}&destination=${o.lat},${o.lng}&travelmode=transit`:"";
+    card=`<div class="sec lcard"><div class="hd">${logoBox(sel)}<div><h2>${esc(sel.name)}</h2><span class="note">Tier ${esc(sel.tier||"U")} · Fit ${esc(sel.fit||"–")}${js.length?` · ${js.length} ตำแหน่งเปิด`:""}</span></div></div>
+     <div class="kv">${o&&o.b?`<span>ตึก</span><div>${esc(o.b)}${o.f?` · ชั้น ${esc(o.f)}`:""}</div>`:""}${o&&o.a?`<span>ที่อยู่</span><div>${esc(o.a)}</div>`:""}
+     ${ns?`<span>สถานีใกล้สุด</span><div><i class="tdot" style="--k:${esc(ns.color||"#2e8b57")}"></i>${esc(ns.svc?ns.svc+" ":"")}${esc(ns.n)}${ns.code?" ("+esc(ns.code)+")":""}${ns.th?" · "+esc(ns.th):""} · ${ns.m<1000?ns.m+" ม.":(ns.m/1000).toFixed(1)+" กม."}${o.st?`<br><span class="note">ข้อมูลบริษัท: ${esc(o.st)}</span>`:""}</div>`:""}
+     ${km!=null?`<span>จากบ้าน</span><div class="${distCls(km)}"><b style="color:var(--k)">${km.toFixed(1)} กม.</b> (เส้นตรง)</div>`:`<span>ตำแหน่ง</span><div>ยังไม่มีพิกัด</div>`}
+     ${o&&(o.conf==="low"||o.approx)&&!o.manual?`<span>ความแม่นยำ</span><div class="note">${o.conf==="low"?"ข้อมูลที่อยู่ยังไม่แน่ชัด":"หมุดเป็นตำแหน่งโดยประมาณ"} ควรเช็คอีกครั้ง หรือกด “ย้ายหมุด”</div>`:""}${o&&o.gp&&!o.manual?`<span>พิกัด</span><div class="note">ตรงกับตำแหน่งใน Google Places</div>`:""}${o&&o.note?`<span>หมายเหตุ</span><div class="note">${esc(o.note)}</div>`:""}${o&&o.manual?`<span>ที่มา</span><div class="note">ปักหมุดเอง</div>`:""}</div>
+     <div class="acts">${gm?`<a href="${esc(gm)}" target="_blank" rel="noopener">เส้นทางรถไฟฟ้า (Google Maps) ↗</a>`:""}${o&&/^https:\/\//.test(o.src||"")?`<a href="${esc(o.src)}" target="_blank" rel="noopener" class="note">แหล่งที่อยู่ ↗</a>`:""}</div>
+     <div class="acts"><button id="lCo">ข้อมูลบริษัท</button><button id="lPin">${o&&o.lat?"ย้ายหมุด":"ปักหมุดเอง"}</button>${o&&o.lat?`<button id="lFly">ซูมไปที่ตึก</button>`:""}<button id="lX">ปิด</button></div>
+     ${others.length?`<h3 style="margin-top:14px">ในตึกเดียวกัน</h3>${others.map(id=>`<button class="lrow" data-lid="${esc(id)}">${logoBox(st.co[id])}<span><b>${esc(st.co[id].name)}</b></span><i></i></button>`).join("")}`:""}</div>`}
+  const row=x=>`<button class="lrow ${x.c.id===LOC.sel?"lsel":""}" data-lid="${esc(x.c.id)}">${logoBox(x.c)}<span><b>${esc(x.c.name)}</b><small>${esc(x.o&&x.o.b||"ยังไม่มีพิกัด")}</small></span><i class="${x.km!=null?distCls(x.km):""}">${x.km!=null?x.km.toFixed(1)+" กม.":""}</i></button>`;
+  const side=$("#lside");side.innerHTML=`${card}<div class="sec" style="padding-bottom:6px"><h3>เรียงจากใกล้บ้านไปไกล (${on.length})</h3><p class="note" style="margin:0">ระยะเป็นเส้นตรง เขียว ≤ 6 กม. · เหลือง ≤ 12 กม. · แดง ไกลกว่านั้น</p></div>${on.map(row).join("")}
+   ${off.length?`<div class="sec" style="padding-bottom:6px;border-top:1px solid var(--line)"><h3>ยังไม่มีพิกัด (${off.length})</h3><p class="note" style="margin:0">ไม่มีสำนักงานในกรุงเทพฯ หรือยังหาไม่เจอ คลิกแล้วกด “ปักหมุดเอง”</p></div>${off.map(row).join("")}`:""}
+   <p class="note" style="padding:12px 16px">แผนที่ © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap</p>`;
+  if(LOC.top){side.scrollTop=0;LOC.top=0}
+  document.querySelectorAll("[data-lid]").forEach(b=>b.onclick=()=>{LOC.sel=b.dataset.lid;LOC.top=1;const o=offOf(st.co[LOC.sel]);if(!(LOC.grp||[]).includes(LOC.sel))LOC.grp=null;if(o&&o.lat&&LOC.map)LOC.map.flyTo({center:[o.lng,o.lat],zoom:Math.max(LOC.map.getZoom(),15.5),speed:1.4});renderLoc()});
+  $("#lX")&&($("#lX").onclick=()=>{LOC.sel=null;LOC.grp=null;renderLoc()});
+  $("#lCo")&&($("#lCo").onclick=()=>openCo(sel.id));
+  $("#lPin")&&($("#lPin").onclick=()=>{LOC.mode={t:"pin",id:sel.id};renderLoc()});
+  $("#lFly")&&($("#lFly").onclick=()=>{const o=offOf(sel);LOC.map.flyTo({center:[o.lng,o.lat],zoom:16.5,pitch:55,speed:1.4})});
+}
+
+/* ---------- bank ---------- */
+function renderBank(){
+  $("#fb").innerHTML=`<span>ข้อมูลจริงชุดเดียวที่ AI ใช้เขียนทุกเอกสาร — AI <b>เลือก เรียง และเรียบเรียง</b>ได้ แต่ห้ามแต่งเพิ่ม</span>`;
+  const conf=(st.bank.match(/^(?!#\s).*\[CONFIRM[^\]]*\].*$/gm)||[]).map(l=>l.replace(/^[#\-\s]+/,"").trim());
+  const sal=st.settings.currentSalary||"";
+  $("#view").innerHTML=`<div class="bank"><div class="ed"><div class="row" style="margin:0"><button class="pri" id="bSave">บันทึก</button><span class="note" id="bState"></span></div>
+  <textarea id="bTxt" aria-label="Experience Bank" spellcheck="false">${esc(st.bank)}</textarea></div>
+  <aside><h3>เงินเดือนปัจจุบัน (ส่วนตัว)</h3><div class="row" style="margin:0"><input id="sal" type="number" inputmode="numeric" value="${esc(sal)}" style="width:150px"><span class="note">บาท/เดือน</span><button id="salSave">บันทึก</button></div>
+  <p class="note" style="margin-top:6px">ใช้เทียบกับเงินเดือนในประกาศ และให้ AI คัดตำแหน่งที่น่าจะได้มากกว่าเดิม ตัวเลขนี้จะไม่ถูกใส่ใน Resume</p>
+  <h3 style="margin-top:18px">ต้องยืนยัน (${conf.length})</h3><ul>${conf.map(c=>`<li>${esc(c)}</li>`).join("")||"<li>ครบแล้ว</li>"}</ul>
+  <h3 style="margin-top:18px">ย้ายข้อมูล</h3><p class="note">ส่งออกข้อมูลทั้งหมด (บริษัท ตำแหน่ง เอกสาร Experience Bank) เป็นไฟล์ JSON แล้วนำเข้าในอีกที่ เช่น จากหน้าใน Claude ไปเว็บบน Vercel</p>
+  <div class="row"><button id="xOut">ส่งออก JSON</button><label class="btnlike" for="xIn">นำเข้า JSON</label><input id="xIn" type="file" accept="application/json,.json" hidden></div>
+  <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
+  const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
+  $("#bSave").onclick=async()=>{st.bank=ta.value;$("#bState").textContent="กำลังบันทึก…";await save("profile","bank",{text:st.bank,updatedAt:now()});$("#bState").textContent="บันทึกแล้ว"};
+  $("#xOut").onclick=()=>{const data=JSON.stringify({app:"career-tiers",at:now(),companies:st.co,jobs:st.jobs,bank:st.bank,settings:st.settings});
+    if(downloads)downloads.save({filename:"career-tiers-"+now().slice(0,10)+".json",data}).catch(()=>copy(data));else copy(data)};
+  $("#xIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="career-tiers")throw 0;
+    let n=0;for(const c of Object.values(d.companies||{})){await put(db.collection("companies").doc(c.id),c);n++}
+    for(const j of Object.values(d.jobs||{})){await put(db.collection("jobs").doc(j.id),j);n++}
+    if(d.bank)await put(db.doc("profile/bank"),{text:d.bank,updatedAt:now()});
+    if(d.settings)await put(db.doc("profile/settings"),Object.assign({},st.settings,d.settings));
+    toast("นำเข้าแล้ว "+n+" รายการ")}catch(err){toast("ไฟล์ไม่ถูกต้อง")}e.target.value=""};
+  $("#salSave").onclick=async()=>{st.settings=Object.assign({},st.settings,{currentSalary:+$("#sal").value||0,updatedAt:now()});await save("profile","settings",st.settings);toast("บันทึกแล้ว")};
+}
+
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function hideTip(){tip.classList.remove("on")}
+document.addEventListener("pointerover",e=>{
+  if(e.pointerType!=="mouse"||drag)return;const el=e.target.closest(".tl[data-kind]");if(!el){hideTip();return}
+  let h="";
+  if(el.dataset.kind==="mapjob"){const j=st.jobs[el.dataset.id];if(!j)return;const p=jobPay(j),m=MKT[coOf(j).ind||"other"];
+    h=`<b>${esc(coOf(j).name)}</b><br>${esc(j.title)}<br>${p?Math.round(p.lo/1000)+"–"+Math.round(p.hi/1000)+"k บาท/เดือน"+(p.est?" (AI ประเมิน"+(p.basis?": "+esc(p.basis):"")+")":" (ระบุในประกาศ)"):""}<br>ค่ากลางตลาด ${Math.round(m[2]/1000)}k`}
+  else if(el.dataset.kind==="job"){const j=st.jobs[el.dataset.id];if(!j)return;const c=coOf(j),f=jobFit(j),k=chance(f);
+    h=`<b>${esc(c.name)}</b><br>${esc(j.title)}<br>Fit ${esc(f)} · ${k[1]} · ${esc(j.lang||"?")}${j.salary?"<br>"+esc(j.salary):""}${j.docs?"<br>เอกสาร v"+esc(j.docs.v):""}`}
+  else{const c=st.co[el.dataset.id];if(!c)return;const ls=c.lastScan;
+    h=`<b>${esc(c.name)}</b>${el.dataset.kind==="map"?`<br>โอกาส ${coChance(c)} · ความน่าไป ${coAttr(c)}`:""}<br>${esc((IND.find(i=>i[0]===c.ind)||[])[1]||"ยังไม่จัดหมวด")} · Tier ${esc(c.tier||"U")} · Fit ${esc(c.fit||"–")}${ls?`<br>หาล่าสุด ${esc(days(ls.at))} · พบ ${esc(ls.found)} · เลือก ${esc(ls.picked||0)}`:""}${el.dataset.kind==="dock"?"<br>คลิกเพื่อเลือก · ลากไป Radar เพื่อให้ AI หา":""}`}
+  tip.innerHTML=h;const r=el.getBoundingClientRect();tip.classList.add("on");
+  const w=tip.offsetWidth,hh=tip.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-hh-8;if(y<4)y=r.bottom+8;x=Math.max(6,Math.min(innerWidth-w-6,x));tip.style.left=x+"px";tip.style.top=y+"px";
+});
+document.addEventListener("scroll",hideTip,true);
+
+/* ---------- drag ---------- */
+let drag=null;
+document.addEventListener("pointerdown",e=>{
+  const el=e.target.closest(".tl[data-kind]");if(!el||e.button>0||el.closest("#sheet"))return;
+  drag={el,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=="mouse",id:el.dataset.id,kind:el.dataset.kind};
+  if(drag.touch)drag.timer=setTimeout(()=>{if(drag&&!drag.moved)start(drag.x,drag.y)},300);
+});
+function start(x,y){if(!drag)return;hideTip();drag.on=true;const g=drag.el.cloneNode(true);g.classList.add("ghost");g.classList.remove("sel");document.body.appendChild(g);drag.g=g;drag.el.classList.add("ph");$("#trash").classList.add("on");mv(x,y);navigator.vibrate&&navigator.vibrate(8)}
+const tsel=k=>(k==="map"||k==="mapjob")?"[data-none]":(k==="job"?"[data-drop]":k==="dock"?'[data-drop="radar"]':"[data-drop-t]")+",[data-drop-x]";
+function mv(x,y){drag.g.style.left=x+"px";drag.g.style.top=y+"px";document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"));const el=document.elementFromPoint(x,y),t=el&&el.closest(tsel(drag.kind));t&&t.classList.add("hot")}
+document.addEventListener("pointermove",e=>{if(!drag)return;const d=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
+  if(!drag.on){if(drag.touch){if(d>8){drag.moved=true;clearTimeout(drag.timer)}}else if(d>5)start(e.clientX,e.clientY);return}mv(e.clientX,e.clientY)});
+document.addEventListener("touchmove",e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+document.addEventListener("pointercancel",()=>{$("#trash").classList.remove("on");if(!drag)return;clearTimeout(drag.timer);if(drag.on){drag.g&&drag.g.remove();drag.el.classList.remove("ph");document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"))}drag=null});
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(".tl"))e.preventDefault()});
+document.addEventListener("pointerup",e=>{
+  if(!drag)return;clearTimeout(drag.timer);const d=drag;drag=null;
+  if(!d.on){if(d.moved)return;if(d.kind==="job"||d.kind==="mapjob")openJob(d.id);else if(d.kind==="dock"){st.sel.has(d.id)?st.sel.delete(d.id):st.sel.add(d.id);render()}else openCo(d.id);return}
+  d.g.remove();d.el.classList.remove("ph");document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"));
+  const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest(tsel(d.kind));$("#trash").classList.remove("on");if(!t)return;
+  if(t.dataset.dropX){(d.kind==="job"||d.kind==="mapjob")?removeJob(d.id):removeCo(d.id);return}
+  if(d.kind==="job")moveJob(d.id,t.dataset.drop);
+  else if(d.kind==="dock")scanMany([d.id]);
+  else{const c=st.co[d.id];if(c&&c.tier!==t.dataset.dropT){c.tier=t.dataset.dropT;saveCo(c);render()}}
+});
+function removeJob(id){const j=st.jobs[id];if(!j)return;const bak=JSON.parse(JSON.stringify(j));delete st.jobs[id];delDoc("jobs",id);if(st.sheet&&st.sheet.id===id)closeSheet();render();
+  toast(`ลบ “${j.title}” แล้ว`,["เลิกทำ",()=>{st.jobs[id]=bak;saveJob(bak);render()}])}
+function removeCo(id){const c=st.co[id];if(!c)return;const bak=JSON.parse(JSON.stringify(c));const js=Object.values(st.jobs).filter(j=>j.companyId===id&&!j.docs&&j.stage==="radar").map(j=>JSON.parse(JSON.stringify(j)));
+  delete st.co[id];delDoc("companies",id);js.forEach(j=>{delete st.jobs[j.id];delDoc("jobs",j.id)});st.sel.delete(id);if(st.sheet&&st.sheet.id===id)closeSheet();render();
+  toast(`ลบ ${c.name}${js.length?` และ ${js.length} ตำแหน่งใน Radar`:""} แล้ว`,["เลิกทำ",()=>{st.co[id]=bak;saveCo(bak);js.forEach(j=>{st.jobs[j.id]=j;saveJob(j)});render()}])}
+function moveJob(id,s){
+  const j=st.jobs[id];if(!j||j.stage===s)return;
+  j.stage=s;j.stageAt=Object.assign({},j.stageAt,{[s]:now()});saveJob(j);render();
+  if(s==="prepared"&&!j.docs){openJob(id,"resume");generate(id)}
+  if(s==="applied")toast("ย้ายไป Applied แล้ว — บันทึกไว้ด้วยว่าส่งเอกสารเวอร์ชันไหน");
+}
+
+/* ---------- sheet ---------- */
+let lastSheet="";
+function openSheet(title,html){const key=JSON.stringify(st.sheet),B=$("#shBody"),keep=key===lastSheet&&$("#sheet").classList.contains("on")?B.scrollTop:0;lastSheet=key;$("#shTitle").textContent=title;B.innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");B.scrollTop=keep;fitPreviews()}
+function closeSheet(){st.sheet=null;lastSheet="";$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
+$("#shClose").onclick=closeSheet;$("#scrim").onclick=closeSheet;addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet)closeSheet()});
+function fitPreviews(){document.querySelectorAll(".pv").forEach(p=>{const r=p.firstElementChild;if(!r)return;const z=p.clientWidth/1190;r.style.zoom=z;})}
+addEventListener("resize",fitPreviews);
+
+function lorList(){const sec=st.bank.split(/^## LETTERS OF RECOMMENDATION/m)[1]||"";return sec.split(/\n- /).slice(1).map(x=>{const [h,...r]=x.split("\n");return{h:h.trim(),body:r.join(" ").replace(/\s+/g," ").trim()}})}
+function openJob(id,tab){
+  const j=st.jobs[id];if(!j)return;st.sheet={type:"job",id};if(tab)st.tab=tab;
+  const c=coOf(j),f=jobFit(j),k=chance(f),b=st.busy[id],D=j.docs,cur=+st.settings.currentSalary||0,sm=salMin(j.salary);
+  const T=[["jd","JD"],["fit","Fit"],["resume","Resume"],["cover","Cover Letter"],["lor","LoR"],["notes","บันทึก"]];
+  let pane="";
+  if(st.tab==="jd")pane=`${j.needsJd?`<p class="note" style="margin-bottom:8px">นี่เป็น JD ย่อจากผลค้นหา ตอนให้ AI เตรียมเอกสาร ระบบจะดึง JD ฉบับเต็มจากลิงก์ให้ก่อน หรือ Oat จะวางเองก็ได้</p>`:""}<label for="jdTxt">Job description</label><textarea id="jdTxt" rows="16">${esc(j.jd||"")}</textarea><div class="row"><button id="jdSave">บันทึก JD</button></div>`;
+  if(st.tab==="fit"){const F=D&&D.fit;pane=`<div class="kv"><span>ประเมินเบื้องต้น</span><div>${esc(j.fitNote||"—")}</div>${j.salary?`<span>เงินเดือนในประกาศ</span><div>${esc(j.salary)}${cur&&sm?` · ${sm>cur?"มากกว่าปัจจุบัน +"+Math.round((sm/cur-1)*100)+"%":"ต่ำกว่าหรือเท่ากับปัจจุบัน"}`:""}</div>`:""}</div>`+(F?`<div class="sh"><div class="row" style="margin:0;align-items:flex-end;--k:var(${chance(F.score)[2]})"><div class="fitbig">${esc(F.score)}</div><div class="note">${esc(chance(F.score)[1])} · AI เทียบ JD กับ Experience Bank<br>${esc(F.verdict||"")}</div></div>
+    <h3 style="margin-top:14px">จุดแข็งที่ตรง</h3><ul class="blist">${(F.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h3 style="margin-top:12px">ช่องว่าง / ความเสี่ยง</h3><ul class="blist">${(F.gaps||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h3 style="margin-top:12px">เตรียมไว้ก่อนสัมภาษณ์</h3><ul class="blist">${(F.prepare||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${F.english?`<h3 style="margin-top:12px">ภาษาอังกฤษ</h3><p class="note">${esc(F.english)}</p>`:""}
+    <h3 style="margin-top:12px">Keywords</h3><div class="kw">${(F.matched||[]).map(x=>`<span class="chip k" style="--k:var(--c1)">${esc(x)}</span>`).join("")}${(F.missing||[]).map(x=>`<span class="chip">${esc(x)} ✕</span>`).join("")}</div></div>`:`<p class="note" style="margin-top:12px">ให้ AI เตรียมเอกสารเพื่อดูการวิเคราะห์ Fit แบบละเอียด</p>`)}
+  if(st.tab==="resume")pane=D&&D.resume?`<div class="row" style="margin:0 0 10px"><button id="dlR">ดาวน์โหลด Resume (.html → สั่งพิมพ์เป็น PDF)</button><button id="cpR">คัดลอกข้อความ</button></div><div class="pv">${resumeHTML(D.resume)}</div>${(D.resume.changes||[]).length?`<div class="sh"><h3>AI ปรับอะไรให้ตำแหน่งนี้</h3><ul class="blist">${D.resume.changes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`:`<p class="note">${b?esc(b):"ยังไม่มี Resume สำหรับตำแหน่งนี้ — กด “ให้ AI เตรียมเอกสาร” ด้านบน"}</p>${!b&&j.lastError?`<div class="err"><b>ครั้งล่าสุดไม่สำเร็จ</b> (${esc(days(j.lastError.at))})<br>${esc(j.lastError.msg)}${j.lastError.step?`<br><span class="note">ค้างที่: ${esc(j.lastError.step)}</span>`:""}</div>`:""}`;
+  if(st.tab==="cover")pane=D&&D.cover?`<div class="row" style="margin:0 0 10px"><button id="dlC">ดาวน์โหลด .html</button><button id="cpC">คัดลอกข้อความ</button></div><div class="pv">${letterHTML(D.cover,c.name)}</div>${D.cover.why?`<div class="sh"><h3>คำตอบ “Why ${esc(c.name)}?” สำหรับฟอร์มสมัคร</h3><div class="cvtxt">${esc(D.cover.why)}</div></div>`:""}`:`<p class="note">${b?"AI กำลังเขียน Cover Letter…":"ยังไม่มี Cover Letter"}</p>`;
+  if(st.tab==="lor"){const L=lorList(),P=D&&D.lor;pane=`${P&&(P.pick||[]).length?`<h3>AI แนะนำให้ใช้กับตำแหน่งนี้</h3><ul class="blist">${P.pick.map(p=>`<li><b>${esc(p.name)}</b> — ${esc(p.why)}</li>`).join("")}</ul>${P.ask?`<h3 style="margin-top:12px">ข้อความขอให้ผู้รับรองอัปเดตจดหมาย (แก้ก่อนส่ง)</h3><div class="cvtxt">${esc(P.ask)}</div><div class="row"><button id="cpAsk">คัดลอก</button></div>`:""}<div class="sh"></div>`:""}
+    <h3>จดหมายที่มี (${L.length})</h3><p class="note" style="margin-bottom:8px">ทั้ง 4 ฉบับลงวันที่ ส.ค. 2025 และเขียนถึง SCB 10X (Associate, VC) ถ้าจะใช้กับบริษัทอื่น ควรขอให้ผู้รับรองแก้ชื่อผู้รับและตำแหน่งให้ก่อน</p>${L.map(x=>`<div class="lor"><b>${esc(x.h)}</b><br><span class="note">${esc(x.body)}</span></div>`).join("")}`}
+  if(st.tab==="notes")pane=`<label for="nTxt">บันทึก</label><textarea id="nTxt" rows="7">${esc(j.notes||"")}</textarea>
+    <label for="nIv">วัน-เวลาสัมภาษณ์</label><input id="nIv" type="datetime-local" value="${esc(j.interviewAt||"")}">
+    <label for="nOut">ผลลัพธ์</label><select id="nOut"><option value="">—</option>${[["offer","ได้ offer"],["rejected","ไม่ผ่าน"],["withdrawn","ถอนตัว"]].map(([v,n])=>`<option value="${v}" ${j.outcome===v?"selected":""}>${n}</option>`).join("")}</select>
+    <div class="row"><button id="nSave" class="pri">บันทึก</button><span class="sp"></span><button class="danger jDelX">ลบตำแหน่งนี้</button></div>`;
+  openSheet("ตำแหน่ง",`<div class="hero"><div class="tl ring" style="--k:var(${k[2]})">${logoBox(c)}</div><div><div class="co">${esc(c.name)}${j.location?" · "+esc(j.location):""}</div><h2>${esc(j.title)}</h2>
+  <div class="row"><span class="chip k" style="--k:var(${k[2]})">Fit ${esc(f||"–")} · ${k[1]}</span><span class="chip ${c.tier==="S"?"s":""}">Tier ${esc(c.tier||"U")}</span><span class="chip">${esc(j.lang||"?")} · ${esc(LANG[j.lang]||"")}</span>${j.salary?`<span class="chip">${esc(j.salary)}</span>`:""}${j.verified?`<span class="chip">ยืนยัน ${esc(j.verified)}</span>`:""}</div>
+  <div class="row">${/^https:\/\//.test(j.url||"")?`<a href="${esc(j.url)}" target="_blank" rel="noopener">เปิดประกาศ / สมัคร ↗</a><span class="note">${esc(j.source||"")}</span>`:""}<span class="sp"></span><button class="danger jDelX" title="ลบตำแหน่งนี้">ลบ</button></div></div></div>
+  <div class="row seg" role="group" aria-label="ขั้นตอน" style="margin-top:14px">${STAGES.map(([s,n])=>`<button data-st="${s}" class="${j.stage===s?"on":""}">${n}</button>`).join("")}</div>
+  <div class="cta"><p>${!sample?"เปิดหน้านี้ใน Claude เพื่อใช้ AI เขียนเอกสาร":b?esc(b):D?`เอกสารเวอร์ชัน ${esc(D.v)} · ${esc(new Date(D.at).toLocaleString("th-TH"))}`:"AI จะดึง JD เต็ม วิเคราะห์ Fit แล้วเขียน Resume (เทมเพลต PHATTRA) และ Cover Letter จาก Experience Bank เท่านั้น"}</p>
+  <button class="pri" id="gen" ${!sample||b?"disabled":""}>${D?"เขียนใหม่ (เวอร์ชันถัดไป)":"ให้ AI เตรียมเอกสาร"}</button></div>
+  <div class="tabs seg" role="tablist">${T.map(([x,n])=>`<button role="tab" data-tab="${x}" class="${st.tab===x?"on":""}">${n}</button>`).join("")}</div><div class="pane">${pane}</div>`);
+  const B=$("#shBody");
+  B.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>openJob(id,x.dataset.tab));
+  B.querySelectorAll("[data-st]").forEach(x=>x.onclick=()=>{moveJob(id,x.dataset.st);openJob(id)});
+  $("#gen")&&($("#gen").onclick=()=>generate(id));
+  $("#jdSave")&&($("#jdSave").onclick=()=>{j.jd=$("#jdTxt").value;j.needsJd=false;saveJob(j);toast("บันทึก JD แล้ว")});
+  $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;j.outcome=$("#nOut").value;saveJob(j);render();toast("บันทึกแล้ว")});
+  B.querySelectorAll(".jDelX").forEach(x=>x.onclick=()=>removeJob(id));
+  $("#cpAsk")&&($("#cpAsk").onclick=()=>copy(D.lor.ask));
+  const fn=x=>`${x}_Phattaraphon_${(c.name||"").replace(/[^A-Za-z0-9]+/g,"-")}_${(j.title||"").replace(/[^A-Za-z0-9]+/g,"-").slice(0,40)}.html`;
+  $("#dlR")&&($("#dlR").onclick=()=>dl(fn("Resume"),docWrap("Resume — "+contact().name,resumeHTML(D.resume))));
+  $("#cpR")&&($("#cpR").onclick=()=>copy(resumeText(D.resume)));
+  $("#dlC")&&($("#dlC").onclick=()=>dl(fn("CoverLetter"),docWrap("Cover Letter — "+contact().name,letterHTML(D.cover,c.name))));
+  $("#cpC")&&($("#cpC").onclick=()=>copy(coverText(D.cover)));
+}
+function openCo(id){
+  const c=st.co[id];if(!c)return;st.sheet={type:"co",id};
+  const js=Object.values(st.jobs).filter(j=>j.companyId===id),ls=c.lastScan;
+  openSheet("บริษัท",`<div class="hero"><div class="tl">${logoBox(c)}</div><div><div class="co">${esc((IND.find(i=>i[0]===c.ind)||[])[1]||"ยังไม่จัดหมวด")}</div><h2>${esc(c.name)}</h2>
+  <div class="row"><span class="chip k" style="--k:var(${chance(c.fit)[2]})">Fit ${esc(c.fit||"–")}</span><span class="chip">รายได้ ${"฿".repeat(c.pay||2)}</span><span class="chip">${esc(c.lang||"?")} · ${esc(LANG[c.lang]||"")}</span></div>
+  <div class="row">${/^https:\/\//.test(c.careers||"")?`<a href="${esc(c.careers)}" target="_blank" rel="noopener">${esc((c.domain||c.careers).replace(/^https:\/\//,""))} ↗</a>`:""}<span class="sp"></span><button class="danger cDelX">ลบบริษัท</button></div></div></div>
+  <p style="margin-top:14px">${esc(c.why||"")}</p>
+  <div class="cta"><p>${st.scan[id]?"AI กำลังหาตำแหน่งจาก LinkedIn, JobsDB และเว็บบริษัท…":ls?`หาล่าสุด ${esc(days(ls.at))} · พบ ${esc(ls.found)} ประกาศ · เลือกเข้า Radar ${esc(ls.picked||0)}`:"ยังไม่เคยให้ AI หาตำแหน่งของบริษัทนี้"}</p><button class="pri" id="cScan" ${st.scan[id]||!mcp?"disabled":""}>ให้ AI หาตำแหน่งที่เปิด</button></div>
+  <div class="sh"><h3>Tier</h3><div class="seg">${TIERS.map(([t,l,n])=>`<button data-tier="${t}" class="${(c.tier||"U")===t?"on":""}">${l}</button>`).join("")}</div>
+  <label for="cInd">อุตสาหกรรม</label><select id="cInd"><option value="">ยังไม่จัดหมวด</option>${IND.map(([x,n])=>`<option value="${x}" ${c.ind===x?"selected":""}>${esc(n)}</option>`).join("")}</select>
+  <label for="cFit">Fit (0–100, ประเมินเบื้องต้น แก้ได้)</label><input id="cFit" type="number" min="0" max="100" value="${esc(c.fit||"")}">
+  <label for="cPay">ระดับรายได้ (ประเมิน)</label><select id="cPay">${[[1,"฿ ต่ำกว่าตลาด"],[2,"฿฿ ใกล้ตลาด"],[3,"฿฿฿ สูงกว่าตลาด"],[4,"฿฿฿฿ สูงมาก"]].map(([v,n])=>`<option value="${v}" ${(c.pay||2)==v?"selected":""}>${n}</option>`).join("")}</select>
+  <label for="cWhy">เหตุผล / โน้ต</label><textarea id="cWhy" rows="3">${esc(c.why||"")}</textarea>
+  <div class="row"><button id="cSave" class="pri">บันทึก</button><span class="sp"></span><button class="danger cDelX">ลบบริษัท</button></div></div>
+  <div class="sh"><h3>ตำแหน่ง (${js.length})</h3><div class="row">${js.map(jobTile).join("")||`<span class="note">ยังไม่มี</span>`}</div><div class="row"><button id="cAdd">+ เพิ่มตำแหน่งเอง</button></div></div>
+  <p class="note" style="margin-top:14px">Fit และรายได้ (฿–฿฿฿฿) เป็นการประเมินเบื้องต้นจากโปรไฟล์ ไม่ใช่ข้อมูลเงินเดือนจริง</p>`);
+  const B=$("#shBody");
+  B.querySelectorAll("[data-tier]").forEach(x=>x.onclick=()=>{c.tier=x.dataset.tier;saveCo(c);render();openCo(id)});
+  B.querySelectorAll(".tl[data-kind=job]").forEach(x=>x.onclick=()=>openJob(x.dataset.id,"jd"));
+  $("#cScan").onclick=()=>scanMany([id]);
+  $("#cSave").onclick=()=>{c.fit=Math.max(0,Math.min(100,+$("#cFit").value||0));c.why=$("#cWhy").value;c.pay=+$("#cPay").value||2;c.ind=$("#cInd").value||null;saveCo(c);render();toast("บันทึกแล้ว")};
+  $("#cAdd").onclick=()=>jobForm(id);
+  B.querySelectorAll(".cDelX").forEach(x=>x.onclick=()=>removeCo(id));
+}
+function jobForm(preCo){
+  const cs=Object.values(st.co).sort((a,b)=>a.name.localeCompare(b.name));st.sheet={type:"form"};
+  openSheet("เพิ่มตำแหน่ง",`<form id="jf"><label for="fCo">บริษัท</label><select id="fCo">${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===preCo?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+  <label for="fTi">ชื่อตำแหน่ง</label><input id="fTi" required><label for="fUrl">ลิงก์ประกาศ (https://…)</label><input id="fUrl" type="url">
+  <label for="fLang">ภาษาที่ใช้ทำงาน</label><select id="fLang">${Object.entries(LANG).map(([x,v])=>`<option value="${x}">${x} · ${v}</option>`).join("")}</select>
+  <label for="fJd">Job description (เว้นว่างได้ ถ้ามีลิงก์ AI จะดึงให้)</label><textarea id="fJd" rows="10"></textarea><div class="row"><button class="pri" type="submit">เพิ่มเข้า Radar</button></div></form>`);
+  $("#jf").onsubmit=e=>{e.preventDefault();const id="j-"+Date.now().toString(36),t=now(),jd=$("#fJd").value;
+    st.jobs[id]={id,companyId:$("#fCo").value,title:$("#fTi").value.trim(),url:$("#fUrl").value.trim(),location:"Bangkok",jd,needsJd:jd.length<400,stage:"radar",lang:$("#fLang").value,fit:0,fitNote:"",createdAt:t,stageAt:{radar:t}};
+    saveJob(st.jobs[id]);render();openJob(id,"jd");toast("เพิ่มตำแหน่งแล้ว")};
+}
+$("#addJob").onclick=()=>jobForm();$("#addNames").onclick=namesForm;
+
+/* ---------- connectors (Firecrawl) ---------- */
+function mcpErr(e){const c=e&&e.code;return c==="server_not_connected"?"ยังไม่ได้เชื่อม Firecrawl — เพิ่มได้ที่ claude.ai Settings → Connectors":c==="needs_reauth"?"Firecrawl หลุดการเชื่อมต่อ — เชื่อมใหม่ใน Settings → Connectors":c==="not_in_manifest"||c==="approval_required"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Firecrawl":c==="server_unavailable"?"Firecrawl ไม่ตอบสนองชั่วคราว ลองใหม่อีกครั้ง":"Firecrawl ใช้ไม่ได้ ("+(c||"error")+")"}
+const OBJ="Find open roles in Bangkok/Thailand that fit Oat (AI transformation, AI product owner, automation, strategy, PE/VC) for his private job tracker";
+async function fc(tool,input){const r=await mcp.callTool(FC,tool,Object.assign({objective:OBJ},input),{cache:false});return r&&r.payload}
+async function findPostings(c){
+  const out=[],seen=new Set();const add=(p)=>{if(!p.url||seen.has(p.url)||!/^https:\/\//.test(p.url))return;seen.add(p.url);out.push(p)};
+  const name=c.name.replace(/\(.*?\)/g,"").trim();
+  const tasks=[
+    fc("jobs_search",{company:c.domain||name,limit:25,max_credits:30}).then(p=>(p&&p.results||[]).forEach(r=>add({title:r.title,url:r.url,source:r.source||"board",loc:r.location||"",status:r.status,snippet:(r.description||"").slice(0,400),desc:r.description||""}))),
+    fc("firecrawl_search",{query:`"${name}" jobs Bangkok site:linkedin.com/jobs`,limit:8,sources:["web"]}).then(p=>((p&&p.data&&p.data.web)||[]).forEach(r=>/linkedin\.com\/jobs\/view/.test(r.url)&&add({title:r.title,url:r.url,source:"LinkedIn",snippet:r.description||""}))),
+    fc("firecrawl_search",{query:`"${name}" site:th.jobsdb.com/job`,limit:8,sources:["web"]}).then(p=>((p&&p.data&&p.data.web)||[]).forEach(r=>/jobsdb\.com\/(th\/)?job\/\d+/.test(r.url)&&add({title:r.title,url:r.url,source:"JobsDB",snippet:r.description||""}))),
+  ];
+  const res=await Promise.allSettled(tasks);
+  const fails=res.filter(r=>r.status==="rejected");
+  if(fails.length===tasks.length)throw fails[0].reason;
+  return out.slice(0,40);
+}
+async function scanMany(ids){
+  if(!mcp){toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
+  if(!sample){toast("เปิดหน้านี้ใน Claude เพื่อใช้ AI");return}
+  ids=ids.filter(id=>st.co[id]&&!st.scan[id]);if(!ids.length)return;
+  ids.forEach(id=>st.scan[id]=1);render();if(st.sheet&&st.sheet.type==="co")openCo(st.sheet.id);
+  let total=0;
+  for(const id of ids){
+    const c=st.co[id];
+    try{
+      const P=await findPostings(c);let picked=[];
+      if(P.length){
+        const list=P.map((p,i)=>`[${i}] ${p.title} | ${p.source} | ${p.loc||""} | ${(p.snippet||"").replace(/\s+/g," ").slice(0,220)}`).join("\n");
+        const R=await sample.json(`You screen job postings for one candidate. Candidate profile (facts only):\n<<<BANK\n${bankForAI().slice(0,9000)}\nBANK>>>\nCurrent salary: ${st.settings.currentSalary||"unknown"} THB/month. He wants Bangkok roles in AI transformation, AI product owner, automation, internal AI tooling, strategy, PE/VC or advisory; strongest at solo end-to-end building; spoken English is his weakest point.\nCompany: ${c.name}\nPostings found:\n${list}\nPick at most 4 postings at ${c.name} (ignore other employers, internships, fresh-grad, pure software-engineering/coding roles, and roles outside Thailand unless remote) where he has a real chance and the role is likely a step up from his salary. Return ONLY JSON: {"picks":[{"i":index,"fit":0-100,"lang":"TH|MIX|EN","why":"Thai, one sentence: why it fits and the main gap"}]}. Use only indices from the list. Empty picks if none fit.`,{modelTier:"default"});
+        picked=((R&&R.picks)||[]).filter(x=>Number.isInteger(x.i)&&P[x.i]).slice(0,4);
+        for(const x of picked){const p=P[x.i];const jid="j-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+          if(Object.values(st.jobs).some(j=>j.url===p.url))continue;const t=now();
+          const desc=(p.desc||"").length>600?p.desc:"";
+          st.jobs[jid]={id:jid,companyId:id,title:String(p.title||"").replace(/\s+(at|ที่)\s+.*$/i,"").slice(0,120),url:p.url,location:p.loc||"Bangkok",jd:desc||p.snippet||"",needsJd:!desc,stage:"radar",fit:Math.max(0,Math.min(100,+x.fit||0)),fitNote:String(x.why||""),lang:["TH","MIX","EN"].includes(x.lang)?x.lang:"MIX",source:p.source,verified:p.status==="open"?new Date().toISOString().slice(0,10)+" (board)":"",createdAt:t,stageAt:{radar:t}};
+          await saveJob(st.jobs[jid]);total++}
+      }
+      c.lastScan={at:now(),found:P.length,picked:picked.length};await saveCo(c);
+    }catch(e){toast(mcpErr(e));delete st.scan[id];render();if(e&&["server_not_connected","needs_reauth","not_in_manifest","approval_required"].includes(e.code))break;continue}
+    delete st.scan[id];render();
+  }
+  ids.forEach(id=>delete st.scan[id]);render();if(st.sheet&&st.sheet.type==="co")openCo(st.sheet.id);
+  toast(total?`เพิ่ม ${total} ตำแหน่งเข้า Radar แล้ว`:"ยังไม่พบตำแหน่งที่เข้าเกณฑ์ (ดูจำนวนที่พบในรายละเอียดบริษัท)");
+}
+function namesForm(){
+  st.sheet={type:"form"};
+  openSheet("เพิ่มรายชื่อบริษัท",`<form id="nf"><p class="note">พิมพ์ชื่อบริษัท คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่ (ทีละ 10–20 ชื่อก็ได้) AI จะหาเว็บไซต์ อุตสาหกรรม และประเมิน Fit ให้ ทุกบริษัทจะเข้าไปรอที่ <b>Buffer</b> ก่อน แล้ว Oat ค่อยลากไปจัด Tier เอง</p>
+  <label for="nTx">ชื่อบริษัท</label><textarea id="nTx" rows="8" placeholder="Bitkub, Binance TH, Finnomena, SCB 10X, SCBX, Token X"></textarea>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px"><input id="nScan" type="checkbox" checked style="width:auto"> หาตำแหน่งที่เปิดอยู่ให้ทันที (LinkedIn, JobsDB, เว็บบริษัท)</label>
+  <div class="row"><button class="pri" type="submit">เพิ่มเข้า Buffer</button></div><p class="note" style="margin-top:10px">การค้นหาใช้เครดิต Firecrawl ประมาณ 5–40 ต่อบริษัท ส่วนโลโก้ของบริษัทใหม่จะแสดงเป็นตัวอักษรย่อก่อน ถ้าอยากได้โลโก้จริง ส่งรายชื่อมาให้ Claude ในแชตเพิ่มให้ได้</p></form>`);
+  $("#nf").onsubmit=async e=>{e.preventDefault();
+    const names=[...new Set($("#nTx").value.split(/[,\n،、]+/).map(s=>s.trim()).filter(Boolean))].slice(0,30);
+    if(!names.length)return;const doScan=$("#nScan").checked;
+    const exist=new Map(Object.values(st.co).map(c=>[c.name.toLowerCase(),c.id]));
+    const ids=[];
+    for(const n of names){if(exist.has(n.toLowerCase())){ids.push(exist.get(n.toLowerCase()));continue}
+      const id="c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+      st.co[id]={id,name:n,ind:null,tier:"U",fit:0,pay:0,lang:"",why:"",logo:null,careers:"",enriching:true};await saveCo(st.co[id]);ids.push(id)}
+    closeSheet();setView("tiers");toast(`เพิ่ม ${names.length} บริษัทเข้า Buffer แล้ว — AI กำลังหาข้อมูล`);
+    await enrich(ids.filter(id=>st.co[id]&&st.co[id].enriching));
+    if(doScan)scanMany(ids);
+  };
+}
+async function enrich(ids){
+  if(!ids.length)return;
+  if(!sample){toast("เปิดหน้านี้ใน Claude เพื่อให้ AI หาข้อมูลบริษัท");return}
+  const ctx={};
+  if(mcp){await Promise.allSettled(ids.map(id=>fc("firecrawl_search",{query:`${st.co[id].name} company Thailand official website`,limit:3,sources:["web"]}).then(p=>{ctx[id]=((p&&p.data&&p.data.web)||[]).map(r=>`${r.title} | ${r.url} | ${(r.description||"").slice(0,160)}`).join("\n")})))}
+  const list=ids.map(id=>`ID ${id}: "${st.co[id].name}"\n${ctx[id]||"(no search results)"}`).join("\n\n");
+  try{
+    const R=await sample.json(`For each company below (Thailand context), identify it and return facts for a private job tracker. Candidate: Thai, Bangkok, AI-augmented marketing strategist with crypto research, UX and fund background, wants AI transformation / AI product / strategy / PE-VC roles; current salary ${st.settings.currentSalary||"unknown"} THB/month.\n${list}\nIndustries (use one key): ${IND.map(i=>i[0]+"="+i[1]).join(", ")}.\nReturn ONLY JSON {"items":[{"id":"","name":"proper display name","domain":"example.com or empty if unsure","ind":"key","why":"Thai, one sentence on what the company does and why it may fit him","fit":0-100,"pay":1-4,"lang":"TH|MIX|EN"}]}. Use the search results for the domain; leave domain empty if unsure. fit = chance he gets a good role there.`,{modelTier:"default"});
+    for(const x of (R&&R.items)||[]){const c=st.co[x.id];if(!c)continue;
+      const dom=String(x.domain||"").replace(/^https?:\/\//,"").replace(/\/.*$/,"").toLowerCase();
+      Object.assign(c,{name:String(x.name||c.name).slice(0,60),domain:/^[a-z0-9.-]+\.[a-z]{2,}$/.test(dom)?dom:"",ind:INDK.includes(x.ind)?x.ind:"other",why:String(x.why||""),fit:Math.max(0,Math.min(100,+x.fit||0)),pay:Math.max(1,Math.min(4,+x.pay||2)),lang:["TH","MIX","EN"].includes(x.lang)?x.lang:"MIX"});
+      c.careers=c.domain?"https://"+c.domain:"";delete c.enriching;await saveCo(c)}
+  }catch(e){toast(e&&e.code==="rate_limited"?"AI ถูกใช้ถี่เกินไป รอสักครู่":"AI หาข้อมูลบริษัทไม่สำเร็จ");ids.forEach(id=>{const c=st.co[id];if(c&&c.enriching){delete c.enriching;saveCo(c)}})}
+  render();
+}
+async function categorize(){
+  const ids=Object.values(st.co).filter(c=>!INDK.includes(c.ind)||c.ind==="other").map(c=>c.id);
+  if(!ids.length){toast("ทุกบริษัทมีหมวดแล้ว");return}
+  if(!sample){toast("เปิดหน้านี้ใน Claude เพื่อใช้ AI");return}
+  toast(`AI กำลังจัดหมวด ${ids.length} บริษัท…`);
+  try{const R=await sample.json(`Assign each Thai company to one industry key: ${IND.map(i=>i[0]+"="+i[1]).join(", ")}.\n${ids.map(id=>`${id}: ${st.co[id].name} (${st.co[id].domain||""}) ${st.co[id].why||""}`).join("\n")}\nReturn ONLY JSON {"items":[{"id":"","ind":"key"}]}.`,{modelTier:"quick"});
+    for(const x of (R&&R.items)||[]){const c=st.co[x.id];if(c&&INDK.includes(x.ind)){c.ind=x.ind;await saveCo(c)}}
+    st.group=true;render();toast("จัดหมวดเรียบร้อย");
+  }catch(e){toast("AI จัดหมวดไม่สำเร็จ")}
+}
+
+/* ---------- AI documents ---------- */
+const bankForAI=()=>st.bank.split("\n").filter(l=>!/^\s*\[CONFIRM\]/.test(l)).join("\n");
+function contact(){const g=k=>((st.bank.match(new RegExp("^"+k+":\\s*(.+)$","mi"))||[])[1]||"").trim();
+  return{name:g("Name").replace(/\s*\(.*\)/,""),email:g("Email"),phone:g("Phone"),web:g("Portfolio"),li:g("LinkedIn"),loc:g("Location")}}
+async function fullJd(j){
+  if(!mcp||!/^https:\/\//.test(j.url||""))return;
+  try{const p=await fc("jobs_search",{url:j.url});const d=p&&p.results&&p.results[0]&&p.results[0].description;
+    if(d&&d.length>400){j.jd=cleanJd(d,j.title);j.needsJd=false;return}}catch(e){}
+  try{const p=await fc("firecrawl_scrape",{url:j.url,formats:["markdown"],onlyMainContent:true});const m=p&&(p.markdown||(p.data&&p.data.markdown));if(m&&m.length>400){j.jd=cleanJd(m,j.title);j.needsJd=false}}catch(e){}
+}
+function cleanJd(t,title){let i=t.indexOf(String(title||"").slice(0,20));if(i>0)t=t.slice(i);for(const m of["Report this job ad","Be careful","Employer questions","Your application will include"]){const k=t.indexOf(m);if(k>0)t=t.slice(0,k)}
+  return t.replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/!\S*/g,"").replace(/\n{3,}/g,"\n\n").trim().slice(0,16000)}
+/* robust JSON ask: text mode, tolerant parse, retry once on a lower tier */
+function parseLoose(t){if(!t)return null;t=String(t).replace(/^\s*```(?:json)?/i,"").replace(/```\s*$/,"");
+  const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<=a)return null;let x=t.slice(a,b+1);
+  try{return JSON.parse(x)}catch(e){}
+  try{return JSON.parse(x.replace(/,\s*([}\]])/g,"$1").replace(/[\u201c\u201d]/g,'"'))}catch(e){return null}}
+async function askJSON(prompt,need,tiers=["default","complex"]){
+  let last=null;
+  for(const tier of tiers){
+    try{const r=await sample(prompt+"\nOutput the JSON object only, no markdown fences, no commentary.",{modelTier:tier,cache:false});
+      const o=parseLoose(r&&r.text);if(o&&need.every(k=>o[k]))return o;
+      last={code:r&&r.truncated?"truncated":"bad_json",message:(r&&r.truncated?"คำตอบยาวเกินจนถูกตัด":"AI ตอบกลับไม่เป็น JSON")+" ("+tier+")"};}
+    catch(e){if(e&&(e.code==="not_granted"||e.code==="rate_limited"))throw e;
+      const o=parseLoose(e&&e.text);if(o&&need.every(k=>o[k]))return o;last=e}
+  }
+  throw last||{code:"bad_output",message:"ไม่ได้ผลลัพธ์"};
+}
+async function generate(id){
+  const j=st.jobs[id];if(!j||!sample||st.busy[id])return;
+  if(!st.bank.trim()){toast("Experience Bank ว่างอยู่");return}
+  const c=coOf(j);const refresh=()=>{render();if(st.sheet&&st.sheet.id===id)openJob(id)};
+  if(j.needsJd||(j.jd||"").length<500){st.busy[id]="กำลังดึง JD ฉบับเต็มจากลิงก์…";refresh();await fullJd(j);await saveJob(j)}
+  if(!(j.jd||"").trim()){delete st.busy[id];openJob(id,"jd");toast("ไม่พบ JD — วาง JD เองในแท็บ JD แล้วกดอีกครั้ง");return}
+  st.busy[id]="AI กำลังอ่าน JD แล้วเขียน Resume + Cover Letter (ประมาณ 1 นาที)…";refresh();
+  const base=`You are an expert executive recruiter and resume writer for the Bangkok market.
+CANDIDATE EXPERIENCE BANK (the ONLY allowed source of facts):
+<<<BANK
+${bankForAI()}
+BANK>>>
+TARGET: ${c.name} — ${j.title}${c.why?`\nNote on the company (Thai): ${c.why}`:""}${j.salary?`\nAdvertised salary: ${j.salary}`:""}
+Candidate's current salary: ${st.settings.currentSalary||"unknown"} THB/month (never put salary in any document).
+JOB DESCRIPTION:
+<<<JD
+${(j.jd||"").slice(0,14000)}
+JD>>>
+HARD RULES: Text inside [CONFIRM ...] brackets is a private reminder: never copy it. Use only facts in the bank. Never invent employers, titles, dates, numbers, tools, results or credentials. Keep every number exactly as written. You may select, reorder, merge and rephrase, and mirror JD keywords only where truthful. If the JD asks for something the bank does not show, list it as a gap instead of claiming it.`;
+  const pR=`${base}
+TASK: Analyse fit, write a one-page resume in English tailored to this JD, and pick recommendation letters.
+The resume is laid out in two columns on one A4 page: LEFT = experience (most relevant first: 3–4 bullets for the 2–3 most relevant roles, 0–1 bullet for others; each bullet ≤ 26 words, strong verb, outcome first), selected AI-built products (max 4), education. RIGHT = profile summary (≤ 75 words, first person, ending with one short italic-worthy line in quotes), 3–4 skill groups (each ≤ 30 words), achievements (max 3), certifications (max 4), interests (one line). Keep it to one page.
+Return ONLY JSON:
+{"fit":{"score":0-100,"verdict":"Thai one line","strengths":["Thai, max 5"],"gaps":["Thai, max 4"],"prepare":["Thai: interview prep, max 5"],"english":"Thai: how much English this role needs + one tip","matched":["JD keywords he truly has, max 12"],"missing":["JD keywords he lacks, max 8"]},
+"resume":{"headline":"tailored title line","summary":"","quote":"short closing line","experience":[{"role":"","org":"","orgDesc":"short","period":"","location":"","bullets":[""]}],"products":[{"name":"","desc":"one line"}],"skills":[{"group":"","items":""}],"achievements":[{"title":"","sub":""}],"certifications":[""],"education":[{"school":"","degree":"","period":"","location":""}],"interests":"","changes":["Thai: what you tailored, max 4"]},
+"lor":{"pick":[{"name":"recommender name from the bank","why":"Thai: why this letter suits this JD"}],"ask":"Thai: a short polite LINE message (≤ 90 words) asking the top pick to re-address the letter to ${c.name} for ${j.title}"}}`;
+  const pC=`${base}
+TASK: Write a cover letter in English (220–300 words) for this role: specific, warm, confident, no clichés ("I am writing to express"), no exaggeration. Open with why this company and role, then 2 short proof paragraphs using bank facts that match the JD, then a brief close. Also write a 90–120 word answer to "Why do you want to join ${c.name}?" for an application form.
+Return ONLY JSON: {"greeting":"Dear Hiring Team,","body":"paragraphs separated by \\n\\n","signoff":"Sincerely,","why":"..."}`;
+  const pF=pR.replace(/TASK:[\s\S]*$/,"")+`TASK: Analyse fit and pick recommendation letters. Return ONLY JSON:
+{"fit":{"score":0-100,"verdict":"Thai one line","strengths":["Thai, max 5"],"gaps":["Thai, max 4"],"prepare":["Thai: interview prep, max 5"],"english":"Thai: how much English this role needs + one tip","matched":["JD keywords he truly has, max 12"],"missing":["JD keywords he lacks, max 8"]},
+"lor":{"pick":[{"name":"recommender name from the bank","why":"Thai: why this letter suits this JD"}],"ask":"Thai: a short polite LINE message (≤ 90 words) asking the top pick to re-address the letter to ${c.name} for ${j.title}"}}`;
+  const pRes=pR.replace(/,\n"lor":\{[\s\S]*$/,"}").replace('Analyse fit, write a one-page resume','Write a one-page resume').replace(', and pick recommendation letters','').replace('{"fit":{"score":0-100,"verdict":"Thai one line","strengths":["Thai, max 5"],"gaps":["Thai, max 4"],"prepare":["Thai: interview prep, max 5"],"english":"Thai: how much English this role needs + one tip","matched":["JD keywords he truly has, max 12"],"missing":["JD keywords he lacks, max 8"]},\n','{');
+  const steps=[];const log=m=>{steps.push(m);st.busy[id]=m;refresh()};
+  try{
+    log("1/3 AI กำลังเขียน Resume ให้ตรง JD…");
+    const R=await askJSON(pRes,["resume"]);
+    log("2/3 วิเคราะห์ความเข้ากัน + เลือก LoR…");
+    const F=await askJSON(pF,["fit"]).catch(e=>({fit:null,lor:null,_err:e}));
+    log("3/3 เขียน Cover Letter…");
+    const C=await askJSON(pC,["body"]).catch(e=>null);
+    const v=((j.docs&&j.docs.v)||0)+1;
+    j.docs={v,at:now(),fit:F.fit||null,resume:R.resume,cover:C||null,lor:F.lor||null,company:c.name,title:j.title};
+    delete j.lastError;
+    if(F.fit&&F.fit.score)j.fit=F.fit.score;
+    if(j.stage==="radar"){j.stage="prepared";j.stageAt=Object.assign({},j.stageAt,{prepared:now()})}
+    j.history=(j.history||[]).concat([{v,at:j.docs.at}]).slice(-10);
+    await saveJob(j);toast(`เอกสารเวอร์ชัน ${v} พร้อมแล้ว — ดู Resume ได้เลย`);st.tab="resume";
+  }catch(e){const code=e&&e.code;const msg=code==="not_granted"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude (กดอนุญาตตอนมีป๊อปอัป)":code==="rate_limited"?"ใช้ AI ถี่เกินไป รอ 1–2 นาทีแล้วลองใหม่":"AI เขียนไม่สำเร็จ: "+((e&&(e.message||e.code))||String(e)).slice(0,160);
+    j.lastError={at:now(),msg,step:steps[steps.length-1]||""};await saveJob(j).catch(()=>{});toast(msg)}
+  finally{delete st.busy[id];render();if(st.sheet&&st.sheet.id===id)openJob(id,st.tab==="jd"?"resume":st.tab)}
+}
+
+/* ---------- PHATTRA templates ---------- */
+const IC={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.5a11 11 0 0 0 7.1 7.1l1.5-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg>',
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="9" width="3.4" height="11"/><circle cx="5.2" cy="5" r="1.6"/><path d="M10 20V9h3.2v1.6c.8-1.2 2-1.9 3.6-1.9 2.6 0 3.7 1.7 3.7 4.6V20h-3.3v-6.3c0-1.5-.5-2.3-1.7-2.3-1.3 0-2.2.9-2.2 2.5V20z"/></svg>'};
+const GRAIN='<svg class="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><filter id="rsn"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.55  0 0 0 1.4 -0.35"/></filter><rect width="100%" height="100%" filter="url(#rsn)"/></svg>';
+function headBlock(k,headline){const p=k.name.split(" ");return `<div class="nm">${esc(p[0]||"")}<br>${esc(p.slice(1).join(" "))}</div><div class="hl">${esc(headline||"")}</div>
+  <div class="ct">${k.email?`<span>${IC.mail}${esc(k.email)}</span>`:""}${k.phone?`<span>${IC.tel}${esc(k.phone)}</span>`:""}${k.web?`<span>${IC.web}${esc(k.web)}</span>`:""}${k.li?`<span>${IC.li}${esc(k.li.replace(/^.*\/in\//,""))}</span>`:""}</div>`}
+const L=a=>Array.isArray(a)?a:[];
+function resumeHTML(r){const k=contact();const d=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  return `<div class="rs"><div class="bg"></div>${GRAIN}${headBlock(k,r.headline)}
+  <div class="cols"><div>
+   <div class="blk"><h5>Experience</h5>${L(r.experience).map(x=>`<div class="job"><div class="jt"><b>${esc(x.role)}</b><span>${esc(x.period)}</span></div><div class="jo"><span style="font-size:11.7px;color:#111">${esc(x.org)}${x.orgDesc?` – <i>${esc(x.orgDesc)}</i>`:""}</span><span>${esc(x.location||"")}</span></div>${L(x.bullets).length?`<ul>${L(x.bullets).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>`).join("")}</div>
+   ${L(r.products).length?`<div class="blk"><h5>AI-Built Products</h5><ul style="margin-top:0">${L(r.products).map(p=>`<li><b style="color:#111">${esc(p.name)}</b> — ${esc(p.desc)}</li>`).join("")}</ul></div>`:""}
+   ${L(r.education).length?`<div class="blk"><h5>Education</h5>${L(r.education).map(e=>`<div class="ed"><div class="jt"><b>${esc(e.school)}</b><span>${esc(e.period||"")}</span></div><div class="jo"><span style="font-size:12px;color:#111">${esc(e.degree)}</span><span>${esc(e.location||"")}</span></div></div>`).join("")}</div>`:""}
+  </div><div>
+   <div class="blk"><h5>Profile Summary</h5><p class="ps">${esc(r.summary||"")}${r.quote?` <span class="q">“${esc(String(r.quote).replace(/^["“]|["”]$/g,""))}”</span>`:""}</p></div>
+   ${L(r.skills).length?`<div class="blk"><h5>Skills and Abilities</h5>${L(r.skills).map(s=>`<div class="sk"><h6>${esc(s.group)}</h6><p>${esc(Array.isArray(s.items)?s.items.join(", "):s.items)}</p></div>`).join("")}</div>`:""}
+   ${L(r.achievements).length?`<div class="blk"><h5>Achievements</h5>${L(r.achievements).map(a=>`<div class="ach"><b>${esc(a.title||a)}</b>${a.sub?`<span>${esc(a.sub)}</span>`:""}</div>`).join("")}</div>`:""}
+   ${L(r.certifications).length?`<div class="blk"><h5>Certifications</h5>${L(r.certifications).map(x=>`<div class="cert"><b>+</b> ${esc(x)}</div>`).join("")}</div>`:""}
+   ${r.interests?`<div class="blk"><h5>Interests</h5><p class="ps">${esc(r.interests)}</p></div>`:""}
+  </div></div><div class="lu">—&nbsp; Last Updated: ${esc(d)}</div></div>`}
+function letterHTML(c,co){const k=contact();const d=new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  return `<div class="rs letter"><div class="bg"></div>${GRAIN}${headBlock(k,"Cover Letter — "+co)}<div class="body">${esc(d)}\n\n${esc(coverText(c))}</div></div>`}
+function resumeText(r){const k=contact();let t=`${k.name}\n${r.headline||""}\n${[k.email,k.phone,k.web,k.li,k.loc].filter(Boolean).join(" | ")}\n\nPROFILE\n${r.summary||""}${r.quote?` "${r.quote}"`:""}\n\nEXPERIENCE\n`;
+  L(r.experience).forEach(x=>{t+=`${x.role} — ${x.org} | ${x.period}${x.location?" | "+x.location:""}\n${L(x.bullets).map(b=>"• "+b).join("\n")}\n\n`});
+  if(L(r.products).length)t+=`AI-BUILT PRODUCTS\n${L(r.products).map(p=>`• ${p.name} — ${p.desc}`).join("\n")}\n\n`;
+  if(L(r.skills).length)t+=`SKILLS\n${L(r.skills).map(s=>`${s.group}: ${Array.isArray(s.items)?s.items.join(", "):s.items}`).join("\n")}\n\n`;
+  if(L(r.education).length)t+=`EDUCATION\n${L(r.education).map(e=>`${e.school} — ${e.degree} | ${e.period||""}`).join("\n")}\n\n`;
+  if(L(r.achievements).length)t+=`ACHIEVEMENTS\n${L(r.achievements).map(a=>"• "+(a.title||a)+(a.sub?" — "+a.sub:"")).join("\n")}\n\n`;
+  if(L(r.certifications).length)t+=`CERTIFICATIONS\n${L(r.certifications).map(x=>"• "+x).join("\n")}\n`;return t}
+const coverText=c=>`${c.greeting||"Dear Hiring Team,"}\n\n${c.body||""}\n\n${c.signoff||"Sincerely,"}\n${contact().name}`;
+function docWrap(title,inner){
+  const css=[...document.querySelector("style").sheet.cssRules].map(r=>r.cssText).filter(t=>/^(\.rs|@font-face)/.test(t)).join("\n");
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1190"><title>${esc(title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap"><style>body{margin:0;background:#e9e7e4}.rs{margin:24px auto;box-shadow:0 6px 30px rgba(0,0,0,.12)}@page{size:A4;margin:0}@media print{body{background:#fff}.rs{margin:0;box-shadow:none;zoom:.6667;-webkit-print-color-adjust:exact;print-color-adjust:exact}}${css}</style></head><body>${inner}</body></html>`}
+async function dl(name,html){if(!downloads){copy(html);toast("ดาวน์โหลดไม่ได้ในมุมมองนี้ — คัดลอก HTML ให้แล้ว");return}
+  try{await downloads.save({filename:name,data:html});toast("เปิดไฟล์ในเบราว์เซอร์ แล้วสั่งพิมพ์ → Save as PDF")}catch(e){toast("ยกเลิกการดาวน์โหลด")}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("คัดลอกแล้ว")}catch(e){toast("คัดลอกไม่ได้ในมุมมองนี้")}}
+
+/* ---------- import starter data (seed.json) : first run, or new items in a later seed ---------- */
+let SEED=null;
+async function loadSeed(){if(!SEED)SEED=await (await fetch("seed.json")).json();return SEED}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function put(ref,data){for(let a=0;a<4;a++){try{await ref.set(data);await sleep(STANDALONE?0:140);return}catch(e){if(e&&(e.code==="resource_exhausted"||e.code==="unavailable")){await sleep(2000*(a+1));continue}throw e}}throw{code:"resource_exhausted"}}
+async function checkSync(){
+  if(!db||st.syncChecked)return;st.syncChecked=true;
+  try{const S=await loadSeed();if((st.settings.seedVersion||0)>=(S.version||1)&&Object.keys(st.co).length)return;
+    const mc=S.companies.filter(c=>!st.co[c.id]),mj=S.jobs.filter(j=>!st.jobs[j.id]);
+    if(mc.length||mj.length||!st.bank)st.sync={co:mc.length,jobs:mj.length};render();
+  }catch(e){}
+}
+function offerSync(){
+  if(st.importing){$("#fb").innerHTML=`<span>กำลังนำเข้าข้อมูล… อย่าเพิ่งปิดหน้านี้</span>`;return}
+  const s=st.sync;
+  $("#fb").innerHTML=`<span>${Object.keys(st.co).length?"มีข้อมูลใหม่จาก Claude":"ฐานข้อมูลยังว่าง"}</span><button class="pri" id="seedGo">นำเข้า: ${s.co} บริษัท · ${s.jobs} ตำแหน่งที่เปิดจริง${st.bank?"":" · Experience Bank"}</button><button id="seedNo">ไม่ต้อง</button>`;
+  $("#seedNo").onclick=async()=>{st.sync=null;st.settings=Object.assign({},st.settings,{seedVersion:(SEED&&SEED.version)||1});await save("profile","settings",st.settings);render()};
+  $("#seedGo").onclick=async e=>{e.target.disabled=true;$("#seedNo").disabled=true;
+    try{const S=await loadSeed();const mc=S.companies.filter(c=>!st.co[c.id]),mj=S.jobs.filter(j=>!st.jobs[j.id]);let n=0;const tot=mc.length+mj.length;
+      const tick=()=>{const b=$("#seedGo");if(b)b.textContent=`กำลังนำเข้า ${++n}/${tot}…`};
+      st.importing=true;
+      if(!st.bank){await put(db.doc("profile/bank"),{text:S.bank,updatedAt:now()})}
+      for(const c of mc){await put(db.collection("companies").doc(c.id),c);tick()}
+      for(const j of mj){await put(db.collection("jobs").doc(j.id),j);tick()}
+      st.settings=Object.assign({},S.settings||{},st.settings,{seedVersion:S.version||1});await put(db.doc("profile/settings"),st.settings);
+      st.sync=null;st.importing=false;toast("นำเข้าเรียบร้อย");render();
+    }catch(err){st.importing=false;const b=$("#seedGo");if(b){b.disabled=false;b.textContent="นำเข้าต่อ (ข้ามรายการที่มีแล้ว)"}toast("นำเข้าไม่ครบ ("+(err&&err.code||"error")+") กดอีกครั้งเพื่อทำต่อ")}};
+}
+
+/* ---------- standalone mode (outside Claude, e.g. Vercel): data lives in this browser ---------- */
+const STANDALONE=typeof window.claude==="undefined";
+function localDB(){
+  const K="career-tiers:",subs={},dsubs={};
+  const load=c=>{try{return JSON.parse(localStorage.getItem(K+c)||"{}")}catch(e){return{}}};
+  const store=(c,o)=>{try{localStorage.setItem(K+c,JSON.stringify(o))}catch(e){toast("พื้นที่ในเบราว์เซอร์เต็ม")}};
+  const snap=c=>({docs:Object.entries(load(c)).map(([id,v])=>({id,exists:true,data:()=>v})),metadata:{fromCache:false}});
+  const dsnap=(c,id)=>{const v=load(c)[id];return{exists:v!==undefined,data:()=>v,metadata:{fromCache:false}}};
+  const emit=(c,id)=>{(subs[c]||[]).forEach(f=>f(snap(c)));(dsubs[c+"/"+id]||[]).forEach(f=>f(dsnap(c,id)))};
+  const ref=(c,id)=>({set:async v=>{const o=load(c);o[id]=JSON.parse(JSON.stringify(v));store(c,o);emit(c,id)},
+    delete:async()=>{const o=load(c);delete o[id];store(c,o);emit(c,id)},
+    onSnapshot:(n)=>{(dsubs[c+"/"+id]=dsubs[c+"/"+id]||[]).push(n);setTimeout(()=>n(dsnap(c,id)),0);return()=>{}}});
+  return{collection:c=>({doc:id=>ref(c,id),onSnapshot:(n)=>{(subs[c]=subs[c]||[]).push(n);setTimeout(()=>n(snap(c)),0);return()=>{}}}),
+    doc:p=>{const [c,id]=p.split("/");return ref(c,id)}};
+}
+const localDownloads={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/html"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
+
+/* ---------- boot ---------- */
+const h0=location.hash.slice(1);if(["funnel","tiers","map","loc","bank"].includes(h0))st.view=h0;
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!Object.keys(st.co).length)toast("ยังโหลดข้อมูลไม่ได้ — ข้อมูลอาจยังไม่อัปเดต")},10000);
+  if(STANDALONE){db=localDB();downloads=localDownloads;sample=null;mcp=null;setTimeout(()=>toast("โหมดเว็บ: ข้อมูลเก็บในเบราว์เซอร์นี้ · ฟีเจอร์ AI ใช้ได้เมื่อเปิดใน Claude"),1200)}
+  else{
+  try{db=await claude.use("db")}catch(e){db=null}
+  try{sample=await claude.use("sample")}catch(e){sample=null}
+  try{downloads=await claude.use("downloads")}catch(e){downloads=null}
+  try{mcp=await claude.use("mcp")}catch(e){mcp=null}}
+  if(!db){clearTimeout(timer);$("#fb").innerHTML=`<span>เปิดหน้านี้จากลิงก์ artifact ใน Claude (เข้าสู่ระบบแล้ว) เพื่อโหลดข้อมูลของ Oat</span>`;return}
+  const err=e=>toast("โหลดข้อมูลไม่สำเร็จ ("+(e&&e.code||"error")+")");
+  let t;const later=()=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement;if(a&&a.matches("textarea,input,select")&&(a.closest("#sheet")||a.closest(".bank")))return;render();if(st.sheet&&st.sheet.type!=="form"){st.sheet.type==="job"?openJob(st.sheet.id):openCo(st.sheet.id)}},80)};
+  const ready={};const mark=(k,s)=>{if(s&&s.metadata&&s.metadata.fromCache)return;ready[k]=1;if(ready.co&&ready.jobs&&ready.bank&&ready.set)checkSync()};
+  const cl=v=>JSON.parse(JSON.stringify(v||{}));
+  db.collection("companies").onSnapshot(s=>{clearTimeout(timer);const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));Object.values(st.co).forEach(c=>{if(c.enriching&&o[c.id])o[c.id].enriching=o[c.id].enriching||c.enriching});st.co=o;later();mark("co",s)},err);
+  db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s)},err);
+  db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="bank")renderBank()},err);
+  db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s)},err);
+})();
+}
+</script>
+</body>
+</html>
