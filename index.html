@@ -17,7 +17,7 @@
  --bg:light-dark(#ffffff,#181716);--stone:light-dark(#f6f5f4,#23211f);--ink:light-dark(#141414,#edebe8);
  --muted:light-dark(#6b6b6b,#a4a098);--line:light-dark(#e7e6e4,#363330);--accent:light-dark(#8a4f2c,#cb7b4d);
  --btn:light-dark(#171717,#edebe8);--onbtn:light-dark(#fff,#181716);
- --c1:light-dark(#23794a,#5cc28a);--c2:light-dark(#2563a8,#6aa6e8);--c3:light-dark(#c9851a,#e6b04f);--c4:light-dark(#b23b2f,#e07a6e);
+ --c1:light-dark(#23794a,#5cc28a);--c2:light-dark(#2563a8,#6aa6e8);--c3:light-dark(#c9851a,#e6b04f);--c4:light-dark(#b23b2f,#e07a6e);--pu:light-dark(#6a4fc4,#a493f2);
  --f:"Jost","LINE Seed Sans TH",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -145,6 +145,18 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .pv{border:1px solid var(--line);overflow:hidden;background:#fff}
 .lor{border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.55}.lor b{font-weight:500}
 
+/* flow */
+.flw .fh{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.fkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:16px 0 18px}
+.fkpi{border-top:2px solid var(--line);padding-top:8px}.fkpi.on{border-color:var(--c1)}
+.fkpi b{display:block;font-size:34px;font-weight:500;line-height:1.1}.fkpi span{font-size:12.5px;color:var(--muted)}
+.fwrap{position:relative;margin-top:22px}.fwrap svg{position:absolute;left:0;top:0;overflow:visible}
+.fcol{position:absolute;top:0;font-size:12.5px;line-height:1.35;white-space:nowrap}.fcol b{display:block;font-weight:500}.fcol span{color:var(--muted);font-size:11.5px}
+.flab{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap;z-index:1}
+.flab>span{background:color-mix(in srgb,var(--bg) 85%,transparent);padding:0 3px}
+.flg{display:flex;gap:3px;align-items:center}.flg .tl{width:24px}.flg .tl .lg.mono{font-size:9px}.flg em{font-style:normal;font-size:11px;color:var(--muted);margin-left:3px}
+.fnote{margin:26px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.7;max-width:1100px}.fnote b{font-weight:500;color:var(--ink)}
+@media (max-width:700px){.fkpis{grid-template-columns:repeat(2,1fr)}.flw{overflow-x:auto}}
 /* map */
 .mapw{flex:1;overflow-y:auto;padding:16px 18px 40px}
 .mapw h2{font-size:17px;margin:0 0 4px}.mapw .lead{color:var(--muted);font-size:12.5px;margin:0 0 12px;max-width:900px}
@@ -247,7 +259,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
   <div class="mark">CAREER</div>
   <div class="sub"><b id="hsub">Career Tiers</b><span>เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="bank">Experience Bank</button></nav>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="bank">Experience Bank</button></nav>
   <div class="tools"><button id="addNames">+ เพิ่มรายชื่อบริษัท</button><button id="addJob">+ ตำแหน่ง</button></div>
 </header>
 <div id="fb"></div>
@@ -300,13 +312,13 @@ const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("
 /* ---------- routing ---------- */
 function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","tiers","map","loc","bank"].includes(h)&&h!==st.view){st.view=h;render()}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","bank"].includes(h)&&h!==st.view){st.view=h;render()}});
 function render(){
   hideTip();
   document.querySelectorAll("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===st.view));
   const js=Object.values(st.jobs),cs=Object.values(st.co);
   $("#hsub").textContent=`${cs.length} บริษัท · ${js.filter(j=>j.stage==="radar").length} ตำแหน่งใน Radar · ${js.filter(j=>["applied","interview"].includes(j.stage)).length} กำลังดำเนินการ`;
-  if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="bank")renderBank();else renderFunnel();
+  if(st.view==="flow")renderFlow();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="bank")renderBank();else renderFunnel();
   if(st.sync&&db)offerSync();
 }
 
@@ -383,6 +395,70 @@ function renderTiers(){
     else inner=L.sort((a,b)=>(b.fit||0)-(a.fit||0)).map(c=>coTile(c,"co")).join("");
     return `<section class="tier" data-t="${t}"><div class="lab"><div class="l ${t==="U"?"w":""}">${l}</div><div class="n">${n}<br>${L.length}</div></div><div class="tz" data-drop-t="${t}">${inner||`<div class="empty">ลากโลโก้มาวาง</div>`}</div></section>`}).join("")}</div>`;
 }
+
+/* ---------- flow: where every position ended (sankey) ---------- */
+const FCOL=[["เจอตำแหน่ง","Radar"],["เตรียมเอกสาร","Prepared"],["ส่งใบสมัคร","Applied"],["สัมภาษณ์","Interview"],["Offer","ผลลัพธ์"]];
+const FK={go:["ไปต่อ","--c2"],offer:["Offer","--c1"],wait:["รอ / ยังอยู่ขั้นนี้","--c3"],rej:["ไม่ผ่าน","--c4"],wd:["ถอนตัว / ข้าม","--pu"],gone:["ไม่ตอบ / ปิดรับ / พักไว้","--muted"]};
+const FLAB={wait:["รอตัดสินใจ","พร้อมส่ง","รอผล","รอผลสัมภาษณ์"],rej:["ไม่ผ่าน","ไม่ผ่าน","ไม่ผ่าน","ไม่ผ่าน"],wd:["ข้าม","ไม่ส่ง","ถอนตัว","ถอนตัว"],gone:["ไม่สมัคร / ปิดรับ","ตำแหน่งปิด","ไม่ตอบกลับ","พักไว้"]};
+const lsGet=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+st.flowLogo=lsGet("cc-flowlogo","1")==="1";st.flowFrom=+lsGet("cc-flowfrom","0")||0;
+function flowOf(j){
+  const sa=j.stageAt||{},idx=s=>["radar","prepared","applied","interview"].indexOf(s);
+  let far=Math.max(0,idx(j.stage),...Object.keys(sa).map(idx));
+  if(j.outcome==="offer")return{far:4,k:"offer"};
+  let k=j.outcome==="rejected"?"rej":j.outcome==="withdrawn"?"wd":j.stage==="closed"?"gone":"wait";
+  if(k==="wait"&&far===2&&sa.applied&&Date.now()-new Date(sa.applied)>21*864e5)k="gone";
+  return{far,k};
+}
+function renderFlow(){
+  const all=Object.values(st.jobs),s0=st.flowFrom,logo=st.flowLogo;
+  const js=all.map(j=>Object.assign({j},flowOf(j))).filter(x=>x.far>=s0);
+  $("#fb").innerHTML=`<span>แสดง</span><div class="seg"><button data-fl="1" class="${logo?"on":""}">โลโก้ใน chart</button><button data-fl="0" class="${logo?"":"on"}">แค่ตัวเลข</button></div><span class="div"></span><span>เริ่มนับจาก</span><div class="seg"><button data-ff="0" class="${s0===0?"on":""}">ทุกตำแหน่งที่เจอ</button><button data-ff="2" class="${s0===2?"on":""}">เฉพาะที่ส่งแล้ว</button></div>`;
+  $("#fb").querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{st.flowLogo=b.dataset.fl==="1";lsSet("cc-flowlogo",b.dataset.fl);renderFlow()});
+  $("#fb").querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{st.flowFrom=+b.dataset.ff;lsSet("cc-flowfrom",b.dataset.ff);renderFlow()});
+  const N=js.length,reach=k=>js.filter(x=>x.far>=k).length;
+  const R=[0,1,2,3,4].map(reach),applied=R[2],iv=R[3],off=R[4];
+  const first=all.map(j=>j.createdAt).filter(Boolean).sort()[0],fd=d=>new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"});
+  const pc=(a,b)=>b?` (${Math.round(a/b*100)}%)`:"";
+  const kpi=(n,t,on)=>`<div class="fkpi ${on?"on":""}"><b>${n}</b><span>${t}</span></div>`;
+  let html=`<div class="mapw flw"><h2 class="fh">${s0?"":N+" ตำแหน่ง, "}${applied} ใบสมัคร, ${iv} สัมภาษณ์, ${off} offer</h2>
+   <p class="lead">${s0?"ทุกใบสมัครที่ส่งแล้ว":"ทุกตำแหน่งที่เจอ"}${first?` ตั้งแต่ ${fd(first)} ถึง ${fd(Date.now())}`:""} ตามไปจนถึงจุดที่ไปถึงล่าสุด</p>
+   <div class="fkpis">${s0?"":kpi(N,"ตำแหน่งที่เจอ")}${kpi(applied,"ส่งใบสมัคร"+(s0?"":pc(applied,N)))}${kpi(iv,"ได้สัมภาษณ์"+pc(iv,applied))}${kpi(off,"offer"+pc(off,applied),1)}</div>
+   <div class="mkey">${Object.entries(FK).map(([k,[n,c]])=>`<span class="lg-key" style="--k:var(${c})"><i></i>${n}</span>`).join("")}</div>`;
+  if(!N){$("#view").innerHTML=html+`<p class="empty" style="margin-top:30px">${s0?"ยังไม่มีใบสมัครที่ส่ง — ย้ายตำแหน่งไป Applied ในหน้า Funnel แล้วจะขึ้นที่นี่":"ยังไม่มีตำแหน่ง"}</p></div>`;return}
+  // geometry
+  const vw=($("#view").clientWidth||1100)-36,W=Math.max(980,vw),NW=12,RS=logo?330:200,m=5-s0;
+  const X=c=>(c-s0)*(W-RS)/(m-1),top=58,H=Math.min(520,Math.max(220,N*16)),S=H/N,slot=logo?30:20;
+  const band=(x0,a0,b0,x1,a1,b1,col)=>{const mx=(x0+x1)/2;return `<path d="M${x0},${a0}C${mx},${a0} ${mx},${a1} ${x1},${a1}L${x1},${b1}C${mx},${b1} ${mx},${b0} ${x0},${b0}Z" style="fill:color-mix(in srgb,var(${col}) 26%,transparent)"/>`};
+  let svg="",lab="",maxY=top+H;
+  const hdr=FCOL.slice(s0).map(([a,b],i)=>{const c=i+s0;return `<div class="fcol" style="left:${X(c)}px"><b>${a}</b><span>${c===4?off+" ได้":c===s0?N+(s0?" ใบสมัคร":" ตำแหน่ง"):R[c]+" ไปถึง"}</span></div>`}).join("");
+  const logos=L=>{if(!logo||!L.length)return"";const K=13;return `<span class="flg">${L.slice(0,K).map(x=>`<button class="tl" data-kind="job" data-id="${esc(x.j.id)}" aria-label="${esc(coOf(x.j).name+" — "+x.j.title)}">${logoBox(coOf(x.j))}</button>`).join("")}${L.length>K?`<em>+${L.length-K}</em>`:""}</span>`};
+  for(let c=s0;c<=4;c++){
+    if(!R[c])break;
+    const x=X(c),h=R[c]*S;
+    svg+=`<rect x="${x}" y="${top}" width="${NW}" height="${Math.max(2,h)}" style="fill:var(${c===4?"--c1":"--c2"})"/>`;
+    if(c===4){const L=js.filter(x=>x.k==="offer");lab+=`<div class="flab" style="left:${x+NW+8}px;top:${top+Math.max(h,slot)/2}px"><span>Offer · ${off}</span>${logos(L)}</div>`;break}
+    // forward
+    let y0=top;const nx=X(c+1);
+    if(R[c+1]){svg+=band(x+NW,y0,y0+R[c+1]*S,nx,top,top+R[c+1]*S,c+1===4?"--c1":"--c2");y0+=R[c+1]*S}
+    // exits at this stage
+    let yy=top+R[c+1]*S+(R[c+1]?18:0);
+    for(const k of ["wait","rej","wd","gone"]){
+      const L=js.filter(x=>x.far===c&&x.k===k).sort((a,b)=>jobFit(b.j)-jobFit(a.j));if(!L.length)continue;
+      const hh=L.length*S,sl=Math.max(hh,slot),ty=yy+(sl-hh)/2,col=FK[k][1];
+      svg+=band(x+NW,y0,y0+hh,nx,ty,ty+hh,col)+`<rect x="${nx}" y="${ty}" width="${NW}" height="${Math.max(2,hh)}" style="fill:var(${col})"/>`;
+      lab+=`<div class="flab" style="left:${nx+NW+8}px;top:${yy+sl/2}px"><span>${FLAB[k][c]} · ${L.length}</span>${logos(L)}</div>`;
+      y0+=hh;yy+=sl+8;
+    }
+    maxY=Math.max(maxY,yy);
+  }
+  html+=`<div class="fwrap" style="width:${W}px;height:${maxY+10}px">${hdr}<svg width="${W}" height="${maxY+10}" aria-hidden="true">${svg}</svg>${lab}</div>
+   <ul class="fnote"><li>นับขั้นที่ <b>ไปถึงไกลที่สุด</b> ของแต่ละตำแหน่ง ถ้าข้ามขั้น (เช่น ส่งเลยโดยไม่ผ่าน Prepared) จะนับว่าผ่านขั้นก่อนหน้าแล้ว</li>
+   <li>"ไม่ตอบกลับ" = ส่งไปแล้วเกิน 3 สัปดาห์โดยยังไม่ขยับ หรือย้ายไป Closed โดยไม่ได้ใส่ผลลัพธ์ · ใส่ผล (ได้ offer / ไม่ผ่าน / ถอนตัว) ได้ที่แท็บโน้ตของแต่ละตำแหน่ง</li>
+   ${logo?"<li>คลิกโลโก้เพื่อเปิดตำแหน่งนั้น</li>":""}</ul></div>`;
+  $("#view").innerHTML=html;
+}
+let flowRT=0;addEventListener("resize",()=>{if(st.view!=="flow")return;clearTimeout(flowRT);flowRT=setTimeout(renderFlow,150)});
 
 /* ---------- map: 9-box + pay vs market ---------- */
 const TS={S:100,A:75,B:50,C:25,U:45};
@@ -975,7 +1051,7 @@ function localDB(){
 const localDownloads={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/html"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1);if(["funnel","tiers","map","loc","bank"].includes(h0))st.view=h0;
+const h0=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","bank"].includes(h0))st.view=h0;
 render();
 (async()=>{
   const timer=setTimeout(()=>{if(!Object.keys(st.co).length)toast("ยังโหลดข้อมูลไม่ได้ — ข้อมูลอาจยังไม่อัปเดต")},10000);
