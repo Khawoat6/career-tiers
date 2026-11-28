@@ -674,7 +674,7 @@ function logoBg(src){if(LBG.has(src))return LBG.get(src);
       res(spread<90?`rgb(${avg.join(",")})`:null)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src});
   LBG.set(src,p);return p}
 function paintLogos(root){
-  root.querySelectorAll(".cl img").forEach(img=>logoBg(img.getAttribute("src")).then(c=>{if(c){img.parentElement.style.background=c;img.parentElement.style.borderColor="transparent";img.classList.add("full")}}));
+  root.querySelectorAll(".cl img").forEach(img=>logoBg(img.getAttribute("src")).then(c=>{if(!c)return;const v=c.match(/\d+/g).map(Number),light=v[0]+v[1]+v[2]>690;img.parentElement.style.background=c;if(!light){img.parentElement.style.borderColor="transparent";img.classList.add("full")}}));
   root.querySelectorAll(".mdot image").forEach(im=>logoBg(im.getAttribute("href")).then(c=>{if(!c)return;const g=im.parentNode,b=g.querySelector(".bgc"),r=+b.getAttribute("r");b.style.fill=c;
     im.setAttribute("x",-r);im.setAttribute("y",-r);im.setAttribute("width",2*r);im.setAttribute("height",2*r);im.setAttribute("preserveAspectRatio","xMidYMid slice")}));
 }
