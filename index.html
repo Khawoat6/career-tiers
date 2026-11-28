@@ -259,8 +259,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
   <div class="mark">CAREER</div>
   <div class="sub"><b id="hsub">Career Tiers</b><span>เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="bank">Experience Bank</button></nav>
-  <div class="tools"><button id="addNames">+ เพิ่มรายชื่อบริษัท</button><button id="addJob">+ ตำแหน่ง</button></div>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
 </header>
 <div id="fb"></div>
 <main id="view" aria-live="polite"></main>
@@ -312,13 +311,13 @@ const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("
 /* ---------- routing ---------- */
 function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","bank"].includes(h)&&h!==st.view){st.view=h;render()}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
 function render(){
   hideTip();
   document.querySelectorAll("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===st.view));
   const js=Object.values(st.jobs),cs=Object.values(st.co);
   $("#hsub").textContent=`${cs.length} บริษัท · ${js.filter(j=>j.stage==="radar").length} ตำแหน่งใน Radar · ${js.filter(j=>["applied","interview"].includes(j.stage)).length} กำลังดำเนินการ`;
-  if(st.view==="flow")renderFlow();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="bank")renderBank();else renderFunnel();
+  if(st.view==="flow")renderFlow();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="profile")renderBank();else renderFunnel();
   if(st.sync&&db)offerSync();
 }
 
@@ -631,17 +630,20 @@ function renderLoc(){
 
 /* ---------- bank ---------- */
 function renderBank(){
-  $("#fb").innerHTML=`<span>ข้อมูลจริงชุดเดียวที่ AI ใช้เขียนทุกเอกสาร — AI <b>เลือก เรียง และเรียบเรียง</b>ได้ แต่ห้ามแต่งเพิ่ม</span>`;
+  $("#fb").innerHTML=`<span><b>Profile</b> · Experience Bank คือข้อมูลจริงชุดเดียวที่ AI ใช้เขียนทุกเอกสาร — AI <b>เลือก เรียง และเรียบเรียง</b>ได้ แต่ห้ามแต่งเพิ่ม</span>`;
   const conf=(st.bank.match(/^(?!#\s).*\[CONFIRM[^\]]*\].*$/gm)||[]).map(l=>l.replace(/^[#\-\s]+/,"").trim());
   const sal=st.settings.currentSalary||"";
-  $("#view").innerHTML=`<div class="bank"><div class="ed"><div class="row" style="margin:0"><button class="pri" id="bSave">บันทึก</button><span class="note" id="bState"></span></div>
+  $("#view").innerHTML=`<div class="bank"><div class="ed"><div class="row" style="margin:0"><h3 style="margin:0 8px 0 0">Experience Bank</h3><button class="pri" id="bSave">บันทึก</button><span class="note" id="bState"></span></div>
   <textarea id="bTxt" aria-label="Experience Bank" spellcheck="false">${esc(st.bank)}</textarea></div>
-  <aside><h3>เงินเดือนปัจจุบัน (ส่วนตัว)</h3><div class="row" style="margin:0"><input id="sal" type="number" inputmode="numeric" value="${esc(sal)}" style="width:150px"><span class="note">บาท/เดือน</span><button id="salSave">บันทึก</button></div>
+  <aside><h3>เพิ่มบริษัท / ตำแหน่ง</h3><p class="note" style="margin:4px 0 8px">ใส่รายชื่อบริษัททีละหลายชื่อให้ AI หาข้อมูลและตำแหน่งที่เปิด หรือเพิ่มตำแหน่งที่เจอเองพร้อมลิงก์ประกาศ</p>
+  <div class="row" style="margin:0"><button class="pri" id="pAdd">+ เพิ่มบริษัท / ตำแหน่ง</button></div>
+  <h3 style="margin-top:18px">เงินเดือนปัจจุบัน (ส่วนตัว)</h3><div class="row" style="margin:0"><input id="sal" type="number" inputmode="numeric" value="${esc(sal)}" style="width:150px"><span class="note">บาท/เดือน</span><button id="salSave">บันทึก</button></div>
   <p class="note" style="margin-top:6px">ใช้เทียบกับเงินเดือนในประกาศ และให้ AI คัดตำแหน่งที่น่าจะได้มากกว่าเดิม ตัวเลขนี้จะไม่ถูกใส่ใน Resume</p>
   <h3 style="margin-top:18px">ต้องยืนยัน (${conf.length})</h3><ul>${conf.map(c=>`<li>${esc(c)}</li>`).join("")||"<li>ครบแล้ว</li>"}</ul>
   <h3 style="margin-top:18px">ย้ายข้อมูล</h3><p class="note">ส่งออกข้อมูลทั้งหมด (บริษัท ตำแหน่ง เอกสาร Experience Bank) เป็นไฟล์ JSON แล้วนำเข้าในอีกที่ เช่น จากหน้าใน Claude ไปเว็บบน Vercel</p>
   <div class="row"><button id="xOut">ส่งออก JSON</button><label class="btnlike" for="xIn">นำเข้า JSON</label><input id="xIn" type="file" accept="application/json,.json" hidden></div>
   <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
+  $("#pAdd").onclick=()=>namesForm();
   const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
   $("#bSave").onclick=async()=>{st.bank=ta.value;$("#bState").textContent="กำลังบันทึก…";await save("profile","bank",{text:st.bank,updatedAt:now()});$("#bState").textContent="บันทึกแล้ว"};
   $("#xOut").onclick=()=>{const data=JSON.stringify({app:"career-tiers",at:now(),companies:st.co,jobs:st.jobs,bank:st.bank,settings:st.settings});
@@ -785,15 +787,17 @@ function openCo(id){
 }
 function jobForm(preCo){
   const cs=Object.values(st.co).sort((a,b)=>a.name.localeCompare(b.name));st.sheet={type:"form"};
-  openSheet("เพิ่มตำแหน่ง",`<form id="jf"><label for="fCo">บริษัท</label><select id="fCo">${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===preCo?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+  openSheet("เพิ่มบริษัท / ตำแหน่ง",`${addSeg("job")}<form id="jf"><label for="fCo">บริษัท</label><select id="fCo">${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===preCo?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
   <label for="fTi">ชื่อตำแหน่ง</label><input id="fTi" required><label for="fUrl">ลิงก์ประกาศ (https://…)</label><input id="fUrl" type="url">
   <label for="fLang">ภาษาที่ใช้ทำงาน</label><select id="fLang">${Object.entries(LANG).map(([x,v])=>`<option value="${x}">${x} · ${v}</option>`).join("")}</select>
   <label for="fJd">Job description (เว้นว่างได้ ถ้ามีลิงก์ AI จะดึงให้)</label><textarea id="fJd" rows="10"></textarea><div class="row"><button class="pri" type="submit">เพิ่มเข้า Radar</button></div></form>`);
+  bindAddSeg();
   $("#jf").onsubmit=e=>{e.preventDefault();const id="j-"+Date.now().toString(36),t=now(),jd=$("#fJd").value;
     st.jobs[id]={id,companyId:$("#fCo").value,title:$("#fTi").value.trim(),url:$("#fUrl").value.trim(),location:"Bangkok",jd,needsJd:jd.length<400,stage:"radar",lang:$("#fLang").value,fit:0,fitNote:"",createdAt:t,stageAt:{radar:t}};
     saveJob(st.jobs[id]);render();openJob(id,"jd");toast("เพิ่มตำแหน่งแล้ว")};
 }
-$("#addJob").onclick=()=>jobForm();$("#addNames").onclick=namesForm;
+const addSeg=cur=>`<div class="row seg" role="tablist" aria-label="เพิ่มอะไร" style="margin:0 0 6px"><button type="button" role="tab" data-add="co" class="${cur==="co"?"on":""}">รายชื่อบริษัท</button><button type="button" role="tab" data-add="job" class="${cur==="job"?"on":""}">ตำแหน่ง</button></div>`;
+const bindAddSeg=()=>document.querySelectorAll("#shBody [data-add]").forEach(b=>b.onclick=()=>b.dataset.add==="co"?namesForm():jobForm());
 
 /* ---------- connectors (Firecrawl) ---------- */
 function mcpErr(e){const c=e&&e.code;return c==="server_not_connected"?"ยังไม่ได้เชื่อม Firecrawl — เพิ่มได้ที่ claude.ai Settings → Connectors":c==="needs_reauth"?"Firecrawl หลุดการเชื่อมต่อ — เชื่อมใหม่ใน Settings → Connectors":c==="not_in_manifest"||c==="approval_required"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Firecrawl":c==="server_unavailable"?"Firecrawl ไม่ตอบสนองชั่วคราว ลองใหม่อีกครั้ง":"Firecrawl ใช้ไม่ได้ ("+(c||"error")+")"}
@@ -841,10 +845,11 @@ async function scanMany(ids){
 }
 function namesForm(){
   st.sheet={type:"form"};
-  openSheet("เพิ่มรายชื่อบริษัท",`<form id="nf"><p class="note">พิมพ์ชื่อบริษัท คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่ (ทีละ 10–20 ชื่อก็ได้) AI จะหาเว็บไซต์ อุตสาหกรรม และประเมิน Fit ให้ ทุกบริษัทจะเข้าไปรอที่ <b>Buffer</b> ก่อน แล้ว Oat ค่อยลากไปจัด Tier เอง</p>
+  openSheet("เพิ่มบริษัท / ตำแหน่ง",`${addSeg("co")}<form id="nf"><p class="note">พิมพ์ชื่อบริษัท คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่ (ทีละ 10–20 ชื่อก็ได้) AI จะหาเว็บไซต์ อุตสาหกรรม และประเมิน Fit ให้ ทุกบริษัทจะเข้าไปรอที่ <b>Buffer</b> ก่อน แล้ว Oat ค่อยลากไปจัด Tier เอง</p>
   <label for="nTx">ชื่อบริษัท</label><textarea id="nTx" rows="8" placeholder="Bitkub, Binance TH, Finnomena, SCB 10X, SCBX, Token X"></textarea>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px"><input id="nScan" type="checkbox" checked style="width:auto"> หาตำแหน่งที่เปิดอยู่ให้ทันที (LinkedIn, JobsDB, เว็บบริษัท)</label>
   <div class="row"><button class="pri" type="submit">เพิ่มเข้า Buffer</button></div><p class="note" style="margin-top:10px">การค้นหาใช้เครดิต Firecrawl ประมาณ 5–40 ต่อบริษัท ส่วนโลโก้ของบริษัทใหม่จะแสดงเป็นตัวอักษรย่อก่อน ถ้าอยากได้โลโก้จริง ส่งรายชื่อมาให้ Claude ในแชตเพิ่มให้ได้</p></form>`);
+  bindAddSeg();
   $("#nf").onsubmit=async e=>{e.preventDefault();
     const names=[...new Set($("#nTx").value.split(/[,\n،、]+/).map(s=>s.trim()).filter(Boolean))].slice(0,30);
     if(!names.length)return;const doScan=$("#nScan").checked;
@@ -1051,7 +1056,7 @@ function localDB(){
 const localDownloads={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/html"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","bank"].includes(h0))st.view=h0;
+const h0=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","profile","bank"].includes(h0))st.view=h0==="bank"?"profile":h0;
 render();
 (async()=>{
   const timer=setTimeout(()=>{if(!Object.keys(st.co).length)toast("ยังโหลดข้อมูลไม่ได้ — ข้อมูลอาจยังไม่อัปเดต")},10000);
@@ -1068,7 +1073,7 @@ render();
   const cl=v=>JSON.parse(JSON.stringify(v||{}));
   db.collection("companies").onSnapshot(s=>{clearTimeout(timer);const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));Object.values(st.co).forEach(c=>{if(c.enriching&&o[c.id])o[c.id].enriching=o[c.id].enriching||c.enriching});st.co=o;later();mark("co",s)},err);
   db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s)},err);
-  db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="bank")renderBank()},err);
+  db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="profile")renderBank()},err);
   db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s)},err);
 })();
 }
