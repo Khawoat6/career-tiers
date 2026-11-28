@@ -166,7 +166,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .mtab .mt a{color:var(--ink);font-weight:500}
 .mtab td.mco{color:var(--muted)}.mtab .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);vertical-align:middle;margin-right:8px}.mtab .cl img{width:100%;height:100%;object-fit:contain;padding:2px}.mtab .cl em{font-style:normal;font-size:9px;font-weight:600;color:var(--k)}
 .mtab td.mt{overflow:visible}.mtw{display:flex;align-items:center;gap:10px;min-width:0}.mtx{flex:1;min-width:0}
-.cw{position:relative;flex:none;display:inline-flex;outline:none}.mtab .cw .cl{width:40px;height:40px;margin:0;border-radius:7px}.mtab .cw .cl img{padding:3px}.mtab .cl img.full{padding:0;object-fit:cover}.mtab .cw .cl em{font-size:12px}
+.cw{position:relative;flex:none;display:inline-flex;outline:none}.mtab .cw .cl{width:40px;height:40px;margin:0;border-radius:7px}.mtab .cw .cl img{padding:3px}.mtab .cl img.full{padding:0;object-fit:cover}.mtab .cl img.badge{transform:scale(1.2)}.mtab .cl img.circle{transform:scale(1.45)}.mtab .cw .cl em{font-size:12px}
 .cw::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11.5px;line-height:1.3;padding:4px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s,transform .12s;z-index:6}
 .cw:hover::after,.cw:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
 .mtab .t1{display:flex;align-items:center;gap:8px;min-width:0}.mtab .t1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-decoration:underline dotted color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}.mtab .t1 a:hover{text-decoration-color:var(--ink);text-decoration-style:solid}.mtab .lo{margin-left:4px;color:var(--muted);text-decoration:none;display:inline-block}.mtab .t1 a:hover .lo{color:var(--ink)}
@@ -668,15 +668,20 @@ function openEst(m){
 const LBG=new Map();
 function logoBg(src){if(LBG.has(src))return LBG.get(src);
   const p=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,24,24);const D=x.getImageData(0,0,24,24).data;
-      const pts=[[0,0],[23,0],[0,23],[23,23],[12,0],[0,12],[23,12],[12,23]].map(([a,b])=>{const i=(b*24+a)*4;return [D[i],D[i+1],D[i+2],D[i+3]]});
-      if(pts.some(d=>d[3]<200))return res(null);
-      const avg=[0,1,2].map(i=>Math.round(pts.reduce((t,d)=>t+d[i],0)/pts.length)),spread=Math.max(...pts.map(d=>Math.abs(d[0]-avg[0])+Math.abs(d[1]-avg[1])+Math.abs(d[2]-avg[2])));
-      res(spread<90?`rgb(${avg.join(",")})`:null)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src});
+      const px=([a,b])=>{const k=(b*24+a)*4;return [D[k],D[k+1],D[k+2],D[k+3]]};
+      const judge=pts=>{if(pts.some(d=>d[3]<200))return null;const avg=[0,1,2].map(i=>Math.round(pts.reduce((t,d)=>t+d[i],0)/pts.length));
+        return Math.max(...pts.map(d=>Math.abs(d[0]-avg[0])+Math.abs(d[1]-avg[1])+Math.abs(d[2]-avg[2])))<90?avg:null};
+      const edge=judge([[0,0],[23,0],[0,23],[23,23],[12,0],[0,12],[23,12],[12,23]].map(px));
+      const badge=judge([[12,3],[3,12],[20,12],[12,20],[7,7],[16,7],[7,16],[16,16]].map(px)),round=judge([[4,4],[19,4],[4,19],[19,19]].map(px));
+      const lightOf=c=>c[0]+c[1]+c[2]>690;
+      if(edge&&!lightOf(edge))return res({c:`rgb(${edge.join(",")})`,mode:"full"});
+      if(badge&&!lightOf(badge))return res({c:`rgb(${badge.join(",")})`,mode:round&&lightOf(round)?"circle":"badge"});
+      res(edge?{c:`rgb(${edge.join(",")})`,mode:"light"}:null)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src});
   LBG.set(src,p);return p}
 function paintLogos(root){
-  root.querySelectorAll(".cl img").forEach(img=>logoBg(img.getAttribute("src")).then(c=>{if(!c)return;const v=c.match(/\d+/g).map(Number),light=v[0]+v[1]+v[2]>690;img.parentElement.style.background=c;if(!light){img.parentElement.style.borderColor="transparent";img.classList.add("full")}}));
-  root.querySelectorAll(".mdot image").forEach(im=>logoBg(im.getAttribute("href")).then(c=>{if(!c)return;const g=im.parentNode,b=g.querySelector(".bgc"),r=+b.getAttribute("r");b.style.fill=c;
-    im.setAttribute("x",-r);im.setAttribute("y",-r);im.setAttribute("width",2*r);im.setAttribute("height",2*r);im.setAttribute("preserveAspectRatio","xMidYMid slice")}));
+  root.querySelectorAll(".cl img").forEach(img=>logoBg(img.getAttribute("src")).then(r=>{if(!r)return;const P=img.parentElement;P.style.background=r.c;if(r.mode!=="light"){P.style.borderColor="transparent";img.classList.add("full");if(r.mode!=="full")img.classList.add(r.mode)}}));
+  root.querySelectorAll(".mdot image").forEach(im=>logoBg(im.getAttribute("href")).then(o=>{if(!o||o.mode==="light")return;const g=im.parentNode,b=g.querySelector(".bgc"),r=+b.getAttribute("r"),k=o.mode==="badge"?1.25:o.mode==="circle"?1.04:1;b.style.fill=o.c;
+    im.setAttribute("x",-r*k);im.setAttribute("y",-r*k);im.setAttribute("width",2*r*k);im.setAttribute("height",2*r*k);im.setAttribute("preserveAspectRatio","xMidYMid slice")}));
 }
 async function renderMarket(){
   if(!MK.data&&!MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">กำลังโหลด…</p></div>`;
