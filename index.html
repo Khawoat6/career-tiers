@@ -168,10 +168,17 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .mtab .t1{display:flex;align-items:center;gap:8px;min-width:0}.mtab .t1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.mtab .lo{width:11px;height:11px;margin-left:5px;vertical-align:-1px;color:var(--muted)}.mtab .t1 a:hover .lo{color:var(--ink)}
 .lvb{flex:none;font-size:10.5px;line-height:1;padding:3px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .mtab .desc{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.mtab .msal{white-space:nowrap}.sb{position:relative;display:inline-block;vertical-align:middle;width:130px;height:8px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.33%),color-mix(in srgb,var(--line) 45%,transparent);margin-right:8px}
+.mtab .msal{white-space:nowrap}.mtab td.msal{overflow:visible}.sb{position:relative;display:inline-block;vertical-align:middle;width:110px;height:8px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.33%),color-mix(in srgb,var(--line) 45%,transparent);margin-right:8px}
 .sb b{position:absolute;top:0;bottom:0;background:var(--k);min-width:3px}.sb b.open{background:linear-gradient(90deg,transparent,var(--k))}.sb b.over::after{content:"";position:absolute;right:-6px;top:-2px;border:6px solid transparent;border-left-color:var(--k);border-right:0}
+.sb b.ai{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 55%,transparent) 0 2px,transparent 2px 5px);outline:1px dashed color-mix(in srgb,var(--ink) 70%,transparent);outline-offset:-1px}.sb b.ai.over::after{border-left-color:var(--muted)}
+.sv.ai{font-style:italic;color:var(--muted)}.einfo{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:17px;height:17px;margin-left:6px;border-radius:50%;font:italic 600 11px/1 Georgia,serif;border:1px solid var(--muted);color:var(--muted);vertical-align:middle;cursor:pointer}.einfo:focus-visible{outline:1px solid var(--ink);outline-offset:2px}.einfo:hover{color:var(--ink);border-color:var(--ink)}
+.ebtn{font-size:11.5px;padding:2px 8px;border:1px dashed var(--muted);background:none;color:var(--ink)}.ebtn:hover{border-style:solid}
+.mek i.k1{width:12px;height:6px;background:var(--c2)}.mek i.k2{width:12px;height:6px;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);outline:1px dashed var(--ink)}
+.estH h2{font-size:20px;font-weight:500;margin:2px 0 10px}.estBig{font-size:26px;font-weight:500;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.estBig small{font-size:12.5px;color:var(--muted);font-weight:400}
+.aib{font-size:11px;font-weight:500;padding:2px 7px;border:1px dashed var(--ink);align-self:center}.estL{padding-left:18px;font-size:13px;line-height:1.7;margin:4px 0}.estT{width:100%;border-collapse:collapse;font-size:13px}.estT td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}.estT .num{text-align:right;white-space:nowrap}.estT tr.sum td{font-weight:500;border-bottom:1px solid var(--ink)}
+.calc{font-size:13.5px;margin:8px 0 0;padding:8px 10px;background:var(--stone)}
 .sb i.me{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}.sb.none{opacity:.45}.sv{font-size:12px;font-variant-numeric:tabular-nums}
-.mtab th .sax{display:flex;justify-content:space-between;width:130px;font-size:10px;font-weight:400;margin-top:2px}.mtab th .sh2{display:flex;gap:8px;align-items:center}.mek{font-weight:400;font-size:10.5px;display:inline-flex;align-items:center;gap:4px}.mek i{width:2px;height:10px;background:var(--ink)}
+.mtab th .sax{display:flex;justify-content:space-between;width:110px;font-size:10px;font-weight:400;margin-top:2px}.mtab th .sh2{display:flex;gap:8px;align-items:center}.mek{font-weight:400;font-size:10.5px;display:inline-flex;align-items:center;gap:4px}.mek i{width:2px;height:10px;background:var(--ink)}
 .mtab .msrc{color:var(--muted);text-decoration:none}.mtab .msrc:hover{color:var(--ink)}
 .mtab td.ma{overflow:visible}.mtab .ma select{width:96px;font-size:12.5px;padding:4px 28px 4px 8px;margin-right:6px;vertical-align:middle}.mtab .ma button{font-size:12.5px;padding:5px 10px;vertical-align:middle}
 .mb{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--muted)}.mb.ok{border-color:var(--c1);color:var(--c1)}.mb.new{border-color:var(--c2);color:var(--c2)}.mb.no{border-color:var(--c4);color:var(--c4)}
@@ -564,7 +571,10 @@ const mIni=n=>{n=String(n||"");const ag=/^ไม่เปิดชื่อ/.tes
 const LINKOUT='<svg class="lo" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const MSMAX=300000;
 function mSalBar(m){const me=+st.settings.currentSalary||0,mk=me?`<i class="me" style="left:${Math.min(100,me/MSMAX*100)}%" title="เงินเดือนปัจจุบันของคุณ"></i>`:"";
-  if(!m.sal)return `<div class="sb none">${mk}</div><span class="note">ไม่ระบุ</span>`;
+  if(!m.sal){const e=MK.est[m.url];
+    if(e){const a=e.lo/MSMAX*100,b=Math.min(e.hi,MSMAX)/MSMAX*100;return `<div class="sb" title="AI ประเมิน ฿${e.lo.toLocaleString()}–${e.hi.toLocaleString()} ต่อเดือน"><b class="ai ${e.hi>MSMAX?"over":""}" style="left:${a}%;width:${Math.max(2,b-a)}%"></b>${mk}</div><span class="sv ai">≈${Math.round(e.lo/1000)}–${Math.round(e.hi/1000)}k</span><button class="einfo" data-e="${esc(m.id)}" aria-label="ดูวิธีประเมิน" title="ดูวิธีประเมิน">i</button>`}
+    if(MK.busy[m.id])return `<div class="sb none">${mk}</div><span class="note">กำลังประเมิน…</span>`;
+    return `<div class="sb none">${mk}</div>${sample?`<button class="ebtn" data-e="${esc(m.id)}" title="ให้ AI ประเมินช่วงเงินเดือนจาก JD เทียบมาตรฐานตลาด">ประเมิน</button>`:'<span class="note">ไม่ระบุ</span>'}`}
   const [lo,hi]=m.sal,a=lo/MSMAX*100,b=Math.min(hi,MSMAX)/MSMAX*100,over=hi>MSMAX,col=MG[MT[m.track][1]][1];
   const txt=lo?(lo===hi?`${Math.round(lo/1000)}k`:`${Math.round(lo/1000)}–${Math.round(hi/1000)}k`):`ถึง ${Math.round(hi/1000)}k`;
   return `<div class="sb" title="฿${lo.toLocaleString()}–${hi.toLocaleString()} ต่อเดือน (ตามประกาศ)"><b class="${lo?"":"open"} ${over?"over":""}" style="left:${a}%;width:${Math.max(2,b-a)}%;--k:var(${col})"></b>${mk}</div><span class="sv">${txt}${over?"+":""}</span>`}
@@ -582,13 +592,81 @@ function mList(){
   const S={fit:(a,b)=>b.fit-a.fit,new:(a,b)=>(b.posted||"0").localeCompare(a.posted||"0")||b.fit-a.fit,pay:(a,b)=>((b.sal||[0,0])[1])-((a.sal||[0,0])[1])||b.fit-a.fit,co:(a,b)=>a.co.localeCompare(b.co,"th")};
   return L.sort(S[MK.sort]||S.fit);
 }
+/* ---------- AI salary estimate for postings without a stated salary ---------- */
+const FAMOF={ai:"aitrans",aiprod:"prod",strat:"strat",cos:"strat",crypto:"strat",pevc:"pevc",wealth:"wealth",re:"bd",well:"bd",mkt:"mkt"};
+MK.est={};MK.bench=null;MK.busy={};
+async function mBench(){if(!MK.bench){try{const r=await fetch("market/salary-bench.json");MK.bench=r.ok?await r.json():null}catch(e){}}return MK.bench}
+const r5=v=>Math.round(v/5000)*5000,med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
+function calcEst(m,c){
+  const B=MK.bench,F=B&&B.fam[c.fam];if(!F)return null;const lv=Math.max(1,Math.min(6,+c.lv||m.lv)),parts=[];
+  const A=F.adecco;if(A){let r=null,note="";const bk=["","b1","b2","b3","b4"];
+    if(lv<=4){for(let k=lv;k>=1&&!r;k--)if(A[bk[k]]){r=A[bk[k]];if(k!==lv)note=`ไม่มีช่วงของระดับนี้ ใช้ช่วง ${["","0–3","3–5","5–7","7+"][k]} ปีแทน`}
+      if(!r)for(let k=lv;k<=4&&!r;k++)if(A[bk[k]]){r=A[bk[k]];note=`ใช้ช่วง ${["","0–3","3–5","5–7","7+"][k]} ปีแทน`}}
+    else if(lv===5&&A.b4){r=[A.b4[0]*1.35,A.b4[1]*1.35];note="ช่วง 7+ ปี × 1.35 (ระดับ Head)"}
+    else if(lv===6){if(A.ex){r=A.ex;note="แถวผู้บริหาร"}else if(A.b4){r=[A.b4[0]*1.8,A.b4[1]*1.8];note="ช่วง 7+ ปี × 1.8 (ระดับผู้บริหาร)"}}
+    if(r)parts.push({src:"adecco",role:A.role,r,note})}
+  for(const k of ["payscale","levels"]){const P=F[k];if(P&&lv>=P.lv[0]&&lv<=P.lv[1])parts.push({src:k,role:P.role,r:P.r,note:""})}
+  const same=MK.data.items.filter(x=>x!==m&&x.sal&&x.sal[0]>0&&FAMOF[x.track]===c.fam&&x.lv===lv);
+  if(same.length)parts.push({src:"posted",role:`${same.length} ประกาศ: `+same.slice(0,4).map(x=>x.co.replace(/^ไม่เปิดชื่อ · /,"")).join(", "),r:[med(same.map(x=>x.sal[0])),med(same.map(x=>x.sal[1]))],note:"ค่ากลาง"});
+  if(!parts.length)return null;
+  const base=[parts.reduce((a,p)=>a+p.r[0],0)/parts.length,parts.reduce((a,p)=>a+p.r[1],0)/parts.length];
+  const mods=(c.mods||[]).filter(k=>B.mods[k]),adj=Math.max(-.15,Math.min(.25,mods.reduce((a,k)=>a+B.mods[k][0],0)));
+  return {lo:r5(base[0]*(1+adj)),hi:r5(base[1]*(1+adj)),base,adj,mods,parts,fam:c.fam,lv,years:c.years||"",why:c.why||"",read:c.read||"title",at:now()};
+}
+async function mJD(m){if(!mcp)return "";
+  try{const p=await fc("jobs_search",{url:m.url});const r=(p&&(p.results||[])[0])||p||{};const d=r.description||r.description_text||"";if(d&&d.length>300)return d}catch(e){}
+  try{const p=await fc("firecrawl_scrape",{url:m.url,formats:["markdown"],onlyMainContent:true});const d=p&&(p.markdown||(p.data&&p.data.markdown))||"";if(d.length>300)return d}catch(e){}
+  return ""}
+async function estimate(list,{jd=false}={}){
+  if(!sample){toast("เปิดหน้านี้ใน Claude เพื่อให้ AI ประเมิน");return}
+  await mBench();if(!MK.bench){toast("โหลดตารางมาตรฐานเงินเดือนไม่ได้");return}
+  list.forEach(m=>MK.busy[m.id]=1);renderMarket();
+  const jds={};if(jd)for(const m of list)jds[m.id]=await mJD(m);
+  const famList=Object.entries(MK.bench.fam).map(([k,f])=>k+"="+f.name).join(", "),modList=Object.entries(MK.bench.mods).map(([k,v])=>k+"="+v[1]).join(", ");
+  const items=list.map(m=>`ID ${m.id}\nTitle: ${m.title}\nCompany: ${m.co}\nListed level: ${MLV[m.lv]}\nSummary (Thai): ${m.why}\n${jds[m.id]?"Full JD:\n"+jds[m.id].slice(0,3500):"(full JD not available — judge from title, company and summary)"}`).join("\n\n---\n\n");
+  try{const R=await askJSON(`You classify Bangkok job postings so a salary benchmark can be applied. For each posting decide:
+- fam: one of ${famList}
+- lv: seniority 1=Junior(0-3y) 2=Mid(3-5y) 3=Senior(5-7y) 4=Lead/Manager(7y+) 5=Head/Director 6=Executive — from the required years and scope in the JD when available
+- years: required experience as written (e.g. "5+ ปี") or "" if not stated
+- mods: zero or more of ${modList} — only when the posting clearly shows it
+- why: Thai, 1–2 short sentences naming the evidence (quote key words from the JD when you have it)
+Do NOT output any salary number.
+Postings:
+${items}
+Return {"items":[{"id":"","fam":"","lv":3,"years":"","mods":[],"why":""}]}`,["items"]);
+    const got=JSON.parse(JSON.stringify(MK.est||{}));let n=0;
+    for(const x of R.items||[]){const m=list.find(y=>y.id===x.id);if(!m)continue;const e=calcEst(m,Object.assign({},x,{read:jds[m.id]?"jd":"title"}));if(e){got[m.url]=e;n++}}
+    MK.est=got;await save("profile","mest",{items:got,updatedAt:now()});sfx(n?"done":"soft");toast(n?`ประเมินแล้ว ${n} ตำแหน่ง`:"ประเมินไม่ได้")}
+  catch(e){console.warn("estimate",e);sfx("err");toast(e&&e.code==="rate_limited"?"ใช้ AI ถี่เกินไป รอสักครู่":"AI ประเมินไม่สำเร็จ")}
+  finally{list.forEach(m=>delete MK.busy[m.id]);renderMarket();if(st.sheet&&st.sheet.type==="mest"){const m=MK.data.items.find(x=>x.id===st.sheet.id);m&&openEst(m)}}
+}
+async function estimateAll(L){const todo=L.filter(m=>!m.sal&&!MK.est[m.url]);if(!todo.length){toast("ทุกแถวที่แสดงมีเงินเดือนแล้ว");return}
+  for(let i=0;i<todo.length;i+=12)await estimate(todo.slice(i,i+12))}
+function openEst(m){
+  const e=MK.est[m.url],B=MK.bench;st.sheet={type:"mest",id:m.id};
+  if(!e||!B){openSheet("ประเมินเงินเดือน",`<p>${esc(m.title)} · ${esc(m.co)}</p><p class="note">ยังไม่ได้ประเมิน</p><div class="row"><button class="pri" id="eGo">ประเมิน (อ่าน JD เต็ม)</button></div>`);$("#eGo").onclick=()=>estimate([m],{jd:true});return}
+  const S=B.sources,k=v=>`฿${Math.round(v/1000)}k`;
+  const rows=e.parts.map(p=>`<tr><td>${S[p.src].url?`<a href="${esc(S[p.src].url)}" target="_blank" rel="noopener">${esc(S[p.src].name)}</a>`:esc(S[p.src].name)}<div class="note">${esc(p.role)}${p.note?" · "+esc(p.note):""}</div></td><td class="num">${k(p.r[0])}–${k(p.r[1])}</td></tr>`).join("");
+  openSheet("ประเมินเงินเดือน",`<div class="estH"><div class="note">${esc(m.co)}</div><h2>${esc(m.title)}</h2>
+   <div class="estBig"><span class="aib">AI ประเมิน</span> ≈ ${k(e.lo)}–${k(e.hi)} <small>ต่อเดือน (เงินเดือนพื้นฐาน)</small></div>
+   <p class="note">${e.read==="jd"?"อ่านจาก JD ฉบับเต็ม":"ยังไม่ได้อ่าน JD เต็ม — ประเมินจากชื่อตำแหน่ง บริษัท และคำอธิบายย่อ"} · ประเมิน ${esc(mDate(e.at))}</p></div>
+   <div class="sh"><h3>1. AI จัดตำแหน่งนี้เป็น</h3><ul class="estL"><li>สายงาน: <b>${esc(B.fam[e.fam].name)}</b></li><li>ระดับ: <b>${esc(MLV[e.lv])}</b>${e.years?` · ประสบการณ์ที่ขอ ${esc(e.years)}`:""}</li><li>${esc(e.why)}</li></ul></div>
+   <div class="sh"><h3>2. เทียบมาตรฐานตลาด (${e.parts.length} แหล่ง)</h3><table class="estT">${rows}<tr class="sum"><td>เฉลี่ยทุกแหล่ง</td><td class="num">${k(e.base[0])}–${k(e.base[1])}</td></tr></table></div>
+   <div class="sh"><h3>3. ปรับตามลักษณะงาน</h3>${e.mods.length?`<ul class="estL">${e.mods.map(x=>`<li>${B.mods[x][0]>0?"+":""}${Math.round(B.mods[x][0]*100)}% · ${esc(B.mods[x][1])}</li>`).join("")}</ul>`:'<p class="note">ไม่มีการปรับ</p>'}
+   <p class="calc">${k(e.base[0])}–${k(e.base[1])} × ${(1+e.adj).toFixed(2)} = <b>${k(e.lo)}–${k(e.hi)}</b> (ปัดเป็นหลัก 5,000)</p></div>
+   <div class="sh"><h3>วิธีคิด</h3><ul class="estL note"><li>AI ทำหน้าที่แค่จัดสายงาน ระดับ และลักษณะงาน ตัวเลขทั้งหมดคำนวณจากตารางมาตรฐานด้านบน AI ไม่ได้เดาเงินเดือนเอง</li><li>${esc(B.levelRule)}</li><li>ค่าล่าง = ค่าเฉลี่ยของค่าล่างทุกแหล่ง ค่าบน = ค่าเฉลี่ยของค่าบนทุกแหล่ง ส่วนที่ปรับรวมกันไม่เกิน −15% ถึง +25%</li>
+   <li>Michael Page และ Robert Walters ต้องลงทะเบียนก่อนดาวน์โหลด salary guide จึงยังไม่ได้รวม · Levels.fyi เป็นรายได้รวมจากบริษัทเทค จึงมักสูงกว่าเงินเดือนพื้นฐาน</li></ul></div>
+   <div class="row"><button id="eGo">ประเมินใหม่ (อ่าน JD เต็ม)</button><a href="${esc(m.url)}" target="_blank" rel="noopener">เปิดประกาศต้นทาง ↗</a></div>`);
+  $("#eGo").onclick=()=>estimate([m],{jd:true});
+}
+
 async function renderMarket(){
   if(!MK.data&&!MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">กำลังโหลด…</p></div>`;
-    try{const r=await fetch("market/jobs.json");if(!r.ok)throw 0;MK.data=await r.json()}catch(e){MK.err="โหลดข้อมูลตลาดงานไม่ได้"}if(st.view!=="market")return}
+    try{const r=await fetch("market/jobs.json");if(!r.ok)throw 0;MK.data=await r.json()}catch(e){MK.err="โหลดข้อมูลตลาดงานไม่ได้"}await mBench();if(st.view!=="market")return}
   $("#fb").innerHTML=`<input id="mQ" type="search" placeholder="ค้นหาตำแหน่ง บริษัท" value="${esc(MK.q)}" aria-label="ค้นหา">
    <label class="ms">ระดับ <select id="mLv">${[["all","ทุกระดับ"],["jr","Junior–Senior"],["mgr","Lead / Manager"],["head","Head ขึ้นไป"]].map(([v,n])=>`<option value="${v}" ${MK.lv===v?"selected":""}>${n}</option>`).join("")}</select></label>
    <label class="ms">เรียง <select id="mSort">${[["fit","เข้ากับโปรไฟล์มากสุด"],["new","ลงประกาศล่าสุด"],["pay","เงินเดือนสูงสุด"],["co","ชื่อบริษัท"]].map(([v,n])=>`<option value="${v}" ${MK.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>
-   <label class="ms"><input type="checkbox" id="mOld" ${MK.old?"checked":""}> แสดงประกาศเก่า</label><span class="sp"></span>${mcp?`<button id="mChk">เช็คว่ายังเปิดอยู่ (10 แถวบน)</button>`:""}`;
+   <label class="ms"><input type="checkbox" id="mOld" ${MK.old?"checked":""}> แสดงประกาศเก่า</label><span class="sp"></span>${sample?`<button id="mEst">ประเมินเงินเดือนที่ไม่ระบุ</button>`:""}${mcp?`<button id="mChk">เช็คว่ายังเปิดอยู่ (10 แถวบน)</button>`:""}`;
   if(MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">${esc(MK.err)}</p></div>`;return}
   const D=MK.data,L=mList(),all=D.items,cos=new Set(all.map(m=>m.co)).size;
   const legend=Object.entries(MG).map(([k,[n,c]])=>{const cnt=all.filter(m=>MT[m.track][1]===k).length;return `<button class="mg ${MK.grp.size&&!MK.grp.has(k)?"off":""}" data-g="${k}" style="--k:var(${c})" aria-pressed="${MK.grp.has(k)}"><i></i>${esc(n)} <em>${cnt}</em></button>`}).join("");
@@ -605,8 +683,8 @@ async function renderMarket(){
    <div class="mkey">${legend}</div></div>
    <div class="fig mfig"><svg id="mSvg" role="img" aria-label="แผนภาพตำแหน่งงานตามความเข้ากันและระดับ"></svg></div>
    <p class="note mcount">แสดง ${L.length} จาก ${all.length} ตำแหน่ง${!MK.old?` · ซ่อนประกาศเก่า ${all.filter(m=>m.st==="old").length} รายการ`:""}</p>
-   <div class="scroll"><table class="mtab"><colgroup><col style="width:52px"><col><col style="width:200px"><col style="width:150px"><col style="width:220px"><col style="width:118px"><col style="width:184px"></colgroup>
-   <thead><tr><th>Fit</th><th>ตำแหน่ง · ทำอะไร</th><th>บริษัท</th><th>สาย</th><th class="msal"><div class="sh2">เงินเดือน/เดือน${+st.settings.currentSalary?' <span class="mek"><i></i>ปัจจุบัน</span>':""}</div><div class="sax"><span>0</span><span>100k</span><span>200k</span><span>300k+</span></div></th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="7" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
+   <div class="scroll"><table class="mtab"><colgroup><col style="width:52px"><col><col style="width:200px"><col style="width:150px"><col style="width:236px"><col style="width:112px"><col style="width:184px"></colgroup>
+   <thead><tr><th>Fit</th><th>ตำแหน่ง · ทำอะไร</th><th>บริษัท</th><th>สาย</th><th class="msal"><div class="sh2">เงินเดือน/เดือน <span class="mek"><i class="k1"></i>ประกาศ</span><span class="mek"><i class="k2"></i>AI ประเมิน</span>${+st.settings.currentSalary?' <span class="mek"><i></i>ปัจจุบัน</span>':""}</div><div class="sax"><span>0</span><span>100k</span><span>200k</span><span>300k+</span></div></th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="7" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
    <ul class="fnote"><li>Fit คือการประเมินเบื้องต้นจากชื่อตำแหน่งและคำบรรยายสั้น ๆ ยังไม่ได้อ่าน JD ฉบับเต็ม — เพิ่มเข้า Radar แล้วให้ AI ดึง JD มาประเมินอีกรอบได้</li>
    <li>ส่วนใหญ่ยังไม่ได้เช็คว่ายังเปิดรับอยู่ · บริษัท "ไม่เปิดชื่อ" คือประกาศผ่านเอเจนซี่ · เงินเดือนแสดงเฉพาะที่ประกาศระบุ (แปลงเป็นรายเดือนแล้ว)</li></ul></div>`;
   drawMChart(L);
@@ -616,6 +694,10 @@ async function renderMarket(){
   document.querySelectorAll(".mAdd").forEach(b=>b.onclick=()=>{const tr=b.closest("tr");addMarket(tr.dataset.m,tr.querySelector(".mTier").value)});
   document.querySelectorAll(".mOpen").forEach(b=>b.onclick=()=>openJob(b.dataset.j,"jd"));
   $("#mChk")&&($("#mChk").onclick=()=>checkMarket(L.slice(0,10)));
+  $("#mEst")&&($("#mEst").onclick=()=>estimateAll(L));
+  document.querySelectorAll(".ebtn").forEach(b=>b.onclick=()=>{const m=MK.data.items.find(x=>x.id===b.dataset.e);m&&estimate([m],{jd:true})});
+  document.querySelectorAll(".einfo").forEach(b=>b.onclick=()=>{const m=MK.data.items.find(x=>x.id===b.dataset.e);m&&openEst(m)});
+  if(st.sync&&db)offerSync();
 }
 function drawMChart(L){
   const s=$("#mSvg");if(!s)return;
@@ -1304,6 +1386,7 @@ render();
   db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s)},err);
   db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="profile")renderBank()},err);
   db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s)},err);
+  db.doc("profile/mest").onSnapshot(s=>{MK.est=s.exists?cl((s.data()||{}).items||{}):{};if(st.view==="market"&&MK.data)renderMarket()},()=>{});
 })();
 }
 </script>

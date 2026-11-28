@@ -1,0 +1,16 @@
+{"at":"2026-11-28","unit":"THB/month, base salary",
+"sources":{
+ "adecco":{"name":"Adecco Thailand Salary Guide 2026","url":"https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026","note":"ช่วงเงินเดือนพื้นฐานรายเดือน แยกตามประสบการณ์ 0–3 / 3–5 / 5–7 / 7+ ปี จากการจัดหางานจริงของ Adecco"},
+ "payscale":{"name":"Payscale Thailand (2026)","url":"https://www.payscale.com/research/TH/Job=Strategy_Manager/Salary","note":"ข้อมูลที่ผู้ใช้รายงานเอง แปลงจากรายปีเป็นรายเดือน ใช้ช่วงเปอร์เซ็นไทล์ 25–75"},
+ "levels":{"name":"Levels.fyi — Product Manager, Bangkok","url":"https://www.levels.fyi/t/product-manager/locations/bangkok-tha","note":"รายได้รวม (รวมโบนัส/หุ้น) ส่วนใหญ่จากบริษัทเทคใหญ่ เปอร์เซ็นไทล์ 25–75 ใช้กับสาย Product เท่านั้น"},
+ "posted":{"name":"ประกาศงานจริงในหน้า Market","url":"","note":"ค่ากลางของช่วงเงินเดือนที่ประกาศระบุไว้ ในสายและระดับเดียวกัน"}},
+"fam":{
+ "aitrans":{"name":"AI / Digital Transformation","adecco":{"role":"Digital Transformation Manager (IT) · Project Manager (IT) สำหรับ 3–5 ปี · CAIO สำหรับผู้บริหาร","b2":[50000,100000],"b3":[60000,150000],"b4":[100000,180000],"ex":[300000,800000]}},
+ "prod":{"name":"Product Owner / Product Manager","adecco":{"role":"Product Manager (Information Technology)","b2":[50000,100000],"b3":[60000,120000],"b4":[80000,130000]},"payscale":{"role":"Product Manager, Software — Mid-career","lv":[3,4],"r":[78000,167000]},"levels":{"role":"Product Manager, Bangkok (total comp)","lv":[3,5],"r":[135000,265000]}},
+ "strat":{"name":"Strategy / CEO Office","adecco":{"role":"Strategic Planning Manager (ใกล้เคียงที่สุด)","b2":[60000,100000],"b3":[80000,120000],"b4":[120000,200000]},"payscale":{"role":"Strategy Manager","lv":[3,4],"r":[60000,167000]}},
+ "mkt":{"name":"Marketing / Brand strategy","adecco":{"role":"Marketing Manager · Marketing Director/VP สำหรับผู้บริหาร","b2":[40000,100000],"b3":[60000,150000],"b4":[80000,260000],"ex":[150000,700000]},"payscale":{"role":"Marketing Manager (Experienced, Strategic Marketing)","lv":[4,5],"r":[60000,250000]}},
+ "pevc":{"name":"Investment / PE / VC","adecco":{"role":"Investment Analyst · Asset Management Director สำหรับผู้บริหาร","b1":[30000,45000],"b2":[50000,70000],"b3":[60000,80000],"b4":[80000,150000],"ex":[200000,280000]}},
+ "wealth":{"name":"Wealth / Banking product","adecco":{"role":"Product Manager (Banking & Insurance) · Asset Management Director สำหรับผู้บริหาร","b3":[60000,100000],"b4":[120000,200000],"ex":[200000,280000]}},
+ "bd":{"name":"Business development / Real estate / Hospitality","adecco":{"role":"Business Development Manager","b2":[40000,100000],"b3":[60000,200000],"b4":[100000,250000]}}},
+"levelRule":"Mid = 3–5 ปี · Senior = 5–7 ปี · Lead/Manager = 7 ปีขึ้นไป · Head/Director = แถว 7+ ปี × 1.35 · Executive = แถวผู้บริหารถ้ามี ไม่งั้นแถว 7+ ปี × 1.8",
+"mods":{"mnc":[0.10,"บริษัทข้ามชาติ / ธนาคารใหญ่ / บริษัทเทคใหญ่"],"startup":[-0.05,"สตาร์ทอัพหรือบริษัทเล็ก"],"agency":[-0.05,"เอเจนซี่ / ที่ปรึกษาระดับต้น"],"english":[0.05,"ต้องใช้อังกฤษเป็นหลัก / ทีมนานาชาติ"],"scarce":[0.08,"ต้องการทักษะ AI/GenAI ที่หายาก"],"contract":[-0.05,"สัญญาจ้างระยะสั้น"]}}
