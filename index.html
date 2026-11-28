@@ -38,6 +38,7 @@ button:hover{border-color:var(--ink)}
 button.on,button.pri{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
 button:disabled{opacity:.45;cursor:default}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:7px 9px;font-size:16px;width:100%}
+select:not([multiple]){-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 textarea{resize:vertical;line-height:1.55}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 #fb{flex:none;display:flex;align-items:center;gap:6px;padding:6px 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;font-size:12px;color:var(--muted);min-height:41px}
@@ -148,21 +149,26 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .ldrop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px dashed var(--line);padding:10px;margin-top:14px}.ldrop.hot{border-color:var(--ink);background:var(--stone)}
 .ldrop .tl{width:64px;cursor:default}.ldrop b{font-weight:500}.ldrop .note{font-size:12px}.lnk{display:inline;color:var(--ink);text-decoration:underline;cursor:pointer;margin:0;font-size:inherit}
 /* market */
-.mkt .scroll{overflow-x:auto}
-.mkt .fh{font-size:22px;font-weight:500}.mkt .mkey{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.mkt{max-width:none}.mkt .scroll{overflow-x:auto}
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}.mhead .fh{font-size:20px;font-weight:500;margin:0}.mhead .lead{margin:4px 0 0}
+.mkt .mkey{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .mg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border:1px solid var(--line);background:none;color:var(--ink)}.mg i{width:9px;height:9px;border-radius:50%;background:var(--k)}.mg em{font-style:normal;color:var(--muted)}.mg.off{opacity:.38}
-.mfig{position:relative;height:360px;margin:6px 0 2px;max-width:1240px}.mfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mfig{position:relative;height:clamp(230px,30vh,300px);margin:12px 0 0}.mfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .msweet{fill:color-mix(in srgb,var(--c1) 7%,transparent)}.msw{font-size:11px;fill:var(--c1)}.mgrid{stroke:var(--line);stroke-width:1}.mlab{font-size:11.5px;fill:var(--muted)}.mx{fill:var(--ink)}
 .mdot{cursor:pointer;outline:none}.mdot circle{fill-opacity:.82;stroke:var(--bg);stroke-width:1.5;transition:r .12s}.mdot:hover circle,.mdot:focus circle{fill-opacity:1;r:8}.mdot circle.in{stroke:var(--ink);stroke-width:2}.mdot.on circle{fill-opacity:1;stroke:var(--ink);stroke-width:2}
 .mname{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
-.mcount{margin:4px 0 8px}
-.mtab{width:100%;border-collapse:collapse;font-size:13px;max-width:1240px}.mtab th{font-weight:500;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap}
-.mtab td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}.mtab tr.on td{background:var(--stone)}.mtab .num{text-align:right;white-space:nowrap}
+.mcount{margin:2px 0 6px}
+.mtab{width:100%;min-width:1180px;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.mtab th{font-weight:500;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap;position:sticky;top:0;background:var(--bg)}
+.mtab td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:40px}
+.mtab tbody tr:hover td{background:color-mix(in srgb,var(--stone) 60%,transparent)}.mtab tr.on td{background:var(--stone)}.mtab .num{text-align:right}
 .mtab .mf b{display:inline-block;min-width:34px;text-align:center;font-weight:500;padding:2px 0;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}
-.mtab .mt a{color:var(--ink);font-weight:500;text-decoration:none}.mtab .mt a:hover{text-decoration:underline}.mco{display:flex;align-items:center;gap:6px;color:var(--muted);margin-top:2px}.mco .tl.mini{width:20px;cursor:default}.mco .tl.mini .lg.mono{font-size:8px}
-.mtab .why{font-size:12px;color:var(--muted);margin-top:3px;max-width:520px}.mtab .ma{white-space:nowrap}.mtab .ma select{width:auto;font-size:12.5px;padding:4px 6px;margin-right:4px}.mtab .ma button{font-size:12.5px;padding:5px 10px}
-.mb{display:inline-block;font-size:11px;padding:1px 6px;margin-top:3px;border:1px solid var(--line);color:var(--muted)}.mb.ok{border-color:var(--c1);color:var(--c1)}.mb.new{border-color:var(--c2);color:var(--c2)}.mb.no{border-color:var(--c4);color:var(--c4)}
-#fb .ms{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0}#fb .ms select{width:auto;font-size:12.5px;padding:3px 6px}#fb .ms input{width:auto}#fb #mQ{width:220px;font-size:13px;padding:4px 8px}
+.mtab .mt a{color:var(--ink);font-weight:500;text-decoration:none}.mtab .mt a:hover{text-decoration:underline}
+.mtab td.mco{color:var(--muted)}.mtab td.mco .tl.mini{display:inline-block;width:20px;vertical-align:middle;margin-right:6px;cursor:default}.mtab td.mco .tl.mini .lg.mono{font-size:8px}
+.mtab .msrc{color:var(--muted);text-decoration:none}.mtab .msrc:hover{color:var(--ink)}
+.mtab td.ma{overflow:visible}.mtab .ma select{width:96px;font-size:12.5px;padding:4px 28px 4px 8px;margin-right:6px;vertical-align:middle}.mtab .ma button{font-size:12.5px;padding:5px 10px;vertical-align:middle}
+.mb{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--muted)}.mb.ok{border-color:var(--c1);color:var(--c1)}.mb.new{border-color:var(--c2);color:var(--c2)}.mb.no{border-color:var(--c4);color:var(--c4)}
+#fb .ms{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0;white-space:nowrap}#fb .ms select{width:auto;font-size:12.5px;padding:4px 28px 4px 8px}#fb .ms input{width:auto}#fb #mQ{width:220px;font-size:13px;padding:4px 8px;flex:none}
 /* flow */
 .flw .fh{font-size:22px;font-weight:500;letter-spacing:-.01em}
 .fkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:16px 0 18px}
@@ -549,8 +555,8 @@ function mCo(m){if(m.conf)return null;const cs=Object.values(st.co),n=mNorm(m.co
 const mJob=m=>Object.values(st.jobs).find(j=>j.url&&j.url===m.url)||null;
 const mSal=m=>m.sal?(m.sal[0]?`฿${Math.round(m.sal[0]/1000)}k–${Math.round(m.sal[1]/1000)}k`:`ถึง ฿${Math.round(m.sal[1]/1000)}k`):"";
 const mDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"}):"ไม่ระบุวัน";
-function mBadge(m){const s=MK.stat[m.url];if(s)return s.st==="open"?`<span class="mb ok">ยังเปิด · เช็ค ${esc(mDate(s.at))}</span>`:`<span class="mb no">${s.st==="closed"?"ปิดรับแล้ว":s.st==="not_found"?"ไม่พบประกาศ":"เช็คไม่ได้"}</span>`;
-  return m.st==="open"?`<span class="mb ok">ยืนยันว่าเปิด ${esc(mDate(m.verified))}</span>`:m.st==="new"?`<span class="mb new">ใหม่</span>`:m.st==="old"?`<span class="mb no">ประกาศเก่า อาจปิดแล้ว</span>`:`<span class="mb">ยังไม่ได้เช็ค</span>`}
+function mBadge(m){const s=MK.stat[m.url];if(s)return s.st==="open"?`<span class="mb ok" title="เช็ค ${esc(mDate(s.at))}">ยังเปิดอยู่</span>`:`<span class="mb no">${s.st==="closed"?"ปิดรับแล้ว":s.st==="not_found"?"ไม่พบประกาศ":"เช็คไม่ได้"}</span>`;
+  return m.st==="open"?`<span class="mb ok" title="ยืนยัน ${esc(mDate(m.verified))}">ยืนยันว่าเปิด</span>`:m.st==="new"?`<span class="mb new">ใหม่</span>`:m.st==="old"?`<span class="mb no" title="ประกาศเกิน 4 เดือน อาจปิดแล้ว">ประกาศเก่า</span>`:`<span class="mb">ยังไม่ได้เช็ค</span>`}
 function mList(){
   const q=MK.q.trim().toLowerCase();let L=MK.data.items.filter(m=>{
     if(!MK.old&&(m.st==="old"||(MK.stat[m.url]&&MK.stat[m.url].st!=="open")))return false;
@@ -570,22 +576,24 @@ async function renderMarket(){
   if(MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">${esc(MK.err)}</p></div>`;return}
   const D=MK.data,L=mList(),all=D.items,cos=new Set(all.map(m=>m.co)).size;
   const legend=Object.entries(MG).map(([k,[n,c]])=>{const cnt=all.filter(m=>MT[m.track][1]===k).length;return `<button class="mg ${MK.grp.size&&!MK.grp.has(k)?"off":""}" data-g="${k}" style="--k:var(${c})" aria-pressed="${MK.grp.has(k)}"><i></i>${esc(n)} <em>${cnt}</em></button>`}).join("");
-  const rows=L.map(m=>{const c=mCo(m),j=mJob(m),col=MG[MT[m.track][1]][1];
+  const rows=L.map(m=>{const c=mCo(m),j=mJob(m),col=MG[MT[m.track][1]][1],tip=m.title+" — "+m.why;
     return `<tr data-m="${esc(m.id)}" class="${MK.sel===m.id?"on":""}"><td class="mf"><b style="--k:var(${col})">${esc(m.fit)}</b></td>
-     <td class="mt"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)} ↗</a><div class="mco">${c?`<span class="tl mini">${logoBox(c)}</span>`:""}${esc(m.co)}</div><div class="why">${esc(m.why)}</div></td>
-     <td>${esc(MT[m.track][0])}<div class="note">${esc(MLV[m.lv])}</div></td>
-     <td class="num">${esc(mSal(m))||'<span class="note">ไม่ระบุ</span>'}</td>
-     <td>${esc(mDate(m.posted))}<div>${mBadge(m)}</div><div class="note">${esc(m.src)}</div></td>
+     <td class="mt" title="${esc(tip)}"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a></td>
+     <td class="mco" title="${esc(m.co)}">${c?`<span class="tl mini">${logoBox(c)}</span>`:""}<span>${esc(m.co)}</span></td>
+     <td title="${esc(MT[m.track][0])}">${esc(MT[m.track][0])}</td><td>${esc(MLV[m.lv])}</td>
+     <td class="num">${esc(mSal(m))||'<span class="note">–</span>'}</td>
+     <td>${m.posted?esc(mDate(m.posted)):'<span class="note">ไม่ระบุ</span>'}</td><td>${mBadge(m)}</td>
+     <td><a class="msrc" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.src)} ↗</a></td>
      <td class="ma">${j?`<button class="mOpen" data-j="${esc(j.id)}">อยู่ใน Radar · เปิด</button>`:`<select class="mTier" aria-label="Tier">${TIERS.map(([t,l])=>`<option value="${t}" ${(c?c.tier||"U":"U")===t?"selected":""}>${t==="U"?"Buffer":"Tier "+l}</option>`).join("")}</select><button class="pri mAdd">+ เพิ่ม</button>`}</td></tr>`}).join("");
-  $("#view").innerHTML=`<div class="mapw mkt"><h2 class="fh">${all.length} ตำแหน่งจาก ${cos} บริษัท ที่ตรงสายงาน</h2>
-   <p class="lead">รวบรวมเมื่อ ${esc(mDate(D.at))} จากหน้ารับสมัครของบริษัท (Workable, Greenhouse, Lever), เอเจนซี่จัดหางาน (Michael Page, Robert Walters) และเว็บรวมประกาศ · ยิ่งจุดอยู่ขวายิ่งเข้ากับโปรไฟล์ · กดจุดเพื่อไปที่แถวนั้น</p>
-   <div class="mkey">${legend}</div>
+  $("#view").innerHTML=`<div class="mapw mkt"><div class="mhead"><div><h2 class="fh">${all.length} ตำแหน่งจาก ${cos} บริษัท ที่ตรงสายงาน</h2>
+   <p class="lead">รวบรวม ${esc(mDate(D.at))} จากหน้ารับสมัครของบริษัท เอเจนซี่ (Michael Page, Robert Walters) และเว็บรวมประกาศ · กดจุดเพื่อไปที่แถวนั้น · ชี้ที่ชื่อตำแหน่งเพื่อดูเหตุผล</p></div>
+   <div class="mkey">${legend}</div></div>
    <div class="fig mfig"><svg id="mSvg" role="img" aria-label="แผนภาพตำแหน่งงานตามความเข้ากันและระดับ"></svg></div>
    <p class="note mcount">แสดง ${L.length} จาก ${all.length} ตำแหน่ง${!MK.old?` · ซ่อนประกาศเก่า ${all.filter(m=>m.st==="old").length} รายการ`:""}</p>
-   <div class="scroll"><table class="mtab"><thead><tr><th>Fit</th><th>ตำแหน่ง · บริษัท</th><th>สาย · ระดับ</th><th class="num">เงินเดือน/เดือน</th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
-   <ul class="fnote"><li>Fit คือการประเมินเบื้องต้นว่าตำแหน่งเข้ากับสายงานที่ตั้งไว้แค่ไหน ยังไม่ได้อ่าน JD ฉบับเต็ม — เพิ่มเข้า Radar แล้วให้ AI ดึง JD มาประเมินอีกรอบได้</li>
-   <li>ส่วนใหญ่ยังไม่ได้เช็คว่ายังเปิดรับอยู่ ประกาศที่ไม่มีวันที่อาจปิดไปแล้ว · บริษัท "ไม่เปิดชื่อ" คือประกาศผ่านเอเจนซี่</li>
-   <li>เงินเดือนแสดงเฉพาะที่ประกาศระบุ แปลงจากรายปีเป็นรายเดือนแล้ว</li></ul></div>`;
+   <div class="scroll"><table class="mtab"><colgroup><col style="width:52px"><col><col style="width:180px"><col style="width:150px"><col style="width:108px"><col style="width:104px"><col style="width:84px"><col style="width:104px"><col style="width:112px"><col style="width:180px"></colgroup>
+   <thead><tr><th>Fit</th><th>ตำแหน่ง</th><th>บริษัท</th><th>สาย</th><th>ระดับ</th><th class="num">เงินเดือน/เดือน</th><th>ลงประกาศ</th><th>สถานะ</th><th>แหล่ง</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="10" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
+   <ul class="fnote"><li>Fit คือการประเมินเบื้องต้นจากชื่อตำแหน่งและคำบรรยายสั้น ๆ ยังไม่ได้อ่าน JD ฉบับเต็ม — เพิ่มเข้า Radar แล้วให้ AI ดึง JD มาประเมินอีกรอบได้</li>
+   <li>ส่วนใหญ่ยังไม่ได้เช็คว่ายังเปิดรับอยู่ · บริษัท "ไม่เปิดชื่อ" คือประกาศผ่านเอเจนซี่ · เงินเดือนแสดงเฉพาะที่ประกาศระบุ (แปลงเป็นรายเดือนแล้ว)</li></ul></div>`;
   drawMChart(L);
   $("#mQ").oninput=e=>{MK.q=e.target.value;clearTimeout(MK.t);MK.t=setTimeout(()=>{const p=e.target.selectionStart;renderMarket().then(()=>{const i=$("#mQ");i&&(i.focus(),i.setSelectionRange(p,p))})},200)};
   $("#mLv").onchange=e=>{MK.lv=e.target.value;renderMarket()};$("#mSort").onchange=e=>{MK.sort=e.target.value;renderMarket()};$("#mOld").onchange=e=>{MK.old=e.target.checked;renderMarket()};
@@ -599,7 +607,7 @@ function drawMChart(L){
   const draw=()=>{const W=s.clientWidth||900,H=s.clientHeight||340,pl=W<560?70:118,pr=16,pt=14,pb=34,x0=30,x1=100;
     const X=f=>pl+(Math.max(x0,Math.min(x1,f))-x0)/(x1-x0)*(W-pl-pr),Y=l=>pt+(6-l+.5)*(H-pt-pb)/6,rh=(H-pt-pb)/6;
     const hash=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return h};
-    let g=`<rect x="${X(70)}" y="${Y(4)-rh/2}" width="${X(x1)-X(70)}" height="${rh*3}" class="msweet"/><text x="${X(70)+8}" y="${Y(2)+rh/2-8}" class="msw">ตรงสาย + ระดับที่เอื้อมถึง</text>`;
+    let g=`<rect x="${X(70)}" y="${Y(4)-rh/2}" width="${X(x1)-X(70)}" height="${rh*3}" class="msweet"/><text x="${X(x1)-6}" y="${Y(2)+rh/2-8}" text-anchor="end" class="msw">ตรงสาย + ระดับที่เอื้อมถึง</text>`;
     for(let l=1;l<=6;l++)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(l)+rh/2}" y2="${Y(l)+rh/2}" class="mgrid"/><text x="${pl-10}" y="${Y(l)+4}" text-anchor="end" class="mlab">${esc(W<560?MLV[l].split(" ")[0]:MLV[l])}</text>`;
     for(const f of [30,40,50,60,70,80,90])g+=`<text x="${X(f)}" y="${H-12}" text-anchor="middle" class="mlab">${f}</text>`;
     g+=`<text x="${W-pr}" y="${H-12}" text-anchor="end" class="mlab mx">เข้ากับโปรไฟล์ →</text>`;
