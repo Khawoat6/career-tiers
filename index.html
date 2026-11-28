@@ -53,8 +53,11 @@ label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 #view{flex:1;min-height:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
 /* logo tile */
 .tl{width:58px;position:relative;cursor:pointer;background:none;border:0;padding:0;min-height:0;text-align:left;letter-spacing:0;white-space:normal;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.lg{width:100%;aspect-ratio:1;background:#fff;outline:1px solid var(--line);outline-offset:-1px;display:grid;place-items:center;overflow:hidden}
-.lg img{width:76%;height:76%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.lg{width:100%;aspect-ratio:1;background:color-mix(in srgb,var(--ink) 6%,var(--bg));border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.lg img{width:72%;height:72%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none;mix-blend-mode:multiply}
+.lg img.full{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}.lg img.badge{transform:scale(1.2)}.lg img.circle{transform:scale(1.45)}
+:root[data-theme=dark] .lg:not(.filled):not(.mono){background:#fff}:root[data-theme=dark] .lg img{mix-blend-mode:normal}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg:not(.filled):not(.mono){background:#fff}:root:not([data-theme=light]) .lg img{mix-blend-mode:normal}}
 .lg.mono{background:var(--stone);font-weight:300;font-size:17px;letter-spacing:.04em;color:var(--ink)}
 .tl.ring{--dot:7px}.tl.ring::before{content:"";position:absolute;top:4px;right:4px;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--k,var(--line));box-shadow:0 0 0 2px #fff;z-index:1;pointer-events:none}
 .hero .tl.ring{--dot:10px}.hero .tl.ring::before{top:7px;right:7px}
@@ -64,7 +67,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 .tl .op{position:absolute;top:0;right:0;background:var(--btn);color:var(--onbtn);font-size:9px;line-height:1;padding:2px 4px}
 .tl .st{position:absolute;bottom:calc(2.4em + 8px);right:3px;font-size:8.5px;line-height:1;padding:2px 3px;background:var(--btn);color:var(--onbtn)}
 .tl:hover .lg{filter:brightness(.97)}
-.tl.sel .lg{outline:2px solid var(--accent);outline-offset:-2px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tl.sel .lg{outline:2px solid var(--accent);outline-offset:1px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .tl.sel::after{content:'✓';position:absolute;top:2px;right:3px;width:16px;height:16px;background:var(--accent);color:#fff;font-size:11px;line-height:16px;text-align:center}
 .tl.dim{opacity:.18}
 .tl.busy .lg{outline:2px dashed var(--muted);outline-offset:-2px;animation:pulse 1.4s ease-in-out infinite}
@@ -682,10 +685,12 @@ function logoBg(src){if(LBG.has(src))return LBG.get(src);
       res(edge?{c:`rgb(${edge.join(",")})`,mode:"light"}:null)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src});
   LBG.set(src,p);return p}
 function paintLogos(root){
+  root.querySelectorAll(".lg img:not([data-p])").forEach(img=>{img.dataset.p=1;logoBg(img.getAttribute("src")).then(r=>{if(!r||r.mode==="light")return;const P=img.parentElement;P.style.background=r.c;P.classList.add("filled");img.classList.add("full");if(r.mode!=="full")img.classList.add(r.mode)})});
   root.querySelectorAll(".cl img").forEach(img=>logoBg(img.getAttribute("src")).then(r=>{if(!r)return;const P=img.parentElement;if(r.mode!=="light"){P.style.background=r.c;P.style.borderColor="transparent";img.classList.add("full");if(r.mode!=="full")img.classList.add(r.mode)}}));
   root.querySelectorAll(".mdot image").forEach(im=>logoBg(im.getAttribute("href")).then(o=>{if(!o||o.mode==="light")return;const g=im.parentNode,b=g.querySelector(".bgc"),r=+b.getAttribute("r"),k=o.mode==="badge"?1.25:o.mode==="circle"?1.04:1;b.style.fill=o.c;
     im.setAttribute("x",-r*k);im.setAttribute("y",-r*k);im.setAttribute("width",2*r*k);im.setAttribute("height",2*r*k);im.setAttribute("preserveAspectRatio","xMidYMid slice")}));
 }
+let paintT=0;new MutationObserver(()=>{clearTimeout(paintT);paintT=setTimeout(()=>paintLogos(document),60)}).observe(document.body,{childList:true,subtree:true});
 async function renderMarket(){
   if(!MK.data&&!MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">กำลังโหลด…</p></div>`;
     try{const r=await fetch("market/jobs.json");if(!r.ok)throw 0;MK.data=await r.json()}catch(e){MK.err="โหลดข้อมูลตลาดงานไม่ได้"}await mBench();if(st.view!=="market")return}
