@@ -163,9 +163,9 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .mtab td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtab tbody tr:hover td{background:color-mix(in srgb,var(--stone) 60%,transparent)}.mtab tr.on td{background:var(--stone)}.mtab .num{text-align:right}
 .mtab .mf b{display:inline-block;min-width:34px;text-align:center;font-weight:500;padding:2px 0;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}
-.mtab .mt a{color:var(--ink);font-weight:500;text-decoration:none}.mtab .mt a:hover{text-decoration:underline}
+.mtab .mt a{color:var(--ink);font-weight:500}
 .mtab td.mco{color:var(--muted)}.mtab .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);vertical-align:middle;margin-right:8px}.mtab .cl img{width:100%;height:100%;object-fit:contain;padding:2px}.mtab .cl em{font-style:normal;font-size:9px;font-weight:600;color:var(--k)}
-.mtab .t1{display:flex;align-items:center;gap:8px;min-width:0}.mtab .t1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.mtab .lo{width:11px;height:11px;margin-left:5px;vertical-align:-1px;color:var(--muted)}.mtab .t1 a:hover .lo{color:var(--ink)}
+.mtab .t1{display:flex;align-items:center;gap:8px;min-width:0}.mtab .t1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-decoration:underline dotted color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}.mtab .t1 a:hover{text-decoration-color:var(--ink);text-decoration-style:solid}.mtab .lo{margin-left:4px;color:var(--muted);text-decoration:none;display:inline-block}.mtab .t1 a:hover .lo{color:var(--ink)}
 .lvb{flex:none;font-size:10.5px;line-height:1;padding:3px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .mtab .desc{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .mtab .msal{white-space:nowrap}.mtab td.msal{overflow:visible}.sb{position:relative;display:inline-block;vertical-align:middle;width:110px;height:8px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.33%),color-mix(in srgb,var(--line) 45%,transparent);margin-right:8px}
@@ -568,7 +568,7 @@ function mCo(m){if(m.conf)return null;const cs=Object.values(st.co),n=mNorm(m.co
   return cs.find(c=>m.domain&&c.domain&&c.domain===m.domain)||cs.find(c=>mNorm(c.name)===n)||null}
 function mLogo(m){const c=mCo(m);if(c){if(okLogo(c.logoData))return c.logoData;if(c.logo)return "logos/"+c.logo+".png"}return m.logo?"logos/"+m.logo+".png":""}
 const mIni=n=>{n=String(n||"");const ag=/^ไม่เปิดชื่อ/.test(n)&&(n.match(/\(([^)]+)\)/)||[])[1];const w=(ag||n.replace(/\(.*?\)/g,"")).trim().split(/\s+/).filter(x=>/^[A-Za-z0-9ก-๙&]/.test(x));return ((w[0]||"?")[0]+((w[1]||"")[0]||"")).toUpperCase()};
-const LINKOUT='<svg class="lo" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const LINKOUT='<span class="lo" aria-hidden="true">↗</span>';
 const MSMAX=300000;
 function mSalBar(m){const me=+st.settings.currentSalary||0,mk=me?`<i class="me" style="left:${Math.min(100,me/MSMAX*100)}%" title="เงินเดือนปัจจุบันของคุณ"></i>`:"";
   if(!m.sal){const e=MK.est[m.url];
