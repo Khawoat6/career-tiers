@@ -17,7 +17,7 @@
  --bg:light-dark(#ffffff,#181716);--stone:light-dark(#f6f5f4,#23211f);--ink:light-dark(#141414,#edebe8);
  --muted:light-dark(#6b6b6b,#a4a098);--line:light-dark(#e7e6e4,#363330);--accent:light-dark(#8a4f2c,#cb7b4d);
  --btn:light-dark(#171717,#edebe8);--onbtn:light-dark(#fff,#181716);
- --c1:light-dark(#23794a,#5cc28a);--c2:light-dark(#2563a8,#6aa6e8);--c3:light-dark(#c9851a,#e6b04f);--c4:light-dark(#b23b2f,#e07a6e);--pu:light-dark(#6a4fc4,#a493f2);
+ --c1:light-dark(#23794a,#5cc28a);--c2:light-dark(#2563a8,#6aa6e8);--c3:light-dark(#c9851a,#e6b04f);--c4:light-dark(#b23b2f,#e07a6e);--pu:light-dark(#6a4fc4,#a493f2);--mk:light-dark(#0f7f86,#4fc3c9);
  --f:"Jost","LINE Seed Sans TH",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -147,6 +147,22 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 
 .ldrop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px dashed var(--line);padding:10px;margin-top:14px}.ldrop.hot{border-color:var(--ink);background:var(--stone)}
 .ldrop .tl{width:64px;cursor:default}.ldrop b{font-weight:500}.ldrop .note{font-size:12px}.lnk{display:inline;color:var(--ink);text-decoration:underline;cursor:pointer;margin:0;font-size:inherit}
+/* market */
+.mkt .scroll{overflow-x:auto}
+.mkt .fh{font-size:22px;font-weight:500}.mkt .mkey{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.mg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border:1px solid var(--line);background:none;color:var(--ink)}.mg i{width:9px;height:9px;border-radius:50%;background:var(--k)}.mg em{font-style:normal;color:var(--muted)}.mg.off{opacity:.38}
+.mfig{position:relative;height:360px;margin:6px 0 2px;max-width:1240px}.mfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.msweet{fill:color-mix(in srgb,var(--c1) 7%,transparent)}.msw{font-size:11px;fill:var(--c1)}.mgrid{stroke:var(--line);stroke-width:1}.mlab{font-size:11.5px;fill:var(--muted)}.mx{fill:var(--ink)}
+.mdot{cursor:pointer;outline:none}.mdot circle{fill-opacity:.82;stroke:var(--bg);stroke-width:1.5;transition:r .12s}.mdot:hover circle,.mdot:focus circle{fill-opacity:1;r:8}.mdot circle.in{stroke:var(--ink);stroke-width:2}.mdot.on circle{fill-opacity:1;stroke:var(--ink);stroke-width:2}
+.mname{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.mcount{margin:4px 0 8px}
+.mtab{width:100%;border-collapse:collapse;font-size:13px;max-width:1240px}.mtab th{font-weight:500;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap}
+.mtab td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}.mtab tr.on td{background:var(--stone)}.mtab .num{text-align:right;white-space:nowrap}
+.mtab .mf b{display:inline-block;min-width:34px;text-align:center;font-weight:500;padding:2px 0;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}
+.mtab .mt a{color:var(--ink);font-weight:500;text-decoration:none}.mtab .mt a:hover{text-decoration:underline}.mco{display:flex;align-items:center;gap:6px;color:var(--muted);margin-top:2px}.mco .tl.mini{width:20px;cursor:default}.mco .tl.mini .lg.mono{font-size:8px}
+.mtab .why{font-size:12px;color:var(--muted);margin-top:3px;max-width:520px}.mtab .ma{white-space:nowrap}.mtab .ma select{width:auto;font-size:12.5px;padding:4px 6px;margin-right:4px}.mtab .ma button{font-size:12.5px;padding:5px 10px}
+.mb{display:inline-block;font-size:11px;padding:1px 6px;margin-top:3px;border:1px solid var(--line);color:var(--muted)}.mb.ok{border-color:var(--c1);color:var(--c1)}.mb.new{border-color:var(--c2);color:var(--c2)}.mb.no{border-color:var(--c4);color:var(--c4)}
+#fb .ms{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0}#fb .ms select{width:auto;font-size:12.5px;padding:3px 6px}#fb .ms input{width:auto}#fb #mQ{width:220px;font-size:13px;padding:4px 8px}
 /* flow */
 .flw .fh{font-size:22px;font-weight:500;letter-spacing:-.01em}
 .fkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:16px 0 18px}
@@ -261,7 +277,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
   <div class="mark">CAREER</div>
   <div class="sub"><b id="hsub">Career Tiers</b><span>เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
 </header>
 <div id="fb"></div>
 <main id="view" aria-live="polite"></main>
@@ -373,13 +389,13 @@ const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("
 /* ---------- routing ---------- */
 function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","market","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
 function render(){
   hideTip();
   document.querySelectorAll("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===st.view));
   const js=Object.values(st.jobs),cs=Object.values(st.co);
   $("#hsub").textContent=`${cs.length} บริษัท · ${js.filter(j=>j.stage==="radar").length} ตำแหน่งใน Radar · ${js.filter(j=>["applied","interview"].includes(j.stage)).length} กำลังดำเนินการ`;
-  if(st.view==="flow")renderFlow();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="profile")renderBank();else renderFunnel();
+  if(st.view==="flow")renderFlow();else if(st.view==="market")renderMarket();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="profile")renderBank();else renderFunnel();
   if(st.sync&&db)offerSync();
 }
 
@@ -520,6 +536,107 @@ function renderFlow(){
   $("#view").innerHTML=html;
 }
 let flowRT=0;addEventListener("resize",()=>{if(st.view!=="flow")return;clearTimeout(flowRT);flowRT=setTimeout(renderFlow,150)});
+
+/* ---------- market: postings swept from job boards, plotted for picking ---------- */
+const MG={ai:["AI & Product","--c2"],strat:["Strategy & CEO Office","--c1"],inv:["ลงทุน · Wealth · Crypto","--pu"],re:["อสังหา · โรงแรม · Wellness","--c3"],mkt:["Marketing & Brand","--mk"]};
+const MT={ai:["AI Transformation","ai","ai"],aiprod:["AI / Product","ai","ai"],strat:["Strategy","strat","strat"],cos:["Chief of Staff / CEO Office","strat","strat"],pevc:["PE / VC","inv","pevc"],wealth:["Wealth","inv","wealth"],crypto:["Crypto / Digital asset","inv","crypto"],re:["Real estate / Hospitality","re","re"],well:["Wellness","re","well"],mkt:["Marketing & Brand","mkt","other"]};
+const MLV=["","Junior","Mid","Senior","Lead / Manager","Head / Director","Executive"];
+const MK={data:null,err:"",sel:"",q:"",lv:"all",old:false,sort:"fit",grp:new Set(),stat:{}};
+try{MK.stat=JSON.parse(localStorage.getItem("cc-mstat")||"{}")}catch(e){}
+const mNorm=s=>String(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9ก-๙]/g,"");
+function mCo(m){if(m.conf)return null;const cs=Object.values(st.co),n=mNorm(m.co);
+  return cs.find(c=>m.domain&&c.domain&&c.domain===m.domain)||cs.find(c=>mNorm(c.name)===n)||null}
+const mJob=m=>Object.values(st.jobs).find(j=>j.url&&j.url===m.url)||null;
+const mSal=m=>m.sal?(m.sal[0]?`฿${Math.round(m.sal[0]/1000)}k–${Math.round(m.sal[1]/1000)}k`:`ถึง ฿${Math.round(m.sal[1]/1000)}k`):"";
+const mDate=d=>d?new Date(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"}):"ไม่ระบุวัน";
+function mBadge(m){const s=MK.stat[m.url];if(s)return s.st==="open"?`<span class="mb ok">ยังเปิด · เช็ค ${esc(mDate(s.at))}</span>`:`<span class="mb no">${s.st==="closed"?"ปิดรับแล้ว":s.st==="not_found"?"ไม่พบประกาศ":"เช็คไม่ได้"}</span>`;
+  return m.st==="open"?`<span class="mb ok">ยืนยันว่าเปิด ${esc(mDate(m.verified))}</span>`:m.st==="new"?`<span class="mb new">ใหม่</span>`:m.st==="old"?`<span class="mb no">ประกาศเก่า อาจปิดแล้ว</span>`:`<span class="mb">ยังไม่ได้เช็ค</span>`}
+function mList(){
+  const q=MK.q.trim().toLowerCase();let L=MK.data.items.filter(m=>{
+    if(!MK.old&&(m.st==="old"||(MK.stat[m.url]&&MK.stat[m.url].st!=="open")))return false;
+    if(MK.grp.size&&!MK.grp.has(MT[m.track][1]))return false;
+    if(MK.lv==="jr"&&m.lv>3||MK.lv==="mgr"&&m.lv!==4||MK.lv==="head"&&m.lv<5)return false;
+    return !q||(m.title+" "+m.co+" "+m.why).toLowerCase().includes(q)});
+  const S={fit:(a,b)=>b.fit-a.fit,new:(a,b)=>(b.posted||"0").localeCompare(a.posted||"0")||b.fit-a.fit,pay:(a,b)=>((b.sal||[0,0])[1])-((a.sal||[0,0])[1])||b.fit-a.fit,co:(a,b)=>a.co.localeCompare(b.co,"th")};
+  return L.sort(S[MK.sort]||S.fit);
+}
+async function renderMarket(){
+  if(!MK.data&&!MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">กำลังโหลด…</p></div>`;
+    try{const r=await fetch("market/jobs.json");if(!r.ok)throw 0;MK.data=await r.json()}catch(e){MK.err="โหลดข้อมูลตลาดงานไม่ได้"}if(st.view!=="market")return}
+  $("#fb").innerHTML=`<input id="mQ" type="search" placeholder="ค้นหาตำแหน่ง บริษัท" value="${esc(MK.q)}" aria-label="ค้นหา">
+   <label class="ms">ระดับ <select id="mLv">${[["all","ทุกระดับ"],["jr","Junior–Senior"],["mgr","Lead / Manager"],["head","Head ขึ้นไป"]].map(([v,n])=>`<option value="${v}" ${MK.lv===v?"selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="ms">เรียง <select id="mSort">${[["fit","เข้ากับโปรไฟล์มากสุด"],["new","ลงประกาศล่าสุด"],["pay","เงินเดือนสูงสุด"],["co","ชื่อบริษัท"]].map(([v,n])=>`<option value="${v}" ${MK.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="ms"><input type="checkbox" id="mOld" ${MK.old?"checked":""}> แสดงประกาศเก่า</label><span class="sp"></span>${mcp?`<button id="mChk">เช็คว่ายังเปิดอยู่ (10 แถวบน)</button>`:""}`;
+  if(MK.err){$("#view").innerHTML=`<div class="mapw"><p class="empty">${esc(MK.err)}</p></div>`;return}
+  const D=MK.data,L=mList(),all=D.items,cos=new Set(all.map(m=>m.co)).size;
+  const legend=Object.entries(MG).map(([k,[n,c]])=>{const cnt=all.filter(m=>MT[m.track][1]===k).length;return `<button class="mg ${MK.grp.size&&!MK.grp.has(k)?"off":""}" data-g="${k}" style="--k:var(${c})" aria-pressed="${MK.grp.has(k)}"><i></i>${esc(n)} <em>${cnt}</em></button>`}).join("");
+  const rows=L.map(m=>{const c=mCo(m),j=mJob(m),col=MG[MT[m.track][1]][1];
+    return `<tr data-m="${esc(m.id)}" class="${MK.sel===m.id?"on":""}"><td class="mf"><b style="--k:var(${col})">${esc(m.fit)}</b></td>
+     <td class="mt"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)} ↗</a><div class="mco">${c?`<span class="tl mini">${logoBox(c)}</span>`:""}${esc(m.co)}</div><div class="why">${esc(m.why)}</div></td>
+     <td>${esc(MT[m.track][0])}<div class="note">${esc(MLV[m.lv])}</div></td>
+     <td class="num">${esc(mSal(m))||'<span class="note">ไม่ระบุ</span>'}</td>
+     <td>${esc(mDate(m.posted))}<div>${mBadge(m)}</div><div class="note">${esc(m.src)}</div></td>
+     <td class="ma">${j?`<button class="mOpen" data-j="${esc(j.id)}">อยู่ใน Radar · เปิด</button>`:`<select class="mTier" aria-label="Tier">${TIERS.map(([t,l])=>`<option value="${t}" ${(c?c.tier||"U":"U")===t?"selected":""}>${t==="U"?"Buffer":"Tier "+l}</option>`).join("")}</select><button class="pri mAdd">+ เพิ่ม</button>`}</td></tr>`}).join("");
+  $("#view").innerHTML=`<div class="mapw mkt"><h2 class="fh">${all.length} ตำแหน่งจาก ${cos} บริษัท ที่ตรงสายงาน</h2>
+   <p class="lead">รวบรวมเมื่อ ${esc(mDate(D.at))} จากหน้ารับสมัครของบริษัท (Workable, Greenhouse, Lever), เอเจนซี่จัดหางาน (Michael Page, Robert Walters) และเว็บรวมประกาศ · ยิ่งจุดอยู่ขวายิ่งเข้ากับโปรไฟล์ · กดจุดเพื่อไปที่แถวนั้น</p>
+   <div class="mkey">${legend}</div>
+   <div class="fig mfig"><svg id="mSvg" role="img" aria-label="แผนภาพตำแหน่งงานตามความเข้ากันและระดับ"></svg></div>
+   <p class="note mcount">แสดง ${L.length} จาก ${all.length} ตำแหน่ง${!MK.old?` · ซ่อนประกาศเก่า ${all.filter(m=>m.st==="old").length} รายการ`:""}</p>
+   <div class="scroll"><table class="mtab"><thead><tr><th>Fit</th><th>ตำแหน่ง · บริษัท</th><th>สาย · ระดับ</th><th class="num">เงินเดือน/เดือน</th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
+   <ul class="fnote"><li>Fit คือการประเมินเบื้องต้นว่าตำแหน่งเข้ากับสายงานที่ตั้งไว้แค่ไหน ยังไม่ได้อ่าน JD ฉบับเต็ม — เพิ่มเข้า Radar แล้วให้ AI ดึง JD มาประเมินอีกรอบได้</li>
+   <li>ส่วนใหญ่ยังไม่ได้เช็คว่ายังเปิดรับอยู่ ประกาศที่ไม่มีวันที่อาจปิดไปแล้ว · บริษัท "ไม่เปิดชื่อ" คือประกาศผ่านเอเจนซี่</li>
+   <li>เงินเดือนแสดงเฉพาะที่ประกาศระบุ แปลงจากรายปีเป็นรายเดือนแล้ว</li></ul></div>`;
+  drawMChart(L);
+  $("#mQ").oninput=e=>{MK.q=e.target.value;clearTimeout(MK.t);MK.t=setTimeout(()=>{const p=e.target.selectionStart;renderMarket().then(()=>{const i=$("#mQ");i&&(i.focus(),i.setSelectionRange(p,p))})},200)};
+  $("#mLv").onchange=e=>{MK.lv=e.target.value;renderMarket()};$("#mSort").onchange=e=>{MK.sort=e.target.value;renderMarket()};$("#mOld").onchange=e=>{MK.old=e.target.checked;renderMarket()};
+  document.querySelectorAll(".mg").forEach(b=>b.onclick=()=>{const g=b.dataset.g;MK.grp.has(g)?MK.grp.delete(g):MK.grp.add(g);renderMarket()});
+  document.querySelectorAll(".mAdd").forEach(b=>b.onclick=()=>{const tr=b.closest("tr");addMarket(tr.dataset.m,tr.querySelector(".mTier").value)});
+  document.querySelectorAll(".mOpen").forEach(b=>b.onclick=()=>openJob(b.dataset.j,"jd"));
+  $("#mChk")&&($("#mChk").onclick=()=>checkMarket(L.slice(0,10)));
+}
+function drawMChart(L){
+  const s=$("#mSvg");if(!s)return;
+  const draw=()=>{const W=s.clientWidth||900,H=s.clientHeight||340,pl=W<560?70:118,pr=16,pt=14,pb=34,x0=30,x1=100;
+    const X=f=>pl+(Math.max(x0,Math.min(x1,f))-x0)/(x1-x0)*(W-pl-pr),Y=l=>pt+(6-l+.5)*(H-pt-pb)/6,rh=(H-pt-pb)/6;
+    const hash=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return h};
+    let g=`<rect x="${X(70)}" y="${Y(4)-rh/2}" width="${X(x1)-X(70)}" height="${rh*3}" class="msweet"/><text x="${X(70)+8}" y="${Y(2)+rh/2-8}" class="msw">ตรงสาย + ระดับที่เอื้อมถึง</text>`;
+    for(let l=1;l<=6;l++)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(l)+rh/2}" y2="${Y(l)+rh/2}" class="mgrid"/><text x="${pl-10}" y="${Y(l)+4}" text-anchor="end" class="mlab">${esc(W<560?MLV[l].split(" ")[0]:MLV[l])}</text>`;
+    for(const f of [30,40,50,60,70,80,90])g+=`<text x="${X(f)}" y="${H-12}" text-anchor="middle" class="mlab">${f}</text>`;
+    g+=`<text x="${W-pr}" y="${H-12}" text-anchor="end" class="mlab mx">เข้ากับโปรไฟล์ →</text>`;
+    const pts=L.map(m=>{const h=hash(m.id);return{m,x:X(m.fit)+((h%7)-3),y:Y(m.lv)+((h>>3)%9-4)*rh/11}});
+    g+=pts.map(({m,x,y})=>{const col=MG[MT[m.track][1]][1],inT=!!mJob(m);return `<g class="mdot ${MK.sel===m.id?"on":""}" data-m="${esc(m.id)}" tabindex="0" role="button" aria-label="${esc(m.title+" — "+m.co+" · Fit "+m.fit)}"><title>${esc(m.title+"\n"+m.co+" · Fit "+m.fit)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${MK.sel===m.id?8:6}" style="fill:var(${col})" ${inT?'class="in"':""}/></g>`}).join("");
+    const top=pts.filter(p=>p.m.fit>=80).sort((a,b)=>b.m.fit-a.m.fit).slice(0,W<560?3:6),used=[];
+    for(const p of top){let ly=p.y-11;if(used.some(u=>Math.abs(u.x-p.x)<150&&Math.abs(u.y-ly)<13))continue;used.push({x:p.x,y:ly});
+      g+=`<text x="${p.x-9}" y="${ly}" text-anchor="end" class="mname">${esc(p.m.co.length>24?p.m.co.slice(0,22)+"…":p.m.co)}</text>`}
+    s.innerHTML=g;
+    s.querySelectorAll(".mdot").forEach(d=>{const go=()=>{MK.sel=d.dataset.m;sfx("tick");renderMarket().then(()=>{const r=document.querySelector(`tr[data-m="${CSS.escape(MK.sel)}"]`);r&&r.scrollIntoView({block:"center",behavior:"smooth"})})};d.onclick=go;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  };
+  draw();if(MK.ro)MK.ro.disconnect();MK.ro=new ResizeObserver(()=>{if(st.view==="market")draw()});MK.ro.observe(s);
+}
+async function addMarket(mid,tier){
+  const m=MK.data.items.find(x=>x.id===mid);if(!m)return;const t=now(),T=MT[m.track];
+  let c=mCo(m),fresh=false;
+  if(!c){const id="c-"+(mNorm(m.co).slice(0,24)||"co")+"-"+Date.now().toString(36);
+    c={id,name:m.co,ind:T[2],tier:tier||"U",fit:m.fit,pay:m.sal&&m.sal[1]>=150000?3:2,lang:"",why:m.why,logo:null,domain:m.domain||"",careers:m.domain?"https://"+m.domain:"",createdAt:t,source:"market"};st.co[id]=c;fresh=true}
+  else if(tier&&c.tier!==tier)c.tier=tier;
+  await saveCo(c);
+  const jid="j-"+Date.now().toString(36);
+  st.jobs[jid]={id:jid,companyId:c.id,title:m.title,url:m.url,location:"Bangkok",jd:"",needsJd:true,stage:"radar",lang:c.lang||"MIX",fit:m.fit,fitNote:m.why,salary:mSal(m)?mSal(m)+"/เดือน (ตามประกาศ)":"",createdAt:t,stageAt:{radar:t},source:"market:"+m.src};
+  await saveJob(st.jobs[jid]);sfx("add");
+  toast(`เพิ่ม “${m.title}” เข้า Radar · ${c.name} อยู่ ${c.tier==="U"?"Buffer":"Tier "+c.tier}`,["เปิด",()=>openJob(jid,"jd")]);
+  renderMarket();
+  if(fresh&&!m.conf&&sample&&!c.logo&&!okLogo(c.logoData)&&c.domain&&mcp)aiLogo(c).then(ok=>ok&&render());
+}
+async function checkMarket(L){
+  const urls=L.map(m=>m.url).filter(u=>/^https:\/\//.test(u)).slice(0,10);if(!urls.length)return;
+  const b=$("#mChk");b&&(b.disabled=true,b.textContent="กำลังเช็ค…");
+  try{const p=await fc("jobs_search",{urls});const R=(p&&(p.results||p.rows))||[];let n=0;
+    for(const r of R){const u=r.url||r.input_url;const m=L.find(x=>x.url===u||x.url===r.input_url);if(!m)continue;MK.stat[m.url]={st:r.status||"error",at:now()};n++}
+    try{localStorage.setItem("cc-mstat",JSON.stringify(MK.stat))}catch(e){}
+    sfx(n?"found":"soft");toast(n?`เช็คแล้ว ${n} ประกาศ`:"เช็คไม่ได้ — ลองใหม่ภายหลัง")}
+  catch(e){sfx("err");toast(mcpErr(e))}
+  renderMarket();
+}
 
 /* ---------- map: 9-box + pay vs market ---------- */
 const TS={S:100,A:75,B:50,C:25,U:45};
@@ -1136,7 +1253,7 @@ function localDB(){
 const localDownloads={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/html"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1);if(["funnel","flow","tiers","map","loc","profile","bank"].includes(h0))st.view=h0==="bank"?"profile":h0;
+const h0=location.hash.slice(1);if(["funnel","flow","market","tiers","map","loc","profile","bank"].includes(h0))st.view=h0==="bank"?"profile":h0;
 render();
 (async()=>{
   const timer=setTimeout(()=>{if(!Object.keys(st.co).length)toast("ยังโหลดข้อมูลไม่ได้ — ข้อมูลอาจยังไม่อัปเดต")},10000);
