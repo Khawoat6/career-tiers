@@ -158,13 +158,17 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .mdot{cursor:pointer;outline:none}.mdot .ring{opacity:.95}.mdot .bgc{fill:#fff}.mdot .ini{font-size:9.5px;font-weight:600}.mdot:hover .ring,.mdot:focus .ring{opacity:1;stroke:var(--ink);stroke-width:1.5}.mdot.on .ring{stroke:var(--ink);stroke-width:2}.mdot.in .ring{stroke:var(--ink);stroke-dasharray:3 2;stroke-width:1.5}.mdot:hover{filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}.mdot.anon .bgc{fill:var(--bg)}.mdot.anon .ring{opacity:.5}
 .mname{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 .mcount{margin:2px 0 6px}
-.mtab{width:100%;min-width:1180px;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.mtab{width:100%;min-width:1000px;table-layout:fixed;border-collapse:collapse;font-size:13px}
 .mtab th{font-weight:500;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap;position:sticky;top:0;background:var(--bg)}
 .mtab td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtab tbody tr:hover td{background:color-mix(in srgb,var(--stone) 60%,transparent)}.mtab tr.on td{background:var(--stone)}.mtab .num{text-align:right}
 .mtab .mf b{display:inline-block;min-width:34px;text-align:center;font-weight:500;padding:2px 0;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}
 .mtab .mt a{color:var(--ink);font-weight:500}
 .mtab td.mco{color:var(--muted)}.mtab .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);vertical-align:middle;margin-right:8px}.mtab .cl img{width:100%;height:100%;object-fit:contain;padding:2px}.mtab .cl em{font-style:normal;font-size:9px;font-weight:600;color:var(--k)}
+.mtab td.mt{overflow:visible}.mtw{display:flex;align-items:center;gap:10px;min-width:0}.mtx{flex:1;min-width:0}
+.cw{position:relative;flex:none;display:inline-flex;outline:none}.mtab .cw .cl{width:30px;height:30px;margin:0}.mtab .cw .cl em{font-size:10px}
+.cw::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(3px);background:var(--ink);color:var(--bg);font-size:11.5px;line-height:1.3;padding:4px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s,transform .12s;z-index:6}
+.cw:hover::after,.cw:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
 .mtab .t1{display:flex;align-items:center;gap:8px;min-width:0}.mtab .t1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-decoration:underline dotted color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}.mtab .t1 a:hover{text-decoration-color:var(--ink);text-decoration-style:solid}.mtab .lo{margin-left:4px;color:var(--muted);text-decoration:none;display:inline-block}.mtab .t1 a:hover .lo{color:var(--ink)}
 .lvb{flex:none;font-size:10.5px;line-height:1;padding:3px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .mtab .desc{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
@@ -672,8 +676,7 @@ async function renderMarket(){
   const legend=Object.entries(MG).map(([k,[n,c]])=>{const cnt=all.filter(m=>MT[m.track][1]===k).length;return `<button class="mg ${MK.grp.size&&!MK.grp.has(k)?"off":""}" data-g="${k}" style="--k:var(${c})" aria-pressed="${MK.grp.has(k)}"><i></i>${esc(n)} <em>${cnt}</em></button>`}).join("");
   const rows=L.map(m=>{const c=mCo(m),j=mJob(m),col=MG[MT[m.track][1]][1],lg=mLogo(m);
     return `<tr data-m="${esc(m.id)}" class="${MK.sel===m.id?"on":""}"><td class="mf"><b style="--k:var(${col})">${esc(m.fit)}</b></td>
-     <td class="mt"><div class="t1"><a href="${esc(m.url)}" target="_blank" rel="noopener" title="เปิดประกาศต้นทาง (${esc(m.src)})">${esc(m.title)}${LINKOUT}</a><span class="lvb">${esc(MLV[m.lv])}</span></div><div class="desc" title="${esc(m.why)}">${esc(m.why)}</div></td>
-     <td class="mco" title="${esc(m.co)}"><span class="cl">${lg?`<img src="${esc(lg)}" alt="">`:`<em style="--k:var(${col})">${esc(mIni(m.co))}</em>`}</span><span>${esc(m.co)}</span></td>
+     <td class="mt"><div class="mtw"><span class="cw" data-n="${esc(m.co)}" tabindex="0" aria-label="${esc(m.co)}"><span class="cl">${lg?`<img src="${esc(lg)}" alt="">`:`<em style="--k:var(${col})">${esc(mIni(m.co))}</em>`}</span></span><div class="mtx"><div class="t1"><a href="${esc(m.url)}" target="_blank" rel="noopener" title="เปิดประกาศต้นทาง (${esc(m.src)})">${esc(m.title)}${LINKOUT}</a><span class="lvb">${esc(MLV[m.lv])}</span></div><div class="desc" title="${esc(m.why)}">${esc(m.why)}</div></div></div></td>
      <td title="${esc(MT[m.track][0])}">${esc(MT[m.track][0])}</td>
      <td class="msal">${mSalBar(m)}</td>
      <td>${m.posted?esc(mDate(m.posted)):'<span class="note">ไม่ระบุ</span>'}<div>${mBadge(m)}</div></td>
@@ -683,8 +686,8 @@ async function renderMarket(){
    <div class="mkey">${legend}</div></div>
    <div class="fig mfig"><svg id="mSvg" role="img" aria-label="แผนภาพตำแหน่งงานตามความเข้ากันและระดับ"></svg></div>
    <p class="note mcount">แสดง ${L.length} จาก ${all.length} ตำแหน่ง${!MK.old?` · ซ่อนประกาศเก่า ${all.filter(m=>m.st==="old").length} รายการ`:""}</p>
-   <div class="scroll"><table class="mtab"><colgroup><col style="width:52px"><col><col style="width:200px"><col style="width:150px"><col style="width:236px"><col style="width:112px"><col style="width:184px"></colgroup>
-   <thead><tr><th>Fit</th><th>ตำแหน่ง · ทำอะไร</th><th>บริษัท</th><th>สาย</th><th class="msal"><div class="sh2">เงินเดือน/เดือน <span class="mek"><i class="k1"></i>ประกาศ</span><span class="mek"><i class="k2"></i>AI ประเมิน</span>${+st.settings.currentSalary?' <span class="mek"><i></i>ปัจจุบัน</span>':""}</div><div class="sax"><span>0</span><span>100k</span><span>200k</span><span>300k+</span></div></th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="7" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
+   <div class="scroll"><table class="mtab"><colgroup><col style="width:52px"><col><col style="width:150px"><col style="width:236px"><col style="width:112px"><col style="width:184px"></colgroup>
+   <thead><tr><th>Fit</th><th>ตำแหน่ง · ทำอะไร</th><th>สาย</th><th class="msal"><div class="sh2">เงินเดือน/เดือน <span class="mek"><i class="k1"></i>ประกาศ</span><span class="mek"><i class="k2"></i>AI ประเมิน</span>${+st.settings.currentSalary?' <span class="mek"><i></i>ปัจจุบัน</span>':""}</div><div class="sax"><span>0</span><span>100k</span><span>200k</span><span>300k+</span></div></th><th>ลงประกาศ</th><th>เพิ่มเข้า Tier</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">ไม่มีตำแหน่งตามตัวกรองนี้</td></tr>`}</tbody></table></div>
    <ul class="fnote"><li>Fit คือการประเมินเบื้องต้นจากชื่อตำแหน่งและคำบรรยายสั้น ๆ ยังไม่ได้อ่าน JD ฉบับเต็ม — เพิ่มเข้า Radar แล้วให้ AI ดึง JD มาประเมินอีกรอบได้</li>
    <li>ส่วนใหญ่ยังไม่ได้เช็คว่ายังเปิดรับอยู่ · บริษัท "ไม่เปิดชื่อ" คือประกาศผ่านเอเจนซี่ · เงินเดือนแสดงเฉพาะที่ประกาศระบุ (แปลงเป็นรายเดือนแล้ว)</li></ul></div>`;
   drawMChart(L);
