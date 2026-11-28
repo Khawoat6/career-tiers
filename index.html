@@ -145,6 +145,8 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .pv{border:1px solid var(--line);overflow:hidden;background:#fff}
 .lor{border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.55}.lor b{font-weight:500}
 
+.ldrop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border:1px dashed var(--line);padding:10px;margin-top:14px}.ldrop.hot{border-color:var(--ink);background:var(--stone)}
+.ldrop .tl{width:64px;cursor:default}.ldrop b{font-weight:500}.ldrop .note{font-size:12px}.lnk{display:inline;color:var(--ink);text-decoration:underline;cursor:pointer;margin:0;font-size:inherit}
 /* flow */
 .flw .fh{font-size:22px;font-weight:500;letter-spacing:-.01em}
 .fkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:16px 0 18px}
@@ -291,10 +293,70 @@ const jobFit=j=>(j.docs&&j.docs.fit&&j.docs.fit.score)||j.fit||coOf(j).fit||0;
 const prio=j=>jobFit(j)*(TW[coOf(j).tier]||.8);
 const salMin=s=>{const m=String(s||"").match(/฿?\s*([\d,]{5,})/);return m?+m[1].replace(/,/g,""):0};
 function logoBox(c){
+  if(c&&okLogo(c.logoData))return `<div class="lg"><img src="${esc(c.logoData)}" alt="" draggable="false"></div>`;
   if(c&&c.logo)return `<div class="lg"><img src="logos/${esc(c.logo)}.png" alt="" draggable="false"></div>`;
   const n=(c&&c.name||"?").replace(/\(.*?\)/g,"").replace(/[^A-Za-z0-9ก-๙ ]/g," ").split(/\s+/).filter(Boolean);
   const ini=n.length>1?n[0][0]+n[1][0]:(n[0]||"?").slice(0,2);
   return `<div class="lg mono" aria-hidden="true">${esc(ini.toUpperCase())}</div>`;
+}
+
+/* ---------- sound: tiny synthesized cues (Web Audio, no files) ---------- */
+const SFX=(()=>{let ac=null,on=true;try{on=localStorage.getItem("cc-sound")!=="0"}catch(e){}
+  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
+  const tone=(a,f,t,d,{type="sine",g=.05,to=0}={})=>{const o=a.createOscillator(),v=a.createGain(),t0=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);
+    v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.008);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.02)};
+  const P={
+    tick:a=>tone(a,1700,0,.035,{g:.018}),
+    pick:a=>tone(a,620,0,.07,{type:"triangle",g:.035,to:880}),
+    drop:a=>{tone(a,520,0,.09,{g:.05});tone(a,780,.06,.12,{g:.045})},
+    add:a=>{tone(a,660,0,.08,{type:"triangle",g:.04});tone(a,990,.07,.14,{type:"triangle",g:.035})},
+    del:a=>tone(a,420,0,.18,{type:"triangle",g:.05,to:150}),
+    undo:a=>tone(a,260,0,.16,{type:"triangle",g:.045,to:620}),
+    done:a=>[523,659,784].forEach((f,i)=>tone(a,f,i*.08,.28,{g:.04})),
+    found:a=>{tone(a,784,0,.12,{g:.035});tone(a,988,.08,.2,{g:.035})},
+    offer:a=>[523,659,784,1047].forEach((f,i)=>tone(a,f,i*.09,.5,{g:.045})),
+    soft:a=>{tone(a,392,0,.18,{g:.035});tone(a,330,.1,.26,{g:.03})},
+    err:a=>{tone(a,220,0,.12,{type:"triangle",g:.05});tone(a,185,.11,.18,{type:"triangle",g:.05})}};
+  document.addEventListener("pointerdown",()=>{if(on)ctx()},{capture:true});
+  return{play(n){if(!on||!P[n])return;const a=ctx();if(a&&a.state!=="closed")try{P[n](a)}catch(e){}},get on(){return on},set(v){on=!!v;try{localStorage.setItem("cc-sound",on?"1":"0")}catch(e){}if(on)ctx()}};
+})();
+const sfx=n=>SFX.play(n);
+document.addEventListener("click",e=>{const b=e.target.closest("button,.btnlike");if(!b||b.closest(".tl")||b.dataset.sfx==="0")return;if(b.matches(".seg button,#fb button,[data-tab],[data-tier],[data-add],[data-fl],[data-ff]"))sfx("tick")},{capture:true});
+
+/* ---------- logos for companies added later (page can't load remote images: keep them as data: URIs) ---------- */
+const okLogo=v=>/^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(v||"");
+async function toLogo(src){
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=src});
+  const w=im.naturalWidth||200,h=im.naturalHeight||200,S=Math.min(1,240/Math.max(w,h)),cv=document.createElement("canvas");
+  cv.width=Math.max(1,Math.round(w*S));cv.height=Math.max(1,Math.round(h*S));cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  try{return cv.toDataURL("image/png")}catch(e){return src.startsWith("data:")?src:""}
+}
+const fileToLogo=f=>new Promise((ok,no)=>{if(!f||!/^image\//.test(f.type))return no(0);const r=new FileReader();r.onload=()=>toLogo(r.result).then(ok,no);r.onerror=no;r.readAsDataURL(f)});
+function cleanSvg(s){
+  const d=new DOMParser().parseFromString(s.outerHTML,"image/svg+xml"),r=d.documentElement;if(!r||r.nodeName!=="svg")return"";
+  r.querySelectorAll("script,foreignObject,style,a,use[href^=http],image,iframe").forEach(x=>x.remove());
+  [r,...r.querySelectorAll("*")].forEach(el=>[...el.attributes].forEach(at=>{const n=at.name.toLowerCase(),v=at.value;
+    if(n.startsWith("on")||((n==="href"||n==="xlink:href")&&!v.startsWith("#")))el.removeAttribute(at.name);else if(/currentcolor/i.test(v))el.setAttribute(at.name,v.replace(/currentcolor/ig,"#141414"))}));
+  const vb=(r.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number),w=vb[2]||+r.getAttribute("width")||0,h=vb[3]||+r.getAttribute("height")||0;
+  if(w&&h){const k=480/Math.max(w,h);r.setAttribute("width",Math.round(w*k));r.setAttribute("height",Math.round(h*k))}
+  if(!r.getAttribute("xmlns"))r.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(r));
+}
+function pickSvg(html,name){
+  const doc=new DOMParser().parseFromString(html||"","text/html"),nm=String(name||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,6);let best=null,bs=1.5;
+  [...doc.querySelectorAll("svg")].slice(0,25).forEach((s,i)=>{const t=s.outerHTML;if(t.length<300||t.length>120000)return;
+    const vb=(s.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number),w=vb[2]||+s.getAttribute("width")||0,h=vb[3]||+s.getAttribute("height")||0;if(w<16||h<8)return;
+    const ar=w/h,cols=new Set((t.match(/(?:fill|stop-color|stroke)="(#[0-9a-f]{3,8}|rgba?\([^"]*\))"/gi)||[]).map(x=>x.toLowerCase())).size,ctx=(s.parentElement?s.parentElement.outerHTML.slice(0,240):"")+t.slice(0,240);
+    const sc=(cols?2:0)+(ar>=1.6&&ar<=9?2:ar>=.8&&ar<1.6?.5:0)+(/logo|brand/i.test(ctx)?3:0)+(nm&&ctx.toLowerCase().replace(/[^a-z0-9]/g,"").includes(nm)?2:0)+(t.length>1200?1:0)-i*.15;
+    if(sc>bs){bs=sc;best=s}});
+  return best;
+}
+async function aiLogo(c){
+  if(!mcp||!c||!c.domain)return false;
+  try{const p=await fc("firecrawl_scrape",{url:"https://"+c.domain,formats:["branding","html"],includeTags:["header svg","nav svg","a[href='/'] svg"],onlyMainContent:false});
+    const b=(p&&p.branding)||{},u=(b.images&&b.images.logo)||b.logo||"";if(/^https:\/\//.test(u))c.logoUrl=u;
+    const s=pickSvg(p&&p.html,c.name);if(s){const svg=cleanSvg(s);if(svg){const png=await toLogo(svg).catch(()=>"");if(okLogo(png)||okLogo(svg)){c.logoData=okLogo(png)?png:svg;c.logoSrc="ai";await saveCo(c);return true}}}
+    await saveCo(c);return false}catch(e){return false}
 }
 
 /* ---------- writes ---------- */
@@ -637,6 +699,7 @@ function renderBank(){
   <textarea id="bTxt" aria-label="Experience Bank" spellcheck="false">${esc(st.bank)}</textarea></div>
   <aside><h3>เพิ่มบริษัท / ตำแหน่ง</h3><p class="note" style="margin:4px 0 8px">ใส่รายชื่อบริษัททีละหลายชื่อให้ AI หาข้อมูลและตำแหน่งที่เปิด หรือเพิ่มตำแหน่งที่เจอเองพร้อมลิงก์ประกาศ</p>
   <div class="row" style="margin:0"><button class="pri" id="pAdd">+ เพิ่มบริษัท / ตำแหน่ง</button></div>
+  <h3 style="margin-top:18px">เสียงเอฟเฟกต์</h3><div class="row" style="margin:4px 0 0"><div class="seg"><button id="sOn" class="${SFX.on?"on":""}">เปิด</button><button id="sOff" class="${SFX.on?"":"on"}">ปิด</button></div><span class="note">เสียงสั้น ๆ ตอนลาก วาง ลบ เพิ่ม และตอน AI ทำเสร็จ · ตั้งค่าแยกในแต่ละเบราว์เซอร์</span></div>
   <h3 style="margin-top:18px">เงินเดือนปัจจุบัน (ส่วนตัว)</h3><div class="row" style="margin:0"><input id="sal" type="number" inputmode="numeric" value="${esc(sal)}" style="width:150px"><span class="note">บาท/เดือน</span><button id="salSave">บันทึก</button></div>
   <p class="note" style="margin-top:6px">ใช้เทียบกับเงินเดือนในประกาศ และให้ AI คัดตำแหน่งที่น่าจะได้มากกว่าเดิม ตัวเลขนี้จะไม่ถูกใส่ใน Resume</p>
   <h3 style="margin-top:18px">ต้องยืนยัน (${conf.length})</h3><ul>${conf.map(c=>`<li>${esc(c)}</li>`).join("")||"<li>ครบแล้ว</li>"}</ul>
@@ -644,6 +707,7 @@ function renderBank(){
   <div class="row"><button id="xOut">ส่งออก JSON</button><label class="btnlike" for="xIn">นำเข้า JSON</label><input id="xIn" type="file" accept="application/json,.json" hidden></div>
   <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
   $("#pAdd").onclick=()=>namesForm();
+  $("#sOn").onclick=()=>{SFX.set(true);sfx("done");renderBank()};$("#sOff").onclick=()=>{SFX.set(false);renderBank()};
   const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
   $("#bSave").onclick=async()=>{st.bank=ta.value;$("#bState").textContent="กำลังบันทึก…";await save("profile","bank",{text:st.bank,updatedAt:now()});$("#bState").textContent="บันทึกแล้ว"};
   $("#xOut").onclick=()=>{const data=JSON.stringify({app:"career-tiers",at:now(),companies:st.co,jobs:st.jobs,bank:st.bank,settings:st.settings});
@@ -681,7 +745,7 @@ document.addEventListener("pointerdown",e=>{
   drag={el,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=="mouse",id:el.dataset.id,kind:el.dataset.kind};
   if(drag.touch)drag.timer=setTimeout(()=>{if(drag&&!drag.moved)start(drag.x,drag.y)},300);
 });
-function start(x,y){if(!drag)return;hideTip();drag.on=true;const g=drag.el.cloneNode(true);g.classList.add("ghost");g.classList.remove("sel");document.body.appendChild(g);drag.g=g;drag.el.classList.add("ph");$("#trash").classList.add("on");mv(x,y);navigator.vibrate&&navigator.vibrate(8)}
+function start(x,y){if(!drag)return;hideTip();drag.on=true;const g=drag.el.cloneNode(true);g.classList.add("ghost");g.classList.remove("sel");document.body.appendChild(g);drag.g=g;drag.el.classList.add("ph");$("#trash").classList.add("on");mv(x,y);sfx("pick");navigator.vibrate&&navigator.vibrate(8)}
 const tsel=k=>(k==="map"||k==="mapjob")?"[data-none]":(k==="job"?"[data-drop]":k==="dock"?'[data-drop="radar"]':"[data-drop-t]")+",[data-drop-x]";
 function mv(x,y){drag.g.style.left=x+"px";drag.g.style.top=y+"px";document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"));const el=document.elementFromPoint(x,y),t=el&&el.closest(tsel(drag.kind));t&&t.classList.add("hot")}
 document.addEventListener("pointermove",e=>{if(!drag)return;const d=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
@@ -694,16 +758,17 @@ document.addEventListener("pointerup",e=>{
   if(!d.on){if(d.moved)return;if(d.kind==="job"||d.kind==="mapjob")openJob(d.id);else if(d.kind==="dock"){st.sel.has(d.id)?st.sel.delete(d.id):st.sel.add(d.id);render()}else openCo(d.id);return}
   d.g.remove();d.el.classList.remove("ph");document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"));
   const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest(tsel(d.kind));$("#trash").classList.remove("on");if(!t)return;
+  if(!t.dataset.dropX)sfx("drop");
   if(t.dataset.dropX){(d.kind==="job"||d.kind==="mapjob")?removeJob(d.id):removeCo(d.id);return}
   if(d.kind==="job")moveJob(d.id,t.dataset.drop);
   else if(d.kind==="dock")scanMany([d.id]);
   else{const c=st.co[d.id];if(c&&c.tier!==t.dataset.dropT){c.tier=t.dataset.dropT;saveCo(c);render()}}
 });
-function removeJob(id){const j=st.jobs[id];if(!j)return;const bak=JSON.parse(JSON.stringify(j));delete st.jobs[id];delDoc("jobs",id);if(st.sheet&&st.sheet.id===id)closeSheet();render();
-  toast(`ลบ “${j.title}” แล้ว`,["เลิกทำ",()=>{st.jobs[id]=bak;saveJob(bak);render()}])}
+function removeJob(id){const j=st.jobs[id];if(!j)return;const bak=JSON.parse(JSON.stringify(j));delete st.jobs[id];delDoc("jobs",id);if(st.sheet&&st.sheet.id===id)closeSheet();render();sfx("del");
+  toast(`ลบ “${j.title}” แล้ว`,["เลิกทำ",()=>{sfx("undo");st.jobs[id]=bak;saveJob(bak);render()}])}
 function removeCo(id){const c=st.co[id];if(!c)return;const bak=JSON.parse(JSON.stringify(c));const js=Object.values(st.jobs).filter(j=>j.companyId===id&&!j.docs&&j.stage==="radar").map(j=>JSON.parse(JSON.stringify(j)));
-  delete st.co[id];delDoc("companies",id);js.forEach(j=>{delete st.jobs[j.id];delDoc("jobs",j.id)});st.sel.delete(id);if(st.sheet&&st.sheet.id===id)closeSheet();render();
-  toast(`ลบ ${c.name}${js.length?` และ ${js.length} ตำแหน่งใน Radar`:""} แล้ว`,["เลิกทำ",()=>{st.co[id]=bak;saveCo(bak);js.forEach(j=>{st.jobs[j.id]=j;saveJob(j)});render()}])}
+  delete st.co[id];delDoc("companies",id);js.forEach(j=>{delete st.jobs[j.id];delDoc("jobs",j.id)});st.sel.delete(id);if(st.sheet&&st.sheet.id===id)closeSheet();render();sfx("del");
+  toast(`ลบ ${c.name}${js.length?` และ ${js.length} ตำแหน่งใน Radar`:""} แล้ว`,["เลิกทำ",()=>{sfx("undo");st.co[id]=bak;saveCo(bak);js.forEach(j=>{st.jobs[j.id]=j;saveJob(j)});render()}])}
 function moveJob(id,s){
   const j=st.jobs[id];if(!j||j.stage===s)return;
   j.stage=s;j.stageAt=Object.assign({},j.stageAt,{[s]:now()});saveJob(j);render();
@@ -752,7 +817,7 @@ function openJob(id,tab){
   B.querySelectorAll("[data-st]").forEach(x=>x.onclick=()=>{moveJob(id,x.dataset.st);openJob(id)});
   $("#gen")&&($("#gen").onclick=()=>generate(id));
   $("#jdSave")&&($("#jdSave").onclick=()=>{j.jd=$("#jdTxt").value;j.needsJd=false;saveJob(j);toast("บันทึก JD แล้ว")});
-  $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;j.outcome=$("#nOut").value;saveJob(j);render();toast("บันทึกแล้ว")});
+  $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;const was=j.outcome;j.outcome=$("#nOut").value;saveJob(j);render();sfx(j.outcome===was?"tick":j.outcome==="offer"?"offer":j.outcome?"soft":"tick");toast("บันทึกแล้ว")});
   B.querySelectorAll(".jDelX").forEach(x=>x.onclick=()=>removeJob(id));
   $("#cpAsk")&&($("#cpAsk").onclick=()=>copy(D.lor.ask));
   const fn=x=>`${x}_Phattaraphon_${(c.name||"").replace(/[^A-Za-z0-9]+/g,"-")}_${(j.title||"").replace(/[^A-Za-z0-9]+/g,"-").slice(0,40)}.html`;
@@ -768,6 +833,9 @@ function openCo(id){
   <div class="row"><span class="chip k" style="--k:var(${chance(c.fit)[2]})">Fit ${esc(c.fit||"–")}</span><span class="chip">รายได้ ${"฿".repeat(c.pay||2)}</span><span class="chip">${esc(c.lang||"?")} · ${esc(LANG[c.lang]||"")}</span></div>
   <div class="row">${/^https:\/\//.test(c.careers||"")?`<a href="${esc(c.careers)}" target="_blank" rel="noopener">${esc((c.domain||c.careers).replace(/^https:\/\//,""))} ↗</a>`:""}<span class="sp"></span><button class="danger cDelX">ลบบริษัท</button></div></div></div>
   <p style="margin-top:14px">${esc(c.why||"")}</p>
+  <div class="ldrop" id="cLogo"><div class="tl">${logoBox(c)}</div><div><b>โลโก้</b> <span class="note">${c.logo&&!okLogo(c.logoData)?"มีโลโก้แล้ว วางรูปใหม่เพื่อเปลี่ยน":okLogo(c.logoData)?(c.logoSrc==="ai"?"AI ดึงมาจากเว็บบริษัท":"รูปที่วางเอง"):"ยังไม่มี"}</span>
+   <p class="note">ลากไฟล์รูปมาวางตรงนี้, <label class="lnk" for="cLogoF">เลือกไฟล์</label> หรือคลิกขวาที่โลโก้บนเว็บบริษัท → Copy Image แล้วกลับมากด ⌘V</p>
+   <div class="row" style="margin-top:6px">${mcp&&c.domain?`<button id="cLogoAI">ให้ AI หาโลโก้</button>`:""}${/^https:\/\//.test(c.logoUrl||"")?`<a href="${esc(c.logoUrl)}" target="_blank" rel="noopener">เปิดรูปโลโก้ที่ AI เจอ ↗</a>`:""}${okLogo(c.logoData)?`<button id="cLogoDel">ลบโลโก้นี้</button>`:""}</div></div><input type="file" id="cLogoF" accept="image/*" hidden></div>
   <div class="cta"><p>${st.scan[id]?"AI กำลังหาตำแหน่งจาก LinkedIn, JobsDB และเว็บบริษัท…":ls?`หาล่าสุด ${esc(days(ls.at))} · พบ ${esc(ls.found)} ประกาศ · เลือกเข้า Radar ${esc(ls.picked||0)}`:"ยังไม่เคยให้ AI หาตำแหน่งของบริษัทนี้"}</p><button class="pri" id="cScan" ${st.scan[id]||!mcp?"disabled":""}>ให้ AI หาตำแหน่งที่เปิด</button></div>
   <div class="sh"><h3>Tier</h3><div class="seg">${TIERS.map(([t,l,n])=>`<button data-tier="${t}" class="${(c.tier||"U")===t?"on":""}">${l}</button>`).join("")}</div>
   <label for="cInd">อุตสาหกรรม</label><select id="cInd"><option value="">ยังไม่จัดหมวด</option>${IND.map(([x,n])=>`<option value="${x}" ${c.ind===x?"selected":""}>${esc(n)}</option>`).join("")}</select>
@@ -784,7 +852,16 @@ function openCo(id){
   $("#cSave").onclick=()=>{c.fit=Math.max(0,Math.min(100,+$("#cFit").value||0));c.why=$("#cWhy").value;c.pay=+$("#cPay").value||2;c.ind=$("#cInd").value||null;saveCo(c);render();toast("บันทึกแล้ว")};
   $("#cAdd").onclick=()=>jobForm(id);
   B.querySelectorAll(".cDelX").forEach(x=>x.onclick=()=>removeCo(id));
+  const L=$("#cLogo"),setLogo=async f=>{try{const d=await fileToLogo(f);if(!okLogo(d))throw 0;c.logoData=d;c.logoSrc="user";await saveCo(c);sfx("add");render();openCo(id);toast("ใส่โลโก้แล้ว")}catch(e){sfx("err");toast("ใช้ไฟล์นี้ไม่ได้ — ต้องเป็นรูป PNG, JPG, WebP หรือ SVG")}};
+  L.ondragover=e=>{e.preventDefault();L.classList.add("hot")};L.ondragleave=()=>L.classList.remove("hot");
+  L.ondrop=e=>{e.preventDefault();L.classList.remove("hot");const f=[...(e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));f?setLogo(f):toast("ลากไฟล์รูปจากเครื่องมาวาง หรือใช้ Copy Image แล้ว ⌘V")};
+  $("#cLogoF").onchange=e=>{e.target.files[0]&&setLogo(e.target.files[0])};
+  logoPaste=f=>setLogo(f);
+  $("#cLogoDel")&&($("#cLogoDel").onclick=async()=>{delete c.logoData;delete c.logoSrc;await saveCo(c);sfx("del");render();openCo(id)});
+  $("#cLogoAI")&&($("#cLogoAI").onclick=async e=>{e.target.disabled=true;e.target.textContent="AI กำลังหา…";const ok=await aiLogo(c);sfx(ok?"found":"soft");toast(ok?"ได้โลโก้แล้ว":"หาโลโก้อัตโนมัติไม่เจอ — เปิดรูปที่ AI เจอ แล้ว Copy Image มาวางแทน");render();if(st.sheet&&st.sheet.id===id)openCo(id)});
 }
+let logoPaste=null;
+document.addEventListener("paste",e=>{if(!st.sheet||st.sheet.type!=="co"||!logoPaste)return;const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();logoPaste(f)}});
 function jobForm(preCo){
   const cs=Object.values(st.co).sort((a,b)=>a.name.localeCompare(b.name));st.sheet={type:"form"};
   openSheet("เพิ่มบริษัท / ตำแหน่ง",`${addSeg("job")}<form id="jf"><label for="fCo">บริษัท</label><select id="fCo">${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===preCo?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
@@ -794,7 +871,7 @@ function jobForm(preCo){
   bindAddSeg();
   $("#jf").onsubmit=e=>{e.preventDefault();const id="j-"+Date.now().toString(36),t=now(),jd=$("#fJd").value;
     st.jobs[id]={id,companyId:$("#fCo").value,title:$("#fTi").value.trim(),url:$("#fUrl").value.trim(),location:"Bangkok",jd,needsJd:jd.length<400,stage:"radar",lang:$("#fLang").value,fit:0,fitNote:"",createdAt:t,stageAt:{radar:t}};
-    saveJob(st.jobs[id]);render();openJob(id,"jd");toast("เพิ่มตำแหน่งแล้ว")};
+    saveJob(st.jobs[id]);render();openJob(id,"jd");sfx("add");toast("เพิ่มตำแหน่งแล้ว")};
 }
 const addSeg=cur=>`<div class="row seg" role="tablist" aria-label="เพิ่มอะไร" style="margin:0 0 6px"><button type="button" role="tab" data-add="co" class="${cur==="co"?"on":""}">รายชื่อบริษัท</button><button type="button" role="tab" data-add="job" class="${cur==="job"?"on":""}">ตำแหน่ง</button></div>`;
 const bindAddSeg=()=>document.querySelectorAll("#shBody [data-add]").forEach(b=>b.onclick=()=>b.dataset.add==="co"?namesForm():jobForm());
@@ -841,14 +918,14 @@ async function scanMany(ids){
     delete st.scan[id];render();
   }
   ids.forEach(id=>delete st.scan[id]);render();if(st.sheet&&st.sheet.type==="co")openCo(st.sheet.id);
-  toast(total?`เพิ่ม ${total} ตำแหน่งเข้า Radar แล้ว`:"ยังไม่พบตำแหน่งที่เข้าเกณฑ์ (ดูจำนวนที่พบในรายละเอียดบริษัท)");
+  sfx(total?"found":"soft");toast(total?`เพิ่ม ${total} ตำแหน่งเข้า Radar แล้ว`:"ยังไม่พบตำแหน่งที่เข้าเกณฑ์ (ดูจำนวนที่พบในรายละเอียดบริษัท)");
 }
 function namesForm(){
   st.sheet={type:"form"};
   openSheet("เพิ่มบริษัท / ตำแหน่ง",`${addSeg("co")}<form id="nf"><p class="note">พิมพ์ชื่อบริษัท คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่ (ทีละ 10–20 ชื่อก็ได้) AI จะหาเว็บไซต์ อุตสาหกรรม และประเมิน Fit ให้ ทุกบริษัทจะเข้าไปรอที่ <b>Buffer</b> ก่อน แล้ว Oat ค่อยลากไปจัด Tier เอง</p>
   <label for="nTx">ชื่อบริษัท</label><textarea id="nTx" rows="8" placeholder="Bitkub, Binance TH, Finnomena, SCB 10X, SCBX, Token X"></textarea>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px"><input id="nScan" type="checkbox" checked style="width:auto"> หาตำแหน่งที่เปิดอยู่ให้ทันที (LinkedIn, JobsDB, เว็บบริษัท)</label>
-  <div class="row"><button class="pri" type="submit">เพิ่มเข้า Buffer</button></div><p class="note" style="margin-top:10px">การค้นหาใช้เครดิต Firecrawl ประมาณ 5–40 ต่อบริษัท ส่วนโลโก้ของบริษัทใหม่จะแสดงเป็นตัวอักษรย่อก่อน ถ้าอยากได้โลโก้จริง ส่งรายชื่อมาให้ Claude ในแชตเพิ่มให้ได้</p></form>`);
+  <div class="row"><button class="pri" type="submit">เพิ่มเข้า Buffer</button></div><p class="note" style="margin-top:10px">การค้นหาใช้เครดิต Firecrawl ประมาณ 5–40 ต่อบริษัท AI จะลองดึงโลโก้จากเว็บบริษัทให้ด้วย (ประมาณ 1 เครดิตต่อบริษัท) ถ้าไม่ได้ จะขึ้นเป็นตัวอักษรย่อ แล้ววางรูปโลโก้เองได้ในหน้าบริษัท</p></form>`);
   bindAddSeg();
   $("#nf").onsubmit=async e=>{e.preventDefault();
     const names=[...new Set($("#nTx").value.split(/[,\n،、]+/).map(s=>s.trim()).filter(Boolean))].slice(0,30);
@@ -858,7 +935,7 @@ function namesForm(){
     for(const n of names){if(exist.has(n.toLowerCase())){ids.push(exist.get(n.toLowerCase()));continue}
       const id="c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
       st.co[id]={id,name:n,ind:null,tier:"U",fit:0,pay:0,lang:"",why:"",logo:null,careers:"",enriching:true};await saveCo(st.co[id]);ids.push(id)}
-    closeSheet();setView("tiers");toast(`เพิ่ม ${names.length} บริษัทเข้า Buffer แล้ว — AI กำลังหาข้อมูล`);
+    closeSheet();setView("tiers");sfx("add");toast(`เพิ่ม ${names.length} บริษัทเข้า Buffer แล้ว — AI กำลังหาข้อมูล`);
     await enrich(ids.filter(id=>st.co[id]&&st.co[id].enriching));
     if(doScan)scanMany(ids);
   };
@@ -875,6 +952,9 @@ async function enrich(ids){
       const dom=String(x.domain||"").replace(/^https?:\/\//,"").replace(/\/.*$/,"").toLowerCase();
       Object.assign(c,{name:String(x.name||c.name).slice(0,60),domain:/^[a-z0-9.-]+\.[a-z]{2,}$/.test(dom)?dom:"",ind:INDK.includes(x.ind)?x.ind:"other",why:String(x.why||""),fit:Math.max(0,Math.min(100,+x.fit||0)),pay:Math.max(1,Math.min(4,+x.pay||2)),lang:["TH","MIX","EN"].includes(x.lang)?x.lang:"MIX"});
       c.careers=c.domain?"https://"+c.domain:"";delete c.enriching;await saveCo(c)}
+    if(mcp){const need=ids.map(id=>st.co[id]).filter(c=>c&&c.domain&&!c.logo&&!okLogo(c.logoData));
+      const got=await Promise.all(need.map(c=>aiLogo(c)));const n=got.filter(Boolean).length;
+      if(need.length){if(n)sfx("found");toast(n===need.length?`ได้โลโก้ครบ ${n} บริษัท`:`ได้โลโก้ ${n}/${need.length} บริษัท — ที่เหลือวางรูปเองได้ในหน้าบริษัท`)}}
   }catch(e){toast(e&&e.code==="rate_limited"?"AI ถูกใช้ถี่เกินไป รอสักครู่":"AI หาข้อมูลบริษัทไม่สำเร็จ");ids.forEach(id=>{const c=st.co[id];if(c&&c.enriching){delete c.enriching;saveCo(c)}})}
   render();
 }
@@ -964,9 +1044,9 @@ Return ONLY JSON: {"greeting":"Dear Hiring Team,","body":"paragraphs separated b
     if(F.fit&&F.fit.score)j.fit=F.fit.score;
     if(j.stage==="radar"){j.stage="prepared";j.stageAt=Object.assign({},j.stageAt,{prepared:now()})}
     j.history=(j.history||[]).concat([{v,at:j.docs.at}]).slice(-10);
-    await saveJob(j);toast(`เอกสารเวอร์ชัน ${v} พร้อมแล้ว — ดู Resume ได้เลย`);st.tab="resume";
+    await saveJob(j);sfx("done");toast(`เอกสารเวอร์ชัน ${v} พร้อมแล้ว — ดู Resume ได้เลย`);st.tab="resume";
   }catch(e){const code=e&&e.code;const msg=code==="not_granted"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Claude (กดอนุญาตตอนมีป๊อปอัป)":code==="rate_limited"?"ใช้ AI ถี่เกินไป รอ 1–2 นาทีแล้วลองใหม่":"AI เขียนไม่สำเร็จ: "+((e&&(e.message||e.code))||String(e)).slice(0,160);
-    j.lastError={at:now(),msg,step:steps[steps.length-1]||""};await saveJob(j).catch(()=>{});toast(msg)}
+    j.lastError={at:now(),msg,step:steps[steps.length-1]||""};await saveJob(j).catch(()=>{});sfx("err");toast(msg)}
   finally{delete st.busy[id];render();if(st.sheet&&st.sheet.id===id)openJob(id,st.tab==="jd"?"resume":st.tab)}
 }
 
