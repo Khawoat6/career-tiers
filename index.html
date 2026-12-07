@@ -314,11 +314,11 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .gt{position:relative;overflow:hidden}.gg{padding:4px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);background:var(--stone)}
 .zb{position:absolute;top:0;bottom:0}.zb.z1,.zl.z1{background:color-mix(in srgb,var(--c1) 6%,transparent)}.zb.z2,.zl.z2{background:color-mix(in srgb,var(--c1) 12%,transparent)}.zb.z3,.zl.z3{background:color-mix(in srgb,var(--c3) 12%,transparent)}.zb.z4,.zl.z4{background:color-mix(in srgb,var(--c4) 12%,transparent)}
 .zl{position:absolute;top:0;height:16px;font-size:10px;line-height:16px;padding-left:4px;color:var(--ink);white-space:nowrap;overflow:hidden}
-.mg{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}.ml{position:absolute;top:20px;font-size:10.5px;color:var(--muted);padding-left:4px;white-space:nowrap}
+.gmg{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}.ml{position:absolute;top:20px;font-size:10.5px;color:var(--muted);padding-left:4px;white-space:nowrap}
 .td{position:absolute;top:0;bottom:0;border-left:2px solid var(--c4);z-index:2}.tdl{position:absolute;bottom:2px;transform:translateX(-50%);font-size:9.5px;background:var(--c4);color:#fff;padding:0 4px;z-index:2}
 .bar{position:absolute;top:11px;height:12px;z-index:1}.bar.pj{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 4px,transparent 4px 8px)!important;outline:1px dashed var(--c1);outline-offset:-1px}
 .bar.pj.start{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 45%,transparent) 0 4px,transparent 4px 8px)!important;outline-color:var(--muted)}
-.ms{position:absolute;top:10px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--ink);z-index:2}.ms.goal{background:var(--c1)}.ms.iv{background:var(--c3);outline:2px solid var(--bg)}
+.gms{position:absolute;top:10px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--ink);z-index:2}.gms.goal{background:var(--c1)}.gms.iv{background:var(--c3);outline:2px solid var(--bg)}
 .gx{position:absolute;right:6px;top:9px;font-size:10px;color:var(--muted);z-index:2}
 .glg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;color:var(--muted)}.glg span{display:flex;align-items:center;gap:6px}.glg i{width:14px;height:8px;display:inline-block}
 .glg i.pj{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 3px,transparent 3px 6px);outline:1px dashed var(--c1)}.glg i.dm{width:9px;height:9px;transform:rotate(45deg);background:var(--c3)}
@@ -908,14 +908,14 @@ function ganttHtml(g,H){
   const W=(a,b)=>Math.max(.4,X(b)-X(a));
   const months=[];for(let m=new Date(start.getFullYear(),start.getMonth()+1,1);m<end;m.setMonth(m.getMonth()+1))months.push(new Date(m));
   const zones=[[g.from,g.m1,"z1","เร็วสุด"],[g.m1,g.m3,"z2","เป้าหมาย"],[g.m3,g.m6,"z3","ยังโอเค"],[g.m6,addM(g.m6,6),"z4","เริ่มเหนื่อย"]].filter(z=>z[0]<end);
-  const bg=`${zones.map(([a,b,c])=>`<div class="zb ${c}" style="left:${X(a)}%;width:${W(a,b<end?b:end)}%"></div>`).join("")}${months.map(m=>`<div class="mg" style="left:${X(m)}%"></div>`).join("")}<div class="td" style="left:${X(today)}%"></div>`;
+  const bg=`${zones.map(([a,b,c])=>`<div class="zb ${c}" style="left:${X(a)}%;width:${W(a,b<end?b:end)}%"></div>`).join("")}${months.map(m=>`<div class="gmg" style="left:${X(m)}%"></div>`).join("")}<div class="td" style="left:${X(today)}%"></div>`;
   const head=`<div class="gr gh"><div class="gl"></div><div class="gt">${zones.map(([a,b,c,n])=>`<div class="zl ${c}" style="left:${X(a)}%;width:${W(a,b<end?b:end)}%">${n}</div>`).join("")}${months.map(m=>`<span class="ml" style="left:${X(m)}%">${m.toLocaleDateString("th-TH-u-ca-gregory",{month:"short",year:"numeric"})}</span>`).join("")}<span class="tdl" style="left:${X(today)}%">วันนี้</span></div></div>`;
-  const planRow=`<div class="gr"><div class="gl"><b>แผนย้อนกลับ</b><small>จากเป้า 3 เดือน</small></div><div class="gt">${bg}${g.plan.map(([n,t],i)=>t>=start&&t<=end?`<span class="ms ${i===4?"goal":""}" style="left:${X(t)}%" title="${esc(n)} · ${dmyY(t)}"></span>`:"").join("")}</div></div>`;
+  const planRow=`<div class="gr"><div class="gl"><b>แผนย้อนกลับ</b><small>จากเป้า 3 เดือน</small></div><div class="gt">${bg}${g.plan.map(([n,t],i)=>t>=start&&t<=end?`<span class="gms ${i===4?"goal":""}" style="left:${X(t)}%" title="${esc(n)} · ${dmyY(t)}"></span>`:"").join("")}</div></div>`;
   const ord={interview:0,applied:1,prepared:2,radar:3,closed:4},js=Object.values(st.jobs).filter(j=>j.stage!=="closed"||(j.stageAt&&j.stageAt.closed&&d0(j.stageAt.closed)>=start)).filter(j=>st.tlRadar!==false||j.stage!=="radar")
     .sort((a,b)=>ord[a.stage]-ord[b.stage]||jobFit(b)-jobFit(a));
   let grp="";const rows=js.map(j=>{const c=coOf(j),{seg,proj}=segsOf(j,g),gn=STAGES.find(s=>s[0]===j.stage);
     const hdr=grp!==j.stage?(grp=j.stage,`<div class="gg">${esc(gn?gn[1]:j.stage)} · ${js.filter(x=>x.stage===j.stage).length}</div>`):"";
-    const iv=j.interviewAt&&new Date(j.interviewAt)>=start&&new Date(j.interviewAt)<=end?`<span class="ms iv" style="left:${X(j.interviewAt)}%" title="สัมภาษณ์ ${esc(new Date(j.interviewAt).toLocaleString("th-TH-u-ca-gregory"))}"></span>`:"";
+    const iv=j.interviewAt&&new Date(j.interviewAt)>=start&&new Date(j.interviewAt)<=end?`<span class="gms iv" style="left:${X(j.interviewAt)}%" title="สัมภาษณ์ ${esc(new Date(j.interviewAt).toLocaleString("th-TH-u-ca-gregory"))}"></span>`:"";
     return hdr+`<div class="gr ${jobGone(j)?"gone":""}" data-jid="${esc(j.id)}"><div class="gl">${logoBox(c)}<span><b>${esc(c.name)}</b><small>${esc(j.title)}</small></span></div><div class="gt">${bg}
       ${seg.filter(x=>x.b>start).map(x=>`<span class="bar" style="left:${X(x.a)}%;width:${W(x.a,x.b)}%;background:${TLC[x.k]}" title="${esc((STAGES.find(s=>s[0]===x.k)||[])[1]||x.k)} ${dmyY(x.a)}–${dmyY(x.b)}"></span>`).join("")}
       ${proj.map(x=>x.a<end?`<span class="bar pj ${x.k}" style="left:${X(x.a)}%;width:${W(x.a,x.b<end?x.b:end)}%" title="${esc(x.lab)} ~${dmyY(x.b)}"></span>`:"").join("")}${iv}${jobGone(j)?`<span class="gx">ปิดรับแล้ว</span>`:""}</div></div>`}).join("");
