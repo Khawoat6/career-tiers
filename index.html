@@ -1102,7 +1102,7 @@ function openCo(id){
   <div class="ldrop" id="cLogo"><div class="tl">${logoBox(c)}</div><div><b>โลโก้</b> <span class="note">${c.logo&&!okLogo(c.logoData)?"มีโลโก้แล้ว วางรูปใหม่เพื่อเปลี่ยน":okLogo(c.logoData)?(c.logoSrc==="ai"?"AI ดึงมาจากเว็บบริษัท":"รูปที่วางเอง"):"ยังไม่มี"}</span>
    <p class="note">ลากไฟล์รูปมาวางตรงนี้, <label class="lnk" for="cLogoF">เลือกไฟล์</label> หรือคลิกขวาที่โลโก้บนเว็บบริษัท → Copy Image แล้วกลับมากด ⌘V</p>
    <div class="row" style="margin-top:6px">${mcp&&c.domain?`<button id="cLogoAI">ให้ AI หาโลโก้</button>`:""}${/^https:\/\//.test(c.logoUrl||"")?`<a href="${esc(c.logoUrl)}" target="_blank" rel="noopener">เปิดรูปโลโก้ที่ AI เจอ ↗</a>`:""}${okLogo(c.logoData)?`<button id="cLogoDel">ลบโลโก้นี้</button>`:""}</div></div><input type="file" id="cLogoF" accept="image/*" hidden></div>
-  <div class="cta"><p>${st.scan[id]?"AI กำลังหาตำแหน่งจาก LinkedIn, JobsDB และเว็บบริษัท…":ls?`หาล่าสุด ${esc(days(ls.at))} · พบ ${esc(ls.found)} ประกาศ · เลือกเข้า Radar ${esc(ls.picked||0)}`:"ยังไม่เคยให้ AI หาตำแหน่งของบริษัทนี้"}</p><button class="pri" id="cScan" ${st.scan[id]||!mcp?"disabled":""}>ให้ AI หาตำแหน่งที่เปิด</button></div>
+  <div class="cta"><p>${st.scan[id]?"AI กำลังหาตำแหน่งจาก LinkedIn, JobsDB และเว็บบริษัท…":ls?`หาล่าสุด ${esc(days(ls.at))} · พบ ${esc(ls.found)} ประกาศ${ls.src&&Object.keys(ls.src).length?` (${esc(Object.entries(ls.src).map(([k,v])=>k+" "+v).join(" · "))})`:""} · เลือกเข้า Radar ${esc(ls.picked||0)}`:"ยังไม่เคยให้ AI หาตำแหน่งของบริษัทนี้"}</p><button class="pri" id="cScan" ${st.scan[id]||!mcp?"disabled":""}>ให้ AI หาตำแหน่งที่เปิด</button></div>
   <div class="sh"><h3>Tier</h3><div class="seg">${TIERS.map(([t,l,n])=>`<button data-tier="${t}" class="${(c.tier||"U")===t?"on":""}">${l}</button>`).join("")}</div>
   <label for="cInd">อุตสาหกรรม</label><select id="cInd"><option value="">ยังไม่จัดหมวด</option>${IND.map(([x,n])=>`<option value="${x}" ${c.ind===x?"selected":""}>${esc(n)}</option>`).join("")}</select>
   <label for="cFit">Fit (0–100, ประเมินเบื้องต้น แก้ได้)</label><input id="cFit" type="number" min="0" max="100" value="${esc(c.fit||"")}">
@@ -1146,18 +1146,29 @@ const bindAddSeg=()=>document.querySelectorAll("#shBody [data-add]").forEach(b=>
 function mcpErr(e){const c=e&&e.code;return c==="server_not_connected"?"ยังไม่ได้เชื่อม Firecrawl — เพิ่มได้ที่ claude.ai Settings → Connectors":c==="needs_reauth"?"Firecrawl หลุดการเชื่อมต่อ — เชื่อมใหม่ใน Settings → Connectors":c==="not_in_manifest"||c==="approval_required"?"ยังไม่ได้อนุญาตให้หน้านี้ใช้ Firecrawl":c==="server_unavailable"?"Firecrawl ไม่ตอบสนองชั่วคราว ลองใหม่อีกครั้ง":"Firecrawl ใช้ไม่ได้ ("+(c||"error")+")"}
 const OBJ="Find open roles in Bangkok/Thailand that fit Oat (AI transformation, AI product owner, automation, strategy, PE/VC) for his private job tracker";
 async function fc(tool,input){const r=await mcp.callTool(FC,tool,Object.assign({objective:OBJ},input),{cache:false});return r&&r.payload}
+const srcOf=(u,f)=>/linkedin\.com/.test(u||"")?"LinkedIn":/jobsdb\.com|seek\.com/.test(u||"")?"JobsDB":/indeed\./.test(u||"")?"Indeed":(f||"board");
+function parseJobsdb(md){const out=[];(md||"").split(/\n(?=### \[)/).forEach(b=>{const m=b.match(/^### \[([^\]]+)\]\((https:\/\/th\.jobsdb\.com\/job\/\d+)[^)]*\)/);if(!m)return;
+  const co=(b.match(/\nat\s*\[([^\]]+)\]/)||[])[1]||"";const loc=(b.match(/\n\[([^\]]+)\]\(https:\/\/th\.jobsdb\.com\/[^)]*\/in-[^)]*\)/)||[])[1]||"";
+  const txt=b.split("\n").slice(1).filter(l=>l.trim()&&!/^(at\[|\[|!\[|This is a|subClassification|Listed |\d+d ago|฿)/.test(l.trim())).join(" ").replace(/\s+/g," ").slice(0,300);
+  out.push({title:m[1],url:m[2],co,loc,snippet:txt})});return out}
 async function findPostings(c){
-  const out=[],seen=new Set();const add=(p)=>{if(!p.url||seen.has(p.url)||!/^https:\/\//.test(p.url))return;seen.add(p.url);out.push(p)};
-  const name=c.name.replace(/\(.*?\)/g,"").trim();
+  const out=[],seen=new Set(),src={};const add=(p)=>{if(!p.url||!/^https:\/\//.test(p.url))return;const k=p.url.replace(/[?#].*$/,"");if(seen.has(k))return;seen.add(k);out.push(p);src[p.source]=(src[p.source]||0)+1};
+  const name=c.name.replace(/\(.*?\)/g,"").trim();const en=name.replace(/[^A-Za-z0-9&.\- ]/g," ").replace(/\s+/g," ").trim();
   const tasks=[
-    fc("jobs_search",{company:c.domain||name,limit:25,max_credits:30}).then(p=>(p&&p.results||[]).forEach(r=>add({title:r.title,url:r.url,source:r.source||"board",loc:r.location||"",status:r.status,snippet:(r.description||"").slice(0,400),desc:r.description||""}))),
-    fc("firecrawl_search",{query:`"${name}" jobs Bangkok site:linkedin.com/jobs`,limit:8,sources:["web"]}).then(p=>((p&&p.data&&p.data.web)||[]).forEach(r=>/linkedin\.com\/jobs\/view/.test(r.url)&&add({title:r.title,url:r.url,source:"LinkedIn",snippet:r.description||""}))),
+    // 1) the company's own job board (Workday, Greenhouse, Lever, careers page...)
+    fc("jobs_search",{company:c.domain||name,limit:25,max_credits:30}).then(p=>(p&&p.results||[]).forEach(r=>add({title:r.title,url:r.url,co:r.company||name,source:srcOf(r.url,"เว็บบริษัท"),loc:r.location||"",status:r.status,snippet:(r.description||"").slice(0,400),desc:r.description||""}))),
+    // 2) job-site index (LinkedIn, SEEK/JobsDB, Indeed...) by company name in Thailand
+    fc("jobs_search",{query:en||name,location:"Thailand",limit:25,max_credits:30}).then(p=>(p&&p.results||[]).forEach(r=>add({title:r.title,url:r.url,co:r.company||"",source:srcOf(r.url,r.source),loc:r.location||"",status:r.status,snippet:(r.description||"").slice(0,400),desc:r.description||""}))),
+    // 3) JobsDB search page for the company
+    en?fc("firecrawl_scrape",{url:`https://th.jobsdb.com/${encodeURIComponent(en.replace(/\s+/g,"-"))}-jobs`,formats:["markdown"],onlyMainContent:true}).then(p=>parseJobsdb(p&&(p.markdown||(p.data&&p.data.markdown))).forEach(r=>add(Object.assign(r,{source:"JobsDB"})))):Promise.resolve(),
+    // 4) web search fallbacks for LinkedIn and JobsDB postings
+    fc("firecrawl_search",{query:`site:linkedin.com/jobs/view "${name}" Thailand`,limit:10,sources:["web"]}).then(p=>((p&&p.data&&p.data.web)||[]).forEach(r=>/linkedin\.com\/jobs\/view/.test(r.url)&&add({title:r.title,url:r.url,source:"LinkedIn",snippet:r.description||""}))),
     fc("firecrawl_search",{query:`"${name}" site:th.jobsdb.com/job`,limit:8,sources:["web"]}).then(p=>((p&&p.data&&p.data.web)||[]).forEach(r=>/jobsdb\.com\/(th\/)?job\/\d+/.test(r.url)&&add({title:r.title,url:r.url,source:"JobsDB",snippet:r.description||""}))),
   ];
   const res=await Promise.allSettled(tasks);
   const fails=res.filter(r=>r.status==="rejected");
   if(fails.length===tasks.length)throw fails[0].reason;
-  return out.slice(0,40);
+  const P=out.slice(0,60);P.src=src;return P;
 }
 async function scanMany(ids){
   if(!mcp){toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
@@ -1170,8 +1181,8 @@ async function scanMany(ids){
     try{
       const P=await findPostings(c);let picked=[];
       if(P.length){
-        const list=P.map((p,i)=>`[${i}] ${p.title} | ${p.source} | ${p.loc||""} | ${(p.snippet||"").replace(/\s+/g," ").slice(0,220)}`).join("\n");
-        const R=await sample.json(`You screen job postings for one candidate. Candidate profile (facts only):\n<<<BANK\n${bankForAI().slice(0,9000)}\nBANK>>>\nCurrent salary: ${st.settings.currentSalary||"unknown"} THB/month. He wants Bangkok roles in AI transformation, AI product owner, automation, internal AI tooling, strategy, PE/VC or advisory; strongest at solo end-to-end building; spoken English is his weakest point.\nCompany: ${c.name}\nPostings found:\n${list}\nPick at most 4 postings at ${c.name} (ignore other employers, internships, fresh-grad, pure software-engineering/coding roles, and roles outside Thailand unless remote) where he has a real chance and the role is likely a step up from his salary. Return ONLY JSON: {"picks":[{"i":index,"fit":0-100,"lang":"TH|MIX|EN","why":"Thai, one sentence: why it fits and the main gap"}]}. Use only indices from the list. Empty picks if none fit.`,{modelTier:"default"});
+        const list=P.map((p,i)=>`[${i}] ${p.title} | employer: ${p.co||"?"} | ${p.source} | ${p.loc||""} | ${(p.snippet||"").replace(/\s+/g," ").slice(0,220)}`).join("\n");
+        const R=await sample.json(`You screen job postings for one candidate. Candidate profile (facts only):\n<<<BANK\n${bankForAI().slice(0,9000)}\nBANK>>>\nCurrent salary: ${st.settings.currentSalary||"unknown"} THB/month. He wants Bangkok roles in AI transformation, AI product owner, automation, internal AI tooling, strategy, PE/VC or advisory; strongest at solo end-to-end building; spoken English is his weakest point.\nCompany: ${c.name}\nPostings found:\n${list}\nPostings come from LinkedIn, JobsDB, job-site indexes and the company's own board, so some list other employers; keep only rows whose employer is ${c.name} or one of its subsidiaries. Pick at most 4 postings at ${c.name} (ignore other employers, internships, fresh-grad, pure software-engineering/coding roles, and roles outside Thailand unless remote) where he has a real chance and the role is likely a step up from his salary. Return ONLY JSON: {"picks":[{"i":index,"fit":0-100,"lang":"TH|MIX|EN","why":"Thai, one sentence: why it fits and the main gap"}]}. Use only indices from the list. Empty picks if none fit.`,{modelTier:"default"});
         picked=((R&&R.picks)||[]).filter(x=>Number.isInteger(x.i)&&P[x.i]).slice(0,4);
         for(const x of picked){const p=P[x.i];const jid="j-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
           if(Object.values(st.jobs).some(j=>j.url===p.url))continue;const t=now();
@@ -1179,7 +1190,7 @@ async function scanMany(ids){
           st.jobs[jid]={id:jid,companyId:id,title:String(p.title||"").replace(/\s+(at|ที่)\s+.*$/i,"").slice(0,120),url:p.url,location:p.loc||"Bangkok",jd:desc||p.snippet||"",needsJd:!desc,stage:"radar",fit:Math.max(0,Math.min(100,+x.fit||0)),fitNote:String(x.why||""),lang:["TH","MIX","EN"].includes(x.lang)?x.lang:"MIX",source:p.source,verified:p.status==="open"?new Date().toISOString().slice(0,10)+" (board)":"",createdAt:t,stageAt:{radar:t}};
           await saveJob(st.jobs[jid]);total++}
       }
-      c.lastScan={at:now(),found:P.length,picked:picked.length};await saveCo(c);
+      c.lastScan={at:now(),found:P.length,picked:picked.length,src:P.src||{}};await saveCo(c);
     }catch(e){toast(mcpErr(e));delete st.scan[id];render();if(e&&["server_not_connected","needs_reauth","not_in_manifest","approval_required"].includes(e.code))break;continue}
     delete st.scan[id];render();
   }
