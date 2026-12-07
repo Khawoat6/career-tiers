@@ -330,7 +330,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .ev{font-size:10px;line-height:1.25;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--muted);background:var(--bg)}.ev[data-jid]{cursor:pointer}
 .ev.iv{border-color:var(--c3);font-weight:600}.ev.ap{border-color:var(--c2)}.ev.pr{border-color:var(--pu)}.ev.in{border-color:var(--c3)}.ev.nw{border-color:var(--c1)}.ev.cl{border-color:var(--line);color:var(--muted)}
 .ev.pj,.ev.pl{border-left-style:dashed;color:var(--muted)}.ev.gl{border-color:var(--c1);font-weight:600}.ev.bad{border-color:var(--c4);color:var(--c4)}.more{font-size:10px;color:var(--muted)}
-.snd{border:0;background:none;font-size:17px;padding:4px 8px;margin-right:6px;cursor:pointer;opacity:.75;min-height:0}.snd:hover{opacity:1}.sndl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.sndl button{font-size:11px;padding:2px 7px;min-height:24px}
+.sndl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .zg{width:100%;font-size:10.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0 3px;margin-top:4px}.zg:first-child{margin-top:0}
 </style>
 <link rel="stylesheet" href="map/maplibre-gl.css">
@@ -340,7 +340,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
   <div class="mark">CAREER</div>
   <div class="sub"><b id="hsub">Career Tiers</b><span id="hgoal">เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <button id="sndBtn" class="snd" data-sfx="0" title="ปิดเสียงเอฟเฟกต์">🔊</button><nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="time">Timeline</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="time">Timeline</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
 </header>
 <div id="fb"></div>
 <main id="view" aria-live="polite"></main>
@@ -416,7 +416,7 @@ const SFX=(()=>{let ac=null,out=null,on=true,vol=1;try{on=localStorage.getItem("
 })();
 const sfx=n=>SFX.play(n);
 document.addEventListener("change",e=>{if(e.target.matches("select,input[type=checkbox],input[type=date],input[type=datetime-local],input[type=radio]"))sfx("tick")},{capture:true});
-$("#sndBtn").onclick=()=>{SFX.set(!SFX.on);SFX.on&&sfx("found");st.view==="bank"&&render()};SFX.set(SFX.on);
+
 document.addEventListener("click",e=>{const b=e.target.closest("button,.btnlike");if(!b||b.closest(".tl")||b.closest("nav")||b.dataset.st||b.dataset.sfx==="0")return;if(b.matches(".seg button,#fb button,[data-tab],[data-tier],[data-add],[data-fl],[data-ff]"))sfx("tick")},{capture:true});
 
 /* ---------- logos for companies added later (page can't load remote images: keep them as data: URIs) ---------- */
