@@ -325,15 +325,15 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 
 .sndt{border:0;background:none;padding:0;min-height:0;font-size:11.5px;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;margin-top:6px}.sndl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sndl[hidden]{display:none}.sndl button{font-size:11px;padding:2px 7px;min-height:24px}
 .zg{width:100%;font-size:10.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0 3px;margin-top:4px}.zg:first-child{margin-top:0}
-.calw{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
-.cmini{position:sticky;top:0;display:flex;flex-direction:column;gap:14px}.cmini .note{font-size:11px;margin:0}
+.calw{display:grid;grid-template-columns:320px 1fr;align-items:start;border:1px solid var(--line)}
+.cmini{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;background:var(--stone);border-right:1px solid var(--line);padding:14px 14px 16px;align-self:stretch}.agenda{padding:14px 18px 16px}.calh{margin:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}.cmini .note{font-size:11px;margin:0}
 .mc h4{margin:0 0 4px;font-size:12.5px;font-weight:500}.mgd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .mw{font-style:normal;font-size:10px;color:var(--muted);text-align:center;padding-bottom:2px}
 .md{border:0;background:none;min-height:0;padding:3px 0 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:12px;color:var(--ink);border-radius:4px}
 .md span{width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}.md b{display:flex;gap:2px;height:5px}.md em{width:5px;height:5px;border-radius:50%}
-.md.z2{background:color-mix(in srgb,var(--c1) 8%,transparent)}.md.z3{background:color-mix(in srgb,var(--c3) 9%,transparent)}.md.z4{background:color-mix(in srgb,var(--c4) 8%,transparent)}
+.md{background:var(--bg)}.md.z2{background:color-mix(in srgb,var(--c1) 10%,var(--bg))}.md.z3{background:color-mix(in srgb,var(--c3) 11%,var(--bg))}.md.z4{background:color-mix(in srgb,var(--c4) 9%,var(--bg))}
 .md.past{opacity:.45}.md.today span{background:var(--c4);color:#fff}.md.goal span{box-shadow:0 0 0 2px var(--c1)}.md.bad span{box-shadow:0 0 0 2px var(--c4)}.md.sel{outline:1.5px solid var(--ink)}.md:hover{background:var(--stone)}
-.agenda{min-width:0}.af{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.agenda{min-width:0}.agenda .calh{margin-bottom:10px}.af{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .afc{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;min-height:26px;border:1px solid var(--line);background:none;color:var(--muted)}
 .afc i{width:8px;height:8px;border-radius:50%;background:var(--k);opacity:.3}.af .afc.on{color:var(--ink);border-color:var(--ink);background:var(--bg)}.afc.on i{opacity:1}.afc em{font-style:normal;color:var(--muted)}
 .awk{border-top:1px solid var(--line);padding:10px 0 6px}.awk h4{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:baseline}.awk h4 span{font-weight:400;font-size:11.5px;color:var(--muted)}
@@ -971,8 +971,8 @@ function calHtml(g,H){
     const active=Object.values(st.jobs).filter(j=>["applied","interview"].includes(j.stage)).length;
     return `<section class="awk" data-wk="${ymd(w)}"><h4>${wkLabel(w,i)}${i<2?`<span>${w.toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short"})} – ${addD(w,6).toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short"})}</span>`:""}</h4>${inner||`<p class="aempty">${w<g.m3&&active<5?"ยังว่าง — เหมาะส่งใบสมัครเพิ่ม":"ไม่มีนัด"}</p>`}</section>`}).join("");
   const nextScan=(()=>{let t=d0("2026-12-10");while(t<today)t=addD(t,3);return t})();
-  return `<div class="calw"><aside class="cmini">${mini}<p class="note">วงเขียว = วันเริ่มงานเป้าหมาย · วงแดง = เส้นตายช้าสุด · สีพื้น = ช่วงเวลา (เขียว เป้า · เหลือง ยังโอเค · แดง เริ่มเหนื่อย)</p></aside>
-   <div class="agenda"><div class="af">${Object.entries(CALT).map(([k,[n,c]])=>`<button class="afc ${F[k]?"on":""}" data-cf="${k}" style="--k:${c}"><i></i>${n} <em>${all.filter(e=>e.f===k&&e.t>=today&&e.t<end).length}</em></button>`).join("")}</div>
+  return `<div class="calw"><aside class="cmini"><h3 class="calh">ปฏิทิน</h3>${mini}<p class="note">วงเขียว = วันเริ่มงานเป้าหมาย · วงแดง = เส้นตายช้าสุด · สีพื้น = ช่วงเวลา (เขียว เป้า · เหลือง ยังโอเค · แดง เริ่มเหนื่อย)</p></aside>
+   <div class="agenda"><h3 class="calh">รายการตามสัปดาห์</h3><div class="af">${Object.entries(CALT).map(([k,[n,c]])=>`<button class="afc ${F[k]?"on":""}" data-cf="${k}" style="--k:${c}"><i></i>${n} <em>${all.filter(e=>e.f===k&&e.t>=today&&e.t<end).length}</em></button>`).join("")}</div>
    ${past.length?`<details class="apast"><summary>ที่ผ่านมา 14 วัน · ${past.length} รายการ</summary>${past.slice().reverse().map(e=>`<div class="ad"><div class="adl">${dl(e.t)}</div><div class="adr">${row(e)}</div></div>`).join("")}</details>`:""}
    ${agenda}<p class="note" style="margin-top:12px">ระบบสแกนตำแหน่งใหม่อัตโนมัติทุก 3 วัน · ครั้งถัดไป ${dl(nextScan)} 07:47</p></div></div>`}
 function bindCal(){
