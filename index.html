@@ -65,6 +65,8 @@ label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 .tl .no{position:absolute;top:0;left:0;background:var(--bg);font-size:9px;line-height:1;padding:2px 3px;min-width:15px;text-align:center;outline:1px solid var(--line);color:var(--ink)}
 .tl .no.s{background:var(--accent);color:#fff;outline-color:var(--accent)}
 .tl .op{position:absolute;top:0;right:0;background:var(--btn);color:var(--onbtn);font-size:9px;line-height:1;padding:2px 4px}
+.tl.gone .lg{opacity:.35;filter:grayscale(1)}.tl.gone .cap{text-decoration:line-through;color:var(--muted)}
+.tl .bd{position:absolute;top:0;left:0;font-size:8.5px;line-height:1;padding:2px 4px;background:var(--btn);color:var(--onbtn);letter-spacing:.02em}.tl .bd.new{background:var(--c1,#1a7f37);color:#fff}.tl .bd.off{background:var(--muted);color:var(--bg)}
 .tl .st{position:absolute;bottom:calc(2.4em + 8px);right:3px;font-size:8.5px;line-height:1;padding:2px 3px;background:var(--btn);color:var(--onbtn)}
 .tl:hover .lg{filter:brightness(.97)}
 .tl.sel .lg{outline:2px solid var(--accent);outline-offset:1px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -431,9 +433,28 @@ function render(){
 }
 
 /* ---------- funnel ---------- */
+const jobGone=j=>["closed","not_found"].includes(j.status)&&j.stage!=="closed";
+const jobNew=j=>!!j.autoAt&&!j.seen&&j.stage==="radar"&&Date.now()-new Date(j.autoAt)<5*864e5;
+const dmy=t=>t?new Date(t).toLocaleDateString("th-TH",{day:"numeric",month:"short"}):"";
+const STXT={open:"ยังเปิดรับ",closed:"ปิดรับแล้ว",not_found:"ไม่พบประกาศแล้ว (น่าจะปิดรับ)",unverified:"ยังยืนยันไม่ได้",error:"เช็คไม่ได้"};
+const jobStatTxt=j=>j.status?`${STXT[j.status]||j.status} · เช็ค ${dmy(j.checkedAt)}`:"ยังไม่เคยเช็คสถานะประกาศ";
+async function checkJobs(L,{quiet}={}){
+  if(!mcp){quiet||toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
+  L=L.filter(j=>/^https:\/\//.test(j.url||"")&&j.stage!=="closed");if(!L.length){quiet||toast("ยังไม่มีประกาศที่มีลิงก์ให้เช็ค");return}
+  st.checking=1;quiet||render();let n=0,off=0;
+  try{for(let i=0;i<L.length;i+=10){const B=L.slice(i,i+10);
+      const p=await fc("jobs_search",{urls:B.map(j=>j.url)});const R=(p&&(p.results||p.rows))||[];
+      for(const r of R){const u=r.input_url||r.url;const j=B.find(x=>x.url===u||x.url===r.url||x.url===r.input_url);if(!j)continue;
+        const stt=r.status||"error";j.status=stt;j.checkedAt=now();if(stt==="open")j.verified=now().slice(0,10);if(jobGone(j))off++;n++;await saveJob(j)}}
+    st.settings=Object.assign({},st.settings,{lastCheck:now()});await save("profile","settings",st.settings);
+    if(!quiet||off){sfx(off?"soft":"found");toast(n?`เช็คแล้ว ${n} ประกาศ${off?` · ปิดรับแล้ว ${off}`:" · ยังเปิดรับทั้งหมด"}`:"เช็คไม่ได้ ลองใหม่ภายหลัง")}}
+  catch(e){quiet||(sfx("err"),toast(mcpErr(e)))}
+  delete st.checking;render();
+}
 function jobTile(j){
   const c=coOf(j),f=jobFit(j),k=chance(f),b=st.busy[j.id];
-  return `<button class="tl ring ${b?"busy":""}" style="--k:var(${k[2]})" data-kind="job" data-id="${esc(j.id)}" aria-label="${esc(c.name+" — "+j.title)}">${logoBox(c)}${j.docs?`<span class="st">v${esc(j.docs.v)}</span>`:""}<div class="cap">${esc(j.title)}</div></button>`;
+  const gone=jobGone(j),fresh=jobNew(j);
+  return `<button class="tl ring ${b?"busy":""} ${gone?"gone":""}" style="--k:var(${k[2]})" data-kind="job" data-id="${esc(j.id)}" aria-label="${esc(c.name+" — "+j.title)}" title="${esc(jobStatTxt(j))}">${logoBox(c)}${gone?`<span class="bd off">ปิด</span>`:fresh?`<span class="bd new">ใหม่</span>`:""}${j.docs?`<span class="st">v${esc(j.docs.v)}</span>`:""}<div class="cap">${esc(j.title)}</div></button>`;
 }
 const SORTS=[["chance","โอกาสติด"],["pay","เงินเดือน"],["company","ชื่อบริษัท"],["title","ชื่อตำแหน่ง ก–ฮ"],["recent","ล่าสุด"]];
 const payMid=j=>{const p=jobPay(j);return p?(p.lo+p.hi)/2:-1};
@@ -445,7 +466,8 @@ function renderFunnel(){
   const js=Object.values(st.jobs);
   const applied=js.filter(j=>(j.stageAt||{}).applied).length,iv=js.filter(j=>(j.stageAt||{}).interview).length;
   $("#fb").innerHTML=`${CH.map(c=>`<span class="lg-key" style="--k:var(${c[2]})"><i></i>${c[1]}${c[0]?" ("+c[0]+"+)":""}</span>`).join("")}<span class="div"></span>
-   <span>คลิกโลโก้เพื่อดูรายละเอียด · ลากจาก <b>Radar</b> ไป <b>Prepared</b> แล้ว AI จะเขียน Resume + Cover Letter ให้</span><span class="div"></span><span>ส่งแล้ว <b>${applied}</b> · ได้สัมภาษณ์ <b>${iv}</b></span><label class="sortc">เรียงตาม<select id="sortBy" aria-label="เรียงตาม">${SORTS.map(([v,n])=>`<option value="${v}" ${st.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
+   <span>คลิกโลโก้เพื่อดูรายละเอียด · ลากจาก <b>Radar</b> ไป <b>Prepared</b> แล้ว AI จะเขียน Resume + Cover Letter ให้</span><span class="div"></span><span>ส่งแล้ว <b>${applied}</b> · ได้สัมภาษณ์ <b>${iv}</b></span><span class="div"></span><button id="chkAll" ${st.checking?"disabled":""} title="เช็คว่าแต่ละประกาศบนบอร์ดยังเปิดรับอยู่ไหม">${st.checking?"กำลังเช็ค…":"เช็คสถานะประกาศ"}</button><span>${st.settings.lastCheck?`เช็คล่าสุด ${dmy(st.settings.lastCheck)}`:""}${js.filter(jobGone).length?` · <b>ปิดรับแล้ว ${js.filter(jobGone).length}</b>`:""}</span><label class="sortc">เรียงตาม<select id="sortBy" aria-label="เรียงตาม">${SORTS.map(([v,n])=>`<option value="${v}" ${st.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
+  $("#chkAll").onclick=()=>checkJobs(Object.values(st.jobs));
   $("#sortBy").onchange=e=>{st.sort=e.target.value;try{localStorage.setItem("cc-sort",st.sort)}catch(_){}renderFunnel()};
   const scanning=Object.keys(st.scan).map(id=>st.co[id]).filter(Boolean);
   $("#view").innerHTML=`<div class="fun">${STAGES.map(([s,n,d])=>{
@@ -1053,6 +1075,7 @@ addEventListener("resize",fitPreviews);
 function lorList(){const sec=st.bank.split(/^## LETTERS OF RECOMMENDATION/m)[1]||"";return sec.split(/\n- /).slice(1).map(x=>{const [h,...r]=x.split("\n");return{h:h.trim(),body:r.join(" ").replace(/\s+/g," ").trim()}})}
 function openJob(id,tab){
   const j=st.jobs[id];if(!j)return;st.sheet={type:"job",id};if(tab)st.tab=tab;
+  if(j.autoAt&&!j.seen){j.seen=true;saveJob(j)}
   const c=coOf(j),f=jobFit(j),k=chance(f),b=st.busy[id],D=j.docs,cur=+st.settings.currentSalary||0,sm=salMin(j.salary);
   const T=[["jd","JD"],["fit","Fit"],["resume","Resume"],["cover","Cover Letter"],["lor","LoR"],["notes","บันทึก"]];
   let pane="";
@@ -1072,7 +1095,7 @@ function openJob(id,tab){
     <label for="nOut">ผลลัพธ์</label><select id="nOut"><option value="">—</option>${[["offer","ได้ offer"],["rejected","ไม่ผ่าน"],["withdrawn","ถอนตัว"]].map(([v,n])=>`<option value="${v}" ${j.outcome===v?"selected":""}>${n}</option>`).join("")}</select>
     <div class="row"><button id="nSave" class="pri">บันทึก</button><span class="sp"></span><button class="danger jDelX">ลบตำแหน่งนี้</button></div>`;
   openSheet("ตำแหน่ง",`<div class="hero"><div class="tl ring" style="--k:var(${k[2]})">${logoBox(c)}</div><div><div class="co">${esc(c.name)}${j.location?" · "+esc(j.location):""}</div><h2>${esc(j.title)}</h2>
-  <div class="row"><span class="chip k" style="--k:var(${k[2]})">Fit ${esc(f||"–")} · ${k[1]}</span><span class="chip ${c.tier==="S"?"s":""}">Tier ${esc(c.tier||"U")}</span><span class="chip">${esc(j.lang||"?")} · ${esc(LANG[j.lang]||"")}</span>${j.salary?`<span class="chip">${esc(j.salary)}</span>`:""}${j.verified?`<span class="chip">ยืนยัน ${esc(j.verified)}</span>`:""}</div>
+  <div class="row"><span class="chip k" style="--k:var(${k[2]})">Fit ${esc(f||"–")} · ${k[1]}</span><span class="chip ${c.tier==="S"?"s":""}">Tier ${esc(c.tier||"U")}</span><span class="chip">${esc(j.lang||"?")} · ${esc(LANG[j.lang]||"")}</span>${j.salary?`<span class="chip">${esc(j.salary)}</span>`:""}<span class="chip ${jobGone(j)?"":"k"}" ${j.status==="open"?'style="--k:var(--c1)"':""}>${esc(jobStatTxt(j))}</span>${/^https:\/\//.test(j.url||"")&&j.stage!=="closed"?`<button id="jChk" ${st.checking?"disabled":""}>เช็คสถานะ</button>`:""}</div>
   <div class="row">${/^https:\/\//.test(j.url||"")?`<a href="${esc(j.url)}" target="_blank" rel="noopener">เปิดประกาศ / สมัคร ↗</a><span class="note">${esc(j.source||"")}</span>`:""}<span class="sp"></span><button class="danger jDelX" title="ลบตำแหน่งนี้">ลบ</button></div></div></div>
   <div class="row seg" role="group" aria-label="ขั้นตอน" style="margin-top:14px">${STAGES.map(([s,n])=>`<button data-st="${s}" class="${j.stage===s?"on":""}">${n}</button>`).join("")}</div>
   <div class="cta"><p>${!sample?"เปิดหน้านี้ใน Claude เพื่อใช้ AI เขียนเอกสาร":b?esc(b):D?`เอกสารเวอร์ชัน ${esc(D.v)} · ${esc(new Date(D.at).toLocaleString("th-TH"))}`:"AI จะดึง JD เต็ม วิเคราะห์ Fit แล้วเขียน Resume (เทมเพลต PHATTRA) และ Cover Letter จาก Experience Bank เท่านั้น"}</p>
@@ -1085,6 +1108,7 @@ function openJob(id,tab){
   $("#jdSave")&&($("#jdSave").onclick=()=>{j.jd=$("#jdTxt").value;j.needsJd=false;saveJob(j);toast("บันทึก JD แล้ว")});
   $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;const was=j.outcome;j.outcome=$("#nOut").value;saveJob(j);render();sfx(j.outcome===was?"tick":j.outcome==="offer"?"offer":j.outcome?"soft":"tick");toast("บันทึกแล้ว")});
   B.querySelectorAll(".jDelX").forEach(x=>x.onclick=()=>removeJob(id));
+  $("#jChk")&&($("#jChk").onclick=async()=>{await checkJobs([j]);openJob(id)});
   $("#cpAsk")&&($("#cpAsk").onclick=()=>copy(D.lor.ask));
   const fn=x=>`${x}_Phattaraphon_${(c.name||"").replace(/[^A-Za-z0-9]+/g,"-")}_${(j.title||"").replace(/[^A-Za-z0-9]+/g,"-").slice(0,40)}.html`;
   $("#dlR")&&($("#dlR").onclick=()=>dl(fn("Resume"),docWrap("Resume — "+contact().name,resumeHTML(D.resume))));
@@ -1431,7 +1455,9 @@ render();
   db.collection("companies").onSnapshot(s=>{clearTimeout(timer);const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));Object.values(st.co).forEach(c=>{if(c.enriching&&o[c.id])o[c.id].enriching=o[c.id].enriching||c.enriching});st.co=o;later();mark("co",s)},err);
   db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s)},err);
   db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="profile")renderBank()},err);
-  db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s)},err);
+  db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s);
+    if(mcp&&!st.autoChk&&!(s.metadata&&s.metadata.fromCache)){st.autoChk=1;const last=st.settings.lastCheck?new Date(st.settings.lastCheck):0;
+      if(Date.now()-last>3*864e5)setTimeout(()=>checkJobs(Object.values(st.jobs),{quiet:true}),4000)}},err);
   db.doc("profile/mest").onSnapshot(s=>{MK.est=s.exists?cl((s.data()||{}).items||{}):{};if(st.view==="market"&&MK.data)renderMarket()},()=>{});
 })();
 }
