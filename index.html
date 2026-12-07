@@ -330,6 +330,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .ev{font-size:10px;line-height:1.25;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--muted);background:var(--bg)}.ev[data-jid]{cursor:pointer}
 .ev.iv{border-color:var(--c3);font-weight:600}.ev.ap{border-color:var(--c2)}.ev.pr{border-color:var(--pu)}.ev.in{border-color:var(--c3)}.ev.nw{border-color:var(--c1)}.ev.cl{border-color:var(--line);color:var(--muted)}
 .ev.pj,.ev.pl{border-left-style:dashed;color:var(--muted)}.ev.gl{border-color:var(--c1);font-weight:600}.ev.bad{border-color:var(--c4);color:var(--c4)}.more{font-size:10px;color:var(--muted)}
+.snd{border:0;background:none;font-size:17px;padding:4px 8px;margin-right:6px;cursor:pointer;opacity:.75;min-height:0}.snd:hover{opacity:1}.sndl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.sndl button{font-size:11px;padding:2px 7px;min-height:24px}
 </style>
 <link rel="stylesheet" href="map/maplibre-gl.css">
 </head>
@@ -338,7 +339,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
   <div class="mark">CAREER</div>
   <div class="sub"><b id="hsub">Career Tiers</b><span id="hgoal">เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="time">Timeline</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
+  <button id="sndBtn" class="snd" data-sfx="0" title="ปิดเสียงเอฟเฟกต์">🔊</button><nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="time">Timeline</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
 </header>
 <div id="fb"></div>
 <main id="view" aria-live="polite"></main>
@@ -362,7 +363,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const st={co:{},jobs:{},bank:"",settings:{},view:"funnel",hide:new Set(),q:"",busy:{},scan:{},sel:new Set(),sheet:null,tab:"jd",group:false,dockMin:false,dockAll:(()=>{try{return localStorage.getItem("cc-dockall")==="1"}catch(e){return false}})(),dockH:(()=>{try{return +localStorage.getItem("cc-dockh")||0}catch(e){return 0}})(),sort:(()=>{try{return localStorage.getItem("cc-sort")||"chance"}catch(e){return"chance"}})()};
 let db=null,sample=null,downloads=null,mcp=null;
-const toast=(m,act)=>{const t=$("#toast");t.textContent=m;if(act){const b=document.createElement("button");b.textContent=act[0];b.onclick=()=>{t.classList.remove("on");act[1]()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),act?7000:3200)};
+const toast=(m,act)=>{setTimeout(()=>{if(Date.now()-SFX.last>300)sfx("pop")},40);const t=$("#toast");t.textContent=m;if(act){const b=document.createElement("button");b.textContent=act[0];b.onclick=()=>{t.classList.remove("on");act[1]()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),act?7000:3200)};
 const days=iso=>{if(!iso)return"";const d=Math.floor((Date.now()-new Date(iso))/864e5);return d<=0?"วันนี้":d+" วันที่แล้ว"};
 const now=()=>new Date().toISOString();
 const coOf=j=>st.co[j.companyId]||{name:j.companyName||"ไม่ระบุบริษัท",tier:"C"};
@@ -378,27 +379,43 @@ function logoBox(c){
 }
 
 /* ---------- sound: tiny synthesized cues (Web Audio, no files) ---------- */
-const SFX=(()=>{let ac=null,on=true;try{on=localStorage.getItem("cc-sound")!=="0"}catch(e){}
-  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
+const SFX=(()=>{let ac=null,out=null,on=true,vol=1;try{on=localStorage.getItem("cc-sound")!=="0";vol=+(localStorage.getItem("cc-vol")||1)||1}catch(e){}
+  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;out=ac.createGain();out.gain.value=2.4*vol;out.connect(c).connect(ac.destination)}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
   const tone=(a,f,t,d,{type="sine",g=.05,to=0}={})=>{const o=a.createOscillator(),v=a.createGain(),t0=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);
-    v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.008);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.02)};
+    v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.008);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(out);o.start(t0);o.stop(t0+d+.02)};
+  const noise=(a,t,d,{g=.03,f=1800,to=0,q=.8}={})=>{const n=Math.floor(a.sampleRate*d),bf=a.createBuffer(1,n,a.sampleRate),x=bf.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),v=a.createGain(),t0=a.currentTime+t;s.buffer=bf;fl.type="bandpass";fl.Q.value=q;fl.frequency.setValueAtTime(f,t0);if(to)fl.frequency.exponentialRampToValueAtTime(to,t0+d);
+    v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+d*.35);v.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl).connect(v).connect(out);s.start(t0);s.stop(t0+d+.02)};
   const P={
     tick:a=>tone(a,1700,0,.035,{g:.018}),
+    pop:a=>tone(a,880,0,.07,{g:.035,to:1320}),
+    nav:a=>{noise(a,0,.14,{g:.02,f:900,to:3200});tone(a,740,.02,.06,{g:.018})},
+    open:a=>{noise(a,0,.16,{g:.018,f:600,to:2400});tone(a,520,.03,.1,{type:"triangle",g:.028,to:780})},
+    close:a=>{noise(a,0,.14,{g:.016,f:2400,to:600});tone(a,700,.02,.09,{type:"triangle",g:.022,to:470})},
     pick:a=>tone(a,620,0,.07,{type:"triangle",g:.035,to:880}),
     drop:a=>{tone(a,520,0,.09,{g:.05});tone(a,780,.06,.12,{g:.045})},
     add:a=>{tone(a,660,0,.08,{type:"triangle",g:.04});tone(a,990,.07,.14,{type:"triangle",g:.035})},
+    save:a=>{tone(a,1200,0,.03,{type:"square",g:.012});tone(a,880,.04,.12,{g:.035})},
+    start:a=>{tone(a,600,0,.06,{g:.03});tone(a,800,.07,.06,{g:.03});tone(a,1000,.14,.09,{g:.03})},
+    send:a=>{noise(a,0,.32,{g:.035,f:500,to:5000,q:1.2});tone(a,440,0,.3,{type:"triangle",g:.03,to:1320});tone(a,1760,.28,.16,{g:.02})},
+    bell:a=>{[880,1320,1760].forEach((f,i)=>tone(a,f,0,1.1-i*.25,{g:.04/(i+1)}));tone(a,1175,.18,.9,{g:.025})},
     del:a=>tone(a,420,0,.18,{type:"triangle",g:.05,to:150}),
     undo:a=>tone(a,260,0,.16,{type:"triangle",g:.045,to:620}),
     done:a=>[523,659,784].forEach((f,i)=>tone(a,f,i*.08,.28,{g:.04})),
     found:a=>{tone(a,784,0,.12,{g:.035});tone(a,988,.08,.2,{g:.035})},
-    offer:a=>[523,659,784,1047].forEach((f,i)=>tone(a,f,i*.09,.5,{g:.045})),
+    offer:a=>{[523,659,784,1047].forEach((f,i)=>tone(a,f,i*.09,.5,{g:.045}));[1319,1568].forEach((f,i)=>tone(a,f,.42+i*.08,.6,{g:.025}))},
     soft:a=>{tone(a,392,0,.18,{g:.035});tone(a,330,.1,.26,{g:.03})},
     err:a=>{tone(a,220,0,.12,{type:"triangle",g:.05});tone(a,185,.11,.18,{type:"triangle",g:.05})}};
   document.addEventListener("pointerdown",()=>{if(on)ctx()},{capture:true});
-  return{play(n){if(!on||!P[n])return;const a=ctx();if(a&&a.state!=="closed")try{P[n](a)}catch(e){}},get on(){return on},set(v){on=!!v;try{localStorage.setItem("cc-sound",on?"1":"0")}catch(e){}if(on)ctx()}};
+  const S={last:0,play(n,force){if((!on&&!force)||!P[n])return;S.last=Date.now();const a=ctx();if(a&&a.state!=="closed")try{P[n](a)}catch(e){}},get on(){return on},get vol(){return vol},
+    set(v){on=!!v;try{localStorage.setItem("cc-sound",on?"1":"0")}catch(e){}if(on)ctx();document.querySelectorAll("#sndBtn").forEach(b=>{b.textContent=on?"🔊":"🔇";b.title=on?"ปิดเสียงเอฟเฟกต์":"เปิดเสียงเอฟเฟกต์"})},
+    setVol(v){vol=v;try{localStorage.setItem("cc-vol",String(v))}catch(e){}if(out)out.gain.value=2.4*vol}};
+  return S;
 })();
 const sfx=n=>SFX.play(n);
-document.addEventListener("click",e=>{const b=e.target.closest("button,.btnlike");if(!b||b.closest(".tl")||b.dataset.sfx==="0")return;if(b.matches(".seg button,#fb button,[data-tab],[data-tier],[data-add],[data-fl],[data-ff]"))sfx("tick")},{capture:true});
+document.addEventListener("change",e=>{if(e.target.matches("select,input[type=checkbox],input[type=date],input[type=datetime-local],input[type=radio]"))sfx("tick")},{capture:true});
+$("#sndBtn").onclick=()=>{SFX.set(!SFX.on);SFX.on&&sfx("found");st.view==="bank"&&render()};SFX.set(SFX.on);
+document.addEventListener("click",e=>{const b=e.target.closest("button,.btnlike");if(!b||b.closest(".tl")||b.closest("nav")||b.dataset.st||b.dataset.sfx==="0")return;if(b.matches(".seg button,#fb button,[data-tab],[data-tier],[data-add],[data-fl],[data-ff]"))sfx("tick")},{capture:true});
 
 /* ---------- logos for companies added later (page can't load remote images: keep them as data: URIs) ---------- */
 const okLogo=v=>/^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(v||"");
@@ -448,7 +465,7 @@ const saveJob=j=>save("jobs",j.id,j),saveCo=c=>save("companies",c.id,c);
 const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("ลบไม่สำเร็จ"));
 
 /* ---------- routing ---------- */
-function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
+function setView(v){if(st.view!==v)sfx("nav");st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","time","market","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
 function render(){
@@ -469,7 +486,7 @@ const STXT={open:"ยังเปิดรับ",closed:"ปิดรับแ�
 const jobStatTxt=j=>j.status?`${STXT[j.status]||j.status} · เช็ค ${dmy(j.checkedAt)}`:"ยังไม่เคยเช็คสถานะประกาศ";
 async function checkJobs(L,{quiet}={}){
   if(!mcp){quiet||toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
-  L=L.filter(j=>/^https:\/\//.test(j.url||"")&&j.stage!=="closed");if(!L.length){quiet||toast("ยังไม่มีประกาศที่มีลิงก์ให้เช็ค");return}
+  L=L.filter(j=>/^https:\/\//.test(j.url||"")&&j.stage!=="closed");quiet||!L.length||sfx("start");if(!L.length){quiet||toast("ยังไม่มีประกาศที่มีลิงก์ให้เช็ค");return}
   st.checking=1;quiet||render();let n=0,off=0;
   try{for(let i=0;i<L.length;i+=10){const B=L.slice(i,i+10);
       const p=await fc("jobs_search",{urls:B.map(j=>j.url)});const R=(p&&(p.results||p.rows))||[];
@@ -1090,7 +1107,7 @@ function renderBank(){
   <textarea id="bTxt" aria-label="Experience Bank" spellcheck="false">${esc(st.bank)}</textarea></div>
   <aside><h3>เพิ่มบริษัท / ตำแหน่ง</h3><p class="note" style="margin:4px 0 8px">ใส่รายชื่อบริษัททีละหลายชื่อให้ AI หาข้อมูลและตำแหน่งที่เปิด หรือเพิ่มตำแหน่งที่เจอเองพร้อมลิงก์ประกาศ</p>
   <div class="row" style="margin:0"><button class="pri" id="pAdd">+ เพิ่มบริษัท / ตำแหน่ง</button></div>
-  <h3 style="margin-top:18px">เสียงเอฟเฟกต์</h3><div class="row" style="margin:4px 0 0"><div class="seg"><button id="sOn" class="${SFX.on?"on":""}">เปิด</button><button id="sOff" class="${SFX.on?"":"on"}">ปิด</button></div><span class="note">เสียงสั้น ๆ ตอนลาก วาง ลบ เพิ่ม และตอน AI ทำเสร็จ · ตั้งค่าแยกในแต่ละเบราว์เซอร์</span></div>
+  <h3 style="margin-top:18px">เสียงเอฟเฟกต์</h3><div class="row" style="margin:4px 0 0"><div class="seg"><button id="sOn" class="${SFX.on?"on":""}">เปิด</button><button id="sOff" class="${SFX.on?"":"on"}">ปิด</button></div><div class="seg" style="margin-left:6px">${[[.5,"เบา"],[1,"กลาง"],[1.7,"ดัง"]].map(([v,n])=>`<button data-vol="${v}" class="${Math.abs(SFX.vol-v)<.01?"on":""}">${n}</button>`).join("")}</div><span class="note">เสียงสั้น ๆ ตอนลาก วาง ลบ เพิ่ม และตอน AI ทำเสร็จ · ตั้งค่าแยกในแต่ละเบราว์เซอร์</span></div>
   <h3 style="margin-top:18px">เงินเดือนปัจจุบัน (ส่วนตัว)</h3><div class="row" style="margin:0"><input id="sal" type="number" inputmode="numeric" value="${esc(sal)}" style="width:150px"><span class="note">บาท/เดือน</span><button id="salSave">บันทึก</button></div>
   <p class="note" style="margin-top:6px">ใช้เทียบกับเงินเดือนในประกาศ และให้ AI คัดตำแหน่งที่น่าจะได้มากกว่าเดิม ตัวเลขนี้จะไม่ถูกใส่ใน Resume</p>
   <h3 style="margin-top:18px">ต้องยืนยัน (${conf.length})</h3><ul>${conf.map(c=>`<li>${esc(c)}</li>`).join("")||"<li>ครบแล้ว</li>"}</ul>
@@ -1098,7 +1115,10 @@ function renderBank(){
   <div class="row"><button id="xOut">ส่งออก JSON</button><label class="btnlike" for="xIn">นำเข้า JSON</label><input id="xIn" type="file" accept="application/json,.json" hidden></div>
   <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
   $("#pAdd").onclick=()=>namesForm();
-  $("#sOn").onclick=()=>{SFX.set(true);sfx("done");renderBank()};$("#sOff").onclick=()=>{SFX.set(false);renderBank()};
+  $("#sOn").onclick=()=>{SFX.set(true);sfx("done");renderBank()};document.querySelectorAll("[data-vol]").forEach(b=>b.onclick=()=>{SFX.setVol(+b.dataset.vol);renderBank();SFX.play("found",1)});
+  {const r=$("#sOn").closest(".row"),L={tick:"คลิก",pop:"แจ้งเตือน",nav:"เปลี่ยนหน้า",open:"เปิดแผง",close:"ปิดแผง",pick:"หยิบการ์ด",drop:"วางการ์ด",add:"เพิ่ม / Prepared",save:"บันทึก",start:"เริ่ม AI / สแกน",send:"ส่งใบสมัคร",bell:"ได้สัมภาษณ์",found:"เจอของใหม่",done:"เสร็จแล้ว",offer:"ได้ offer",soft:"ไม่พบ / ปิดรับ",del:"ลบ",undo:"เลิกทำ",err:"ผิดพลาด"};
+   const d=document.createElement("div");d.className="sndl";d.innerHTML='<span class="note" style="width:100%">ลองฟัง:</span>'+Object.keys(L).map(k=>`<button data-sfx="0" data-try="${k}">${L[k]}</button>`).join("");r.after(d);d.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>SFX.play(b.dataset.try,1))}
+$("#sOff").onclick=()=>{SFX.set(false);renderBank()};
   const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
   $("#bSave").onclick=async()=>{st.bank=ta.value;$("#bState").textContent="กำลังบันทึก…";await save("profile","bank",{text:st.bank,updatedAt:now()});$("#bState").textContent="บันทึกแล้ว"};
   $("#xOut").onclick=()=>{const data=JSON.stringify({app:"career-tiers",at:now(),companies:st.co,jobs:st.jobs,bank:st.bank,settings:st.settings});
@@ -1149,7 +1169,7 @@ document.addEventListener("pointerup",e=>{
   if(!d.on){if(d.moved)return;if(d.kind==="job"||d.kind==="mapjob")openJob(d.id);else if(d.kind==="dock"){st.sel.has(d.id)?st.sel.delete(d.id):st.sel.add(d.id);render()}else openCo(d.id);return}
   d.g.remove();d.el.classList.remove("ph");document.querySelectorAll(".hot").forEach(h=>h.classList.remove("hot"));
   const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest(tsel(d.kind));$("#trash").classList.remove("on");if(!t)return;
-  if(!t.dataset.dropX)sfx("drop");
+  if(!t.dataset.dropX&&d.kind!=="job"&&d.kind!=="dock")sfx("drop");
   if(t.dataset.dropX){(d.kind==="job"||d.kind==="mapjob")?removeJob(d.id):removeCo(d.id);return}
   if(d.kind==="job")moveJob(d.id,t.dataset.drop);
   else if(d.kind==="dock")scanMany([d.id]);
@@ -1163,14 +1183,15 @@ function removeCo(id){const c=st.co[id];if(!c)return;const bak=JSON.parse(JSON.s
 function moveJob(id,s){
   const j=st.jobs[id];if(!j||j.stage===s)return;
   j.stage=s;j.stageAt=Object.assign({},j.stageAt,{[s]:now()});saveJob(j);render();
+  sfx({radar:"drop",prepared:"add",applied:"send",interview:"bell",closed:j.outcome==="offer"?"offer":"soft"}[s]||"drop");
   if(s==="prepared"&&!j.docs){openJob(id,"resume");generate(id)}
   if(s==="applied")toast("ย้ายไป Applied แล้ว — บันทึกไว้ด้วยว่าส่งเอกสารเวอร์ชันไหน");
 }
 
 /* ---------- sheet ---------- */
 let lastSheet="";
-function openSheet(title,html){const key=JSON.stringify(st.sheet),B=$("#shBody"),keep=key===lastSheet&&$("#sheet").classList.contains("on")?B.scrollTop:0;lastSheet=key;$("#shTitle").textContent=title;B.innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");B.scrollTop=keep;fitPreviews()}
-function closeSheet(){st.sheet=null;lastSheet="";$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
+function openSheet(title,html){if(!$("#sheet").classList.contains("on"))sfx("open");const key=JSON.stringify(st.sheet),B=$("#shBody"),keep=key===lastSheet&&$("#sheet").classList.contains("on")?B.scrollTop:0;lastSheet=key;$("#shTitle").textContent=title;B.innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");B.scrollTop=keep;fitPreviews()}
+function closeSheet(){if($("#sheet").classList.contains("on"))sfx("close");st.sheet=null;lastSheet="";$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
 $("#shClose").onclick=closeSheet;$("#scrim").onclick=closeSheet;addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet)closeSheet()});
 function fitPreviews(){document.querySelectorAll(".pv").forEach(p=>{const r=p.firstElementChild;if(!r)return;const z=p.clientWidth/1190;r.style.zoom=z;})}
 addEventListener("resize",fitPreviews);
@@ -1208,8 +1229,8 @@ function openJob(id,tab){
   B.querySelectorAll("[data-tab]").forEach(x=>x.onclick=()=>openJob(id,x.dataset.tab));
   B.querySelectorAll("[data-st]").forEach(x=>x.onclick=()=>{moveJob(id,x.dataset.st);openJob(id)});
   $("#gen")&&($("#gen").onclick=()=>generate(id));
-  $("#jdSave")&&($("#jdSave").onclick=()=>{j.jd=$("#jdTxt").value;j.needsJd=false;saveJob(j);toast("บันทึก JD แล้ว")});
-  $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;const was=j.outcome;j.outcome=$("#nOut").value;saveJob(j);render();sfx(j.outcome===was?"tick":j.outcome==="offer"?"offer":j.outcome?"soft":"tick");toast("บันทึกแล้ว")});
+  $("#jdSave")&&($("#jdSave").onclick=()=>{j.jd=$("#jdTxt").value;j.needsJd=false;saveJob(j);sfx("save");toast("บันทึก JD แล้ว")});
+  $("#nSave")&&($("#nSave").onclick=()=>{j.notes=$("#nTxt").value;j.interviewAt=$("#nIv").value;const was=j.outcome;j.outcome=$("#nOut").value;saveJob(j);render();sfx(j.outcome===was?"save":j.outcome==="offer"?"offer":j.outcome?"soft":"tick");toast("บันทึกแล้ว")});
   B.querySelectorAll(".jDelX").forEach(x=>x.onclick=()=>removeJob(id));
   $("#jChk")&&($("#jChk").onclick=async()=>{await checkJobs([j]);openJob(id)});
   $("#cpAsk")&&($("#cpAsk").onclick=()=>copy(D.lor.ask));
@@ -1297,7 +1318,7 @@ async function findPostings(c){
   if(fails.length===tasks.length)throw fails[0].reason;
   const P=out.slice(0,60);P.src=src;return P;
 }
-async function scanMany(ids){
+async function scanMany(ids){mcp&&sample&&sfx("start");
   if(!mcp){toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
   if(!sample){toast("เปิดหน้านี้ใน Claude เพื่อใช้ AI");return}
   ids=ids.filter(id=>st.co[id]&&!st.scan[id]);if(!ids.length)return;
@@ -1401,7 +1422,7 @@ async function askJSON(prompt,need,tiers=["default","complex"]){
   }
   throw last||{code:"bad_output",message:"ไม่ได้ผลลัพธ์"};
 }
-async function generate(id){
+async function generate(id){sfx("start");
   const j=st.jobs[id];if(!j||!sample||st.busy[id])return;
   if(!st.bank.trim()){toast("Experience Bank ว่างอยู่");return}
   const c=coOf(j);const refresh=()=>{render();if(st.sheet&&st.sheet.id===id)openJob(id)};
