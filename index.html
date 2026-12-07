@@ -330,7 +330,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .ev{font-size:10px;line-height:1.25;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--muted);background:var(--bg)}.ev[data-jid]{cursor:pointer}
 .ev.iv{border-color:var(--c3);font-weight:600}.ev.ap{border-color:var(--c2)}.ev.pr{border-color:var(--pu)}.ev.in{border-color:var(--c3)}.ev.nw{border-color:var(--c1)}.ev.cl{border-color:var(--line);color:var(--muted)}
 .ev.pj,.ev.pl{border-left-style:dashed;color:var(--muted)}.ev.gl{border-color:var(--c1);font-weight:600}.ev.bad{border-color:var(--c4);color:var(--c4)}.more{font-size:10px;color:var(--muted)}
-.sndl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sndt{border:0;background:none;padding:0;min-height:0;font-size:11.5px;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;margin-top:6px}.sndl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sndl[hidden]{display:none}.sndl button{font-size:11px;padding:2px 7px;min-height:24px}
 .zg{width:100%;font-size:10.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0 3px;margin-top:4px}.zg:first-child{margin-top:0}
 </style>
 <link rel="stylesheet" href="map/maplibre-gl.css">
@@ -391,9 +391,7 @@ const SFX=(()=>{let ac=null,out=null,on=true,vol=1;try{on=localStorage.getItem("
   const P={
     tick:a=>tone(a,1700,0,.035,{g:.018}),
     pop:a=>tone(a,880,0,.07,{g:.035,to:1320}),
-    nav:a=>{mar(a,1047,0,.03);mar(a,1319,.045,.022)},
-    open:a=>{mar(a,659,0,.032);mar(a,988,.05,.026)},
-    close:a=>{mar(a,988,0,.026);mar(a,659,.05,.03)},
+    nav:a=>P.tick(a),open:a=>P.tick(a),close:a=>P.tick(a),
     pick:a=>tone(a,620,0,.07,{type:"triangle",g:.035,to:880}),
     drop:a=>{tone(a,520,0,.09,{g:.05});tone(a,780,.06,.12,{g:.045})},
     add:a=>{tone(a,660,0,.08,{type:"triangle",g:.04});tone(a,990,.07,.14,{type:"triangle",g:.035})},
@@ -1128,8 +1126,10 @@ function renderBank(){
   <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
   $("#pAdd").onclick=()=>namesForm();
   $("#sOn").onclick=()=>{SFX.set(true);sfx("done");renderBank()};document.querySelectorAll("[data-vol]").forEach(b=>b.onclick=()=>{SFX.setVol(+b.dataset.vol);renderBank();SFX.play("found",1)});
-  {const r=$("#sOn").closest(".row"),L={tick:"คลิก",pop:"แจ้งเตือน",nav:"เปลี่ยนหน้า",open:"เปิดแผง",close:"ปิดแผง",pick:"หยิบการ์ด",drop:"วางการ์ด",add:"เพิ่ม / Prepared",save:"บันทึก",start:"เริ่ม AI / สแกน",send:"ส่งใบสมัคร",bell:"ได้สัมภาษณ์",found:"เจอของใหม่",done:"เสร็จแล้ว",offer:"ได้ offer",soft:"ไม่พบ / ปิดรับ",del:"ลบ",undo:"เลิกทำ",err:"ผิดพลาด"};
-   const d=document.createElement("div");d.className="sndl";d.innerHTML='<span class="note" style="width:100%">ลองฟัง:</span>'+Object.keys(L).map(k=>`<button data-sfx="0" data-try="${k}">${L[k]}</button>`).join("");r.after(d);d.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>SFX.play(b.dataset.try,1))}
+  {const r=$("#sOn").closest(".row"),L={tick:"คลิก",pop:"แจ้งเตือน",pick:"หยิบการ์ด",drop:"วางการ์ด",add:"เพิ่ม / Prepared",save:"บันทึก",start:"เริ่ม AI / สแกน",send:"ส่งใบสมัคร",bell:"ได้สัมภาษณ์",found:"เจอของใหม่",done:"เสร็จแล้ว",offer:"ได้ offer",soft:"ไม่พบ / ปิดรับ",del:"ลบ",undo:"เลิกทำ",err:"ผิดพลาด"};
+   const tg=document.createElement("button");tg.className="sndt";tg.dataset.sfx="0";const d=document.createElement("div");d.className="sndl";d.hidden=!st.sndOpen;tg.textContent=st.sndOpen?"ซ่อนเสียงตัวอย่าง ▴":"ลองฟังเสียง ▾";
+   tg.onclick=()=>{st.sndOpen=!st.sndOpen;d.hidden=!st.sndOpen;tg.textContent=st.sndOpen?"ซ่อนเสียงตัวอย่าง ▴":"ลองฟังเสียง ▾"};
+   d.innerHTML=Object.keys(L).map(k=>`<button data-sfx="0" data-try="${k}">${L[k]}</button>`).join("");r.after(tg);tg.after(d);d.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>SFX.play(b.dataset.try,1))}
 $("#sOff").onclick=()=>{SFX.set(false);renderBank()};
   const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
   $("#bSave").onclick=async()=>{st.bank=ta.value;$("#bState").textContent="กำลังบันทึก…";await save("profile","bank",{text:st.bank,updatedAt:now()});$("#bState").textContent="บันทึกแล้ว"};
