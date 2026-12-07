@@ -466,7 +466,7 @@ const saveJob=j=>save("jobs",j.id,j),saveCo=c=>save("companies",c.id,c);
 const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("ลบไม่สำเร็จ"));
 
 /* ---------- routing ---------- */
-function setView(v){if(st.view!==v)sfx("nav");st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
+function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","time","market","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
 function render(){
@@ -1127,7 +1127,7 @@ function renderBank(){
   <h3 style="margin-top:18px">วิธีใช้</h3><p class="note">เพิ่มตัวเลขผลงานจริงให้มากที่สุด AI จะดึงตัวเลขไปใส่ Resume เฉพาะที่เขียนไว้ตรงนี้เท่านั้น บรรทัดที่ขึ้นต้นด้วย [CONFIRM] AI จะมองไม่เห็น</p></aside></div>`;
   $("#pAdd").onclick=()=>namesForm();
   $("#sOn").onclick=()=>{SFX.set(true);sfx("done");renderBank()};document.querySelectorAll("[data-vol]").forEach(b=>b.onclick=()=>{SFX.setVol(+b.dataset.vol);renderBank();SFX.play("found",1)});
-  {const r=$("#sOn").closest(".row"),L={tick:"คลิก",pop:"แจ้งเตือน",nav:"เปลี่ยนหน้า",open:"เปิดแผง",close:"ปิดแผง",pick:"หยิบการ์ด",drop:"วางการ์ด",add:"เพิ่ม / Prepared",save:"บันทึก",start:"เริ่ม AI / สแกน",send:"ส่งใบสมัคร",bell:"ได้สัมภาษณ์",found:"เจอของใหม่",done:"เสร็จแล้ว",offer:"ได้ offer",soft:"ไม่พบ / ปิดรับ",del:"ลบ",undo:"เลิกทำ",err:"ผิดพลาด"};
+  {const r=$("#sOn").closest(".row"),L={tick:"คลิก",pop:"แจ้งเตือน",pick:"หยิบการ์ด",drop:"วางการ์ด",add:"เพิ่ม / Prepared",save:"บันทึก",start:"เริ่ม AI / สแกน",send:"ส่งใบสมัคร",bell:"ได้สัมภาษณ์",found:"เจอของใหม่",done:"เสร็จแล้ว",offer:"ได้ offer",soft:"ไม่พบ / ปิดรับ",del:"ลบ",undo:"เลิกทำ",err:"ผิดพลาด"};
    const d=document.createElement("div");d.className="sndl";d.innerHTML='<span class="note" style="width:100%">ลองฟัง:</span>'+Object.keys(L).map(k=>`<button data-sfx="0" data-try="${k}">${L[k]}</button>`).join("");r.after(d);d.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>SFX.play(b.dataset.try,1))}
 $("#sOff").onclick=()=>{SFX.set(false);renderBank()};
   const ta=$("#bTxt");ta.oninput=()=>{$("#bState").textContent="ยังไม่ได้บันทึก"};
@@ -1202,8 +1202,8 @@ function moveJob(id,s){
 
 /* ---------- sheet ---------- */
 let lastSheet="";
-function openSheet(title,html){if(!$("#sheet").classList.contains("on"))sfx("open");const key=JSON.stringify(st.sheet),B=$("#shBody"),keep=key===lastSheet&&$("#sheet").classList.contains("on")?B.scrollTop:0;lastSheet=key;$("#shTitle").textContent=title;B.innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");B.scrollTop=keep;fitPreviews()}
-function closeSheet(){if($("#sheet").classList.contains("on"))sfx("close");st.sheet=null;lastSheet="";$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
+function openSheet(title,html){const key=JSON.stringify(st.sheet),B=$("#shBody"),keep=key===lastSheet&&$("#sheet").classList.contains("on")?B.scrollTop:0;lastSheet=key;$("#shTitle").textContent=title;B.innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");B.scrollTop=keep;fitPreviews()}
+function closeSheet(){st.sheet=null;lastSheet="";$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on")}
 $("#shClose").onclick=closeSheet;$("#scrim").onclick=closeSheet;addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sheet)closeSheet()});
 function fitPreviews(){document.querySelectorAll(".pv").forEach(p=>{const r=p.firstElementChild;if(!r)return;const z=p.clientWidth/1190;r.style.zoom=z;})}
 addEventListener("resize",fitPreviews);
