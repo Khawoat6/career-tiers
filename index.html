@@ -331,6 +331,7 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .ev.iv{border-color:var(--c3);font-weight:600}.ev.ap{border-color:var(--c2)}.ev.pr{border-color:var(--pu)}.ev.in{border-color:var(--c3)}.ev.nw{border-color:var(--c1)}.ev.cl{border-color:var(--line);color:var(--muted)}
 .ev.pj,.ev.pl{border-left-style:dashed;color:var(--muted)}.ev.gl{border-color:var(--c1);font-weight:600}.ev.bad{border-color:var(--c4);color:var(--c4)}.more{font-size:10px;color:var(--muted)}
 .snd{border:0;background:none;font-size:17px;padding:4px 8px;margin-right:6px;cursor:pointer;opacity:.75;min-height:0}.snd:hover{opacity:1}.sndl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.sndl button{font-size:11px;padding:2px 7px;min-height:24px}
+.zg{width:100%;font-size:10.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0 3px;margin-top:4px}.zg:first-child{margin-top:0}
 </style>
 <link rel="stylesheet" href="map/maplibre-gl.css">
 </head>
@@ -484,6 +485,12 @@ const jobNew=j=>!!j.autoAt&&!j.seen&&j.stage==="radar"&&Date.now()-new Date(j.au
 const dmy=t=>t?new Date(t).toLocaleDateString("th-TH",{day:"numeric",month:"short"}):"";
 const STXT={open:"ยังเปิดรับ",closed:"ปิดรับแล้ว",not_found:"ไม่พบประกาศแล้ว (น่าจะปิดรับ)",unverified:"ยังยืนยันไม่ได้",error:"เช็คไม่ได้"};
 const jobStatTxt=j=>j.status?`${STXT[j.status]||j.status} · เช็ค ${dmy(j.checkedAt)}`:"ยังไม่เคยเช็คสถานะประกาศ";
+function sweepGone(L,{quiet,label}={}){
+  L=(L||Object.values(st.jobs).filter(j=>jobGone(j)&&["radar","prepared"].includes(j.stage)&&!j.keep));if(!L.length)return 0;
+  const bak=L.map(j=>JSON.parse(JSON.stringify(j)));
+  L.forEach(j=>{j.stage="closed";j.outcome="expired";j.stageAt=Object.assign({},j.stageAt,{closed:now()});saveJob(j)});render();
+  if(!quiet){sfx("soft");toast(`${label||"ย้ายตำแหน่งที่ปิดรับแล้ว"} ${L.length} ตำแหน่งไปรวมไว้ที่ Closed`,["เลิกทำ",()=>{sfx("undo");bak.forEach(b=>{b.keep=true;st.jobs[b.id]=b;saveJob(b)});render()}])}
+  return L.length}
 async function checkJobs(L,{quiet}={}){
   if(!mcp){quiet||toast("เปิดหน้านี้ใน Claude และเชื่อม Firecrawl ก่อน");return}
   L=L.filter(j=>/^https:\/\//.test(j.url||"")&&j.stage!=="closed");quiet||!L.length||sfx("start");if(!L.length){quiet||toast("ยังไม่มีประกาศที่มีลิงก์ให้เช็ค");return}
@@ -493,7 +500,8 @@ async function checkJobs(L,{quiet}={}){
       for(const r of R){const u=r.input_url||r.url;const j=B.find(x=>x.url===u||x.url===r.url||x.url===r.input_url);if(!j)continue;
         const stt=r.status||"error";j.status=stt;j.checkedAt=now();if(stt==="open")j.verified=now().slice(0,10);if(jobGone(j))off++;n++;await saveJob(j)}}
     st.settings=Object.assign({},st.settings,{lastCheck:now()});await save("profile","settings",st.settings);
-    if(!quiet||off){sfx(off?"soft":"found");toast(n?`เช็คแล้ว ${n} ประกาศ${off?` · ปิดรับแล้ว ${off}`:" · ยังเปิดรับทั้งหมด"}`:"เช็คไม่ได้ ลองใหม่ภายหลัง")}}
+    const mv=off?sweepGone(null,{quiet:true}):0;
+    if(!quiet||off){sfx(off?"soft":"found");toast(mv?`เช็คแล้ว ${n} ประกาศ · ปิดรับแล้ว ${off} — ย้าย ${mv} ตำแหน่งไปรวมที่ Closed แล้ว`:n?`เช็คแล้ว ${n} ประกาศ${off?` · ปิดรับแล้ว ${off}`:" · ยังเปิดรับทั้งหมด"}`:"เช็คไม่ได้ ลองใหม่ภายหลัง")}}
   catch(e){quiet||(sfx("err"),toast(mcpErr(e)))}
   delete st.checking;render();
 }
@@ -512,14 +520,17 @@ function renderFunnel(){
   const js=Object.values(st.jobs);
   const applied=js.filter(j=>(j.stageAt||{}).applied).length,iv=js.filter(j=>(j.stageAt||{}).interview).length;
   $("#fb").innerHTML=`${CH.map(c=>`<span class="lg-key" style="--k:var(${c[2]})"><i></i>${c[1]}${c[0]?" ("+c[0]+"+)":""}</span>`).join("")}<span class="div"></span>
-   <span>คลิกโลโก้เพื่อดูรายละเอียด · ลากจาก <b>Radar</b> ไป <b>Prepared</b> แล้ว AI จะเขียน Resume + Cover Letter ให้</span><span class="div"></span><span>ส่งแล้ว <b>${applied}</b> · ได้สัมภาษณ์ <b>${iv}</b></span><span class="div"></span><button id="chkAll" ${st.checking?"disabled":""} title="เช็คว่าแต่ละประกาศบนบอร์ดยังเปิดรับอยู่ไหม">${st.checking?"กำลังเช็ค…":"เช็คสถานะประกาศ"}</button><span>${st.settings.lastCheck?`เช็คล่าสุด ${dmy(st.settings.lastCheck)}`:""}${js.filter(jobGone).length?` · <b>ปิดรับแล้ว ${js.filter(jobGone).length}</b>`:""}</span><label class="sortc">เรียงตาม<select id="sortBy" aria-label="เรียงตาม">${SORTS.map(([v,n])=>`<option value="${v}" ${st.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
+   <span>คลิกโลโก้เพื่อดูรายละเอียด · ลากจาก <b>Radar</b> ไป <b>Prepared</b> แล้ว AI จะเขียน Resume + Cover Letter ให้</span><span class="div"></span><span>ส่งแล้ว <b>${applied}</b> · ได้สัมภาษณ์ <b>${iv}</b></span><span class="div"></span><button id="chkAll" ${st.checking?"disabled":""} title="เช็คว่าแต่ละประกาศบนบอร์ดยังเปิดรับอยู่ไหม">${st.checking?"กำลังเช็ค…":"เช็คสถานะประกาศ"}</button><span>${st.settings.lastCheck?`เช็คล่าสุด ${dmy(st.settings.lastCheck)}`:""}</span>${js.filter(jobGone).length?`<button id="mvGone" title="ย้ายตำแหน่งที่ประกาศปิดรับแล้วไปรวมในคอลัมน์ Closed">ย้ายที่ปิดรับไป Closed (${js.filter(jobGone).length})</button>`:""}<label class="sortc">เรียงตาม<select id="sortBy" aria-label="เรียงตาม">${SORTS.map(([v,n])=>`<option value="${v}" ${st.sort===v?"selected":""}>${n}</option>`).join("")}</select></label>`;
   $("#chkAll").onclick=()=>checkJobs(Object.values(st.jobs));
+  $("#mvGone")&&($("#mvGone").onclick=()=>sweepGone(Object.values(st.jobs).filter(jobGone)));
   $("#sortBy").onchange=e=>{st.sort=e.target.value;try{localStorage.setItem("cc-sort",st.sort)}catch(_){}renderFunnel()};
   const scanning=Object.keys(st.scan).map(id=>st.co[id]).filter(Boolean);
   $("#view").innerHTML=`<div class="fun">${STAGES.map(([s,n,d])=>{
     const L=sortJobs(js.filter(j=>j.stage===s),s);
     const sc=s==="radar"?scanning.map(c=>`<div class="tl busy" title="กำลังหา ${esc(c.name)}">${logoBox(c)}<div class="cap">กำลังหา…</div></div>`).join(""):"";
-    return `<section class="col" data-s="${s}"><div class="ch"><b>${n}</b><span>${d}</span><i>${L.length}</i></div><div class="zone" data-drop="${s}">${sc}${L.map(jobTile).join("")||(sc?"":`<div class="empty">${s==="radar"?"ลากบริษัทจากชั้นด้านล่างมาวาง แล้ว AI จะหาตำแหน่งที่เปิดให้":"ลากโลโก้มาวางที่นี่"}</div>`)}</div></section>`}).join("")}</div>${dockHtml()}`;
+    const body=s!=="closed"?L.map(jobTile).join(""):[["offer","ได้ offer",j=>j.outcome==="offer"],["expired","ประกาศปิดรับ",j=>j.outcome==="expired"],["rej","ไม่ผ่าน / ถอนตัว",j=>["rejected","withdrawn"].includes(j.outcome)],["etc","อื่น ๆ",j=>!["offer","expired","rejected","withdrawn"].includes(j.outcome)]]
+      .map(([k,t,f])=>{const G=L.filter(f);return G.length?`<div class="zg">${t} · ${G.length}</div>${G.map(jobTile).join("")}`:""}).join("");
+    return `<section class="col" data-s="${s}"><div class="ch"><b>${n}</b><span>${d}</span><i>${L.length}</i></div><div class="zone" data-drop="${s}">${sc}${body||(sc?"":`<div class="empty">${s==="radar"?"ลากบริษัทจากชั้นด้านล่างมาวาง แล้ว AI จะหาตำแหน่งที่เปิดให้":"ลากโลโก้มาวางที่นี่"}</div>`)}</div></section>`}).join("")}</div>${dockHtml()}`;
   bindDock();
 }
 function dockHtml(){
@@ -1182,6 +1193,7 @@ function removeCo(id){const c=st.co[id];if(!c)return;const bak=JSON.parse(JSON.s
   toast(`ลบ ${c.name}${js.length?` และ ${js.length} ตำแหน่งใน Radar`:""} แล้ว`,["เลิกทำ",()=>{sfx("undo");st.co[id]=bak;saveCo(bak);js.forEach(j=>{st.jobs[j.id]=j;saveJob(j)});render()}])}
 function moveJob(id,s){
   const j=st.jobs[id];if(!j||j.stage===s)return;
+  if(s!=="closed"){if(["closed","not_found"].includes(j.status))j.keep=true;if(j.outcome==="expired")delete j.outcome}
   j.stage=s;j.stageAt=Object.assign({},j.stageAt,{[s]:now()});saveJob(j);render();
   sfx({radar:"drop",prepared:"add",applied:"send",interview:"bell",closed:j.outcome==="offer"?"offer":"soft"}[s]||"drop");
   if(s==="prepared"&&!j.docs){openJob(id,"resume");generate(id)}
@@ -1216,7 +1228,7 @@ function openJob(id,tab){
     <h3>จดหมายที่มี (${L.length})</h3><p class="note" style="margin-bottom:8px">ทั้ง 4 ฉบับลงวันที่ ส.ค. 2025 และเขียนถึง SCB 10X (Associate, VC) ถ้าจะใช้กับบริษัทอื่น ควรขอให้ผู้รับรองแก้ชื่อผู้รับและตำแหน่งให้ก่อน</p>${L.map(x=>`<div class="lor"><b>${esc(x.h)}</b><br><span class="note">${esc(x.body)}</span></div>`).join("")}`}
   if(st.tab==="notes")pane=`<label for="nTxt">บันทึก</label><textarea id="nTxt" rows="7">${esc(j.notes||"")}</textarea>
     <label for="nIv">วัน-เวลาสัมภาษณ์</label><input id="nIv" type="datetime-local" value="${esc(j.interviewAt||"")}">
-    <label for="nOut">ผลลัพธ์</label><select id="nOut"><option value="">—</option>${[["offer","ได้ offer"],["rejected","ไม่ผ่าน"],["withdrawn","ถอนตัว"]].map(([v,n])=>`<option value="${v}" ${j.outcome===v?"selected":""}>${n}</option>`).join("")}</select>
+    <label for="nOut">ผลลัพธ์</label><select id="nOut"><option value="">—</option>${[["offer","ได้ offer"],["rejected","ไม่ผ่าน"],["withdrawn","ถอนตัว"],["expired","ประกาศปิดรับ"]].map(([v,n])=>`<option value="${v}" ${j.outcome===v?"selected":""}>${n}</option>`).join("")}</select>
     <div class="row"><button id="nSave" class="pri">บันทึก</button><span class="sp"></span><button class="danger jDelX">ลบตำแหน่งนี้</button></div>`;
   openSheet("ตำแหน่ง",`<div class="hero"><div class="tl ring" style="--k:var(${k[2]})">${logoBox(c)}</div><div><div class="co">${esc(c.name)}${j.location?" · "+esc(j.location):""}</div><h2>${esc(j.title)}</h2>
   <div class="row"><span class="chip k" style="--k:var(${k[2]})">Fit ${esc(f||"–")} · ${k[1]}</span><span class="chip ${c.tier==="S"?"s":""}">Tier ${esc(c.tier||"U")}</span><span class="chip">${esc(j.lang||"?")} · ${esc(LANG[j.lang]||"")}</span>${j.salary?`<span class="chip">${esc(j.salary)}</span>`:""}<span class="chip ${jobGone(j)?"":"k"}" ${j.status==="open"?'style="--k:var(--c1)"':""}>${esc(jobStatTxt(j))}</span>${/^https:\/\//.test(j.url||"")&&j.stage!=="closed"?`<button id="jChk" ${st.checking?"disabled":""}>เช็คสถานะ</button>`:""}</div>
@@ -1577,7 +1589,7 @@ render();
   const ready={};const mark=(k,s)=>{if(s&&s.metadata&&s.metadata.fromCache)return;ready[k]=1;if(ready.co&&ready.jobs&&ready.bank&&ready.set)checkSync()};
   const cl=v=>JSON.parse(JSON.stringify(v||{}));
   db.collection("companies").onSnapshot(s=>{clearTimeout(timer);const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));Object.values(st.co).forEach(c=>{if(c.enriching&&o[c.id])o[c.id].enriching=o[c.id].enriching||c.enriching});st.co=o;later();mark("co",s)},err);
-  db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s)},err);
+  db.collection("jobs").onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=cl(d.data()));st.jobs=o;later();mark("jobs",s);if(!st.swept&&!(s.metadata&&s.metadata.fromCache)){st.swept=1;setTimeout(()=>sweepGone(),1500)}},err);
   db.doc("profile/bank").onSnapshot(s=>{mark("bank",s);const a=document.activeElement;if(a&&a.id==="bTxt")return;st.bank=s.exists?(s.data().text||""):"";if(st.view==="profile")renderBank()},err);
   db.doc("profile/settings").onSnapshot(s=>{st.settings=s.exists?cl(s.data()):{};mark("set",s);
     if(mcp&&!st.autoChk&&!(s.metadata&&s.metadata.fromCache)){st.autoChk=1;const last=st.settings.lastCheck?new Date(st.settings.lastCheck):0;
