@@ -302,15 +302,43 @@ h3{font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin
 .rs .ed{margin-bottom:12px}.rs .ed .jt b{font-size:14px}.rs .ed p{font-size:12px;color:#111;margin-top:3px}
 .rs .lu{position:absolute;right:64px;bottom:34px;font-family:'Times New Roman',Times,serif;font-style:italic;color:#7a7a7a;font-size:12px}
 .rs.letter .body{max-width:880px;margin-top:56px;font-size:17px;line-height:1.75;color:#222;white-space:pre-wrap}
+
+.tlw{flex:1;overflow:auto;padding:14px 16px 24px}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;border:1px solid var(--line);padding:12px 16px;margin-bottom:14px;background:var(--stone)}
+.plan .pk{display:flex;gap:10px;align-items:center}.plan .pk b{font-size:34px;font-weight:300;line-height:1}.plan .pk span{font-size:11px;color:var(--muted);line-height:1.35}
+.plan ol{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.plan li{font-size:12px;border:1px solid var(--line);padding:4px 8px;background:var(--bg)}.plan li i{font-style:normal;display:block;font-size:10px;color:var(--muted)}
+.plan li.past{opacity:.45}.plan li.next{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--c1)}.plan .note{grid-column:1/-1;margin:0;font-size:12px}.plan .warn{color:var(--c4)}
+.gantt{border:1px solid var(--line);min-width:760px}.gr{display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line);min-height:34px}.gr.gh{border-top:0;min-height:40px;position:sticky;top:-14px;background:var(--bg);z-index:3}
+.gr[data-jid]{cursor:pointer}.gr[data-jid]:hover{background:var(--stone)}.gr.gone .gl,.gr.gone .bar{opacity:.4}
+.gl{display:flex;gap:8px;align-items:center;padding:4px 10px;border-right:1px solid var(--line);min-width:0}.gl .lg{width:24px;flex:none}.gl span{min-width:0}.gl b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{position:relative;overflow:hidden}.gg{padding:4px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);background:var(--stone)}
+.zb{position:absolute;top:0;bottom:0}.zb.z1,.zl.z1{background:color-mix(in srgb,var(--c1) 6%,transparent)}.zb.z2,.zl.z2{background:color-mix(in srgb,var(--c1) 12%,transparent)}.zb.z3,.zl.z3{background:color-mix(in srgb,var(--c3) 12%,transparent)}.zb.z4,.zl.z4{background:color-mix(in srgb,var(--c4) 12%,transparent)}
+.zl{position:absolute;top:0;height:16px;font-size:10px;line-height:16px;padding-left:4px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.mg{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}.ml{position:absolute;top:20px;font-size:10.5px;color:var(--muted);padding-left:4px;white-space:nowrap}
+.td{position:absolute;top:0;bottom:0;border-left:2px solid var(--c4);z-index:2}.tdl{position:absolute;bottom:2px;transform:translateX(-50%);font-size:9.5px;background:var(--c4);color:#fff;padding:0 4px;z-index:2}
+.bar{position:absolute;top:11px;height:12px;z-index:1}.bar.pj{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 4px,transparent 4px 8px)!important;outline:1px dashed var(--c1);outline-offset:-1px}
+.bar.pj.start{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 45%,transparent) 0 4px,transparent 4px 8px)!important;outline-color:var(--muted)}
+.ms{position:absolute;top:10px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--ink);z-index:2}.ms.goal{background:var(--c1)}.ms.iv{background:var(--c3);outline:2px solid var(--bg)}
+.gx{position:absolute;right:6px;top:9px;font-size:10px;color:var(--muted);z-index:2}
+.glg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;color:var(--muted)}.glg span{display:flex;align-items:center;gap:6px}.glg i{width:14px;height:8px;display:inline-block}
+.glg i.pj{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c1) 55%,transparent) 0 3px,transparent 3px 6px);outline:1px dashed var(--c1)}.glg i.dm{width:9px;height:9px;transform:rotate(45deg);background:var(--c3)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}.cm h3{margin:0 0 6px;font-size:14px;font-weight:500}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}.wh{font-size:10.5px;color:var(--muted);padding:3px 5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd{overflow:hidden;min-height:78px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;display:flex;flex-direction:column;gap:2px;min-width:0}.cd.x{background:var(--stone)}
+.cd.z2{background:color-mix(in srgb,var(--c1) 6%,transparent)}.cd.z3{background:color-mix(in srgb,var(--c3) 7%,transparent)}.cd.z4{background:color-mix(in srgb,var(--c4) 7%,transparent)}
+.cd.today{outline:2px solid var(--c4);outline-offset:-2px}.dn{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.dn .sc{font-style:normal;color:var(--mk)}
+.ev{font-size:10px;line-height:1.25;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--muted);background:var(--bg)}.ev[data-jid]{cursor:pointer}
+.ev.iv{border-color:var(--c3);font-weight:600}.ev.ap{border-color:var(--c2)}.ev.pr{border-color:var(--pu)}.ev.in{border-color:var(--c3)}.ev.nw{border-color:var(--c1)}.ev.cl{border-color:var(--line);color:var(--muted)}
+.ev.pj,.ev.pl{border-left-style:dashed;color:var(--muted)}.ev.gl{border-color:var(--c1);font-weight:600}.ev.bad{border-color:var(--c4);color:var(--c4)}.more{font-size:10px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="map/maplibre-gl.css">
 </head>
 <body>
 <header>
   <div class="mark">CAREER</div>
-  <div class="sub"><b id="hsub">Career Tiers</b><span>เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
+  <div class="sub"><b id="hsub">Career Tiers</b><span id="hgoal">เป้าหมาย: เริ่มงานใหม่ Q1 2027 · Bangkok</span></div>
   <div class="sp"></div>
-  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
+  <nav class="seg" aria-label="มุมมอง"><button data-v="funnel">Funnel</button><button data-v="flow">Flow</button><button data-v="time">Timeline</button><button data-v="market">Market</button><button data-v="tiers">Tiers</button><button data-v="map">Map</button><button data-v="loc">Location</button><button data-v="profile">Profile</button></nav>
 </header>
 <div id="fb"></div>
 <main id="view" aria-live="polite"></main>
@@ -422,13 +450,14 @@ const delDoc=(col,id)=>db&&db.collection(col).doc(id).delete().catch(()=>toast("
 /* ---------- routing ---------- */
 function setView(v){st.view=v;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render()}
 document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","market","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["funnel","flow","time","market","tiers","map","loc","profile","bank"].includes(h)&&(h==="bank"?"profile":h)!==st.view){st.view=h==="bank"?"profile":h;render()}});
 function render(){
   hideTip();
   document.querySelectorAll("nav [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===st.view));
   const js=Object.values(st.jobs),cs=Object.values(st.co);
   $("#hsub").textContent=`${cs.length} บริษัท · ${js.filter(j=>j.stage==="radar").length} ตำแหน่งใน Radar · ${js.filter(j=>["applied","interview"].includes(j.stage)).length} กำลังดำเนินการ`;
-  if(st.view==="flow")renderFlow();else if(st.view==="market")renderMarket();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="profile")renderBank();else renderFunnel();
+  $("#hgoal")&&($("#hgoal").textContent=goalTxt());
+  if(st.view==="flow")renderFlow();else if(st.view==="time")renderTimeline();else if(st.view==="market")renderMarket();else if(st.view==="tiers")renderTiers();else if(st.view==="map")renderMap();else if(st.view==="loc")renderLoc();else if(st.view==="profile")renderBank();else renderFunnel();
   if(st.sync&&db)offerSync();
 }
 
@@ -808,6 +837,80 @@ async function checkMarket(L){
   catch(e){sfx("err");toast(mcpErr(e))}
   renderMarket();
 }
+
+/* ---------- timeline: gantt + calendar ---------- */
+const DAY=864e5,d0=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x},addD=(t,n)=>new Date(+d0(t)+n*DAY),addM=(t,n)=>{const x=d0(t);x.setMonth(x.getMonth()+n);return x};
+const ymd=t=>{const x=d0(t);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const dmyY=t=>t?new Date(t).toLocaleDateString("th-TH-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"}):"";
+function goal(){const s=st.settings||{},from=d0(s.goalFrom||"2026-12-07"),notice=+s.notice||30;
+  const m1=addM(from,1),m3=addM(from,3),m6=addM(from,6);
+  const offer=addD(m3,-notice),finalIv=addD(offer,-7),firstIv=addD(offer,-28),apply=addD(firstIv,-14);
+  return {from,notice,m1,m3,m6,plan:[["ส่งใบสมัครชุดหลักให้ครบ",apply],["เริ่มสัมภาษณ์รอบแรก",firstIv],["สัมภาษณ์รอบสุดท้าย",finalIv],["ได้ offer / เซ็นสัญญา",offer],[`เริ่มงานใหม่ (แจ้งออก ${notice} วัน)`,m3]]}}
+function goalTxt(){const g=goal();return `เป้าหมาย: ได้งานใหม่ภายใน ${dmyY(g.m3)} · เร็วสุด ${dmyY(g.m1)} · ช้าสุด ${dmyY(g.m6)}`}
+const TLC={radar:"var(--muted)",prepared:"var(--pu)",applied:"var(--c2)",interview:"var(--c3)",closed:"var(--line)"};
+function segsOf(j,g){const S=j.stageAt||{},r=d0(S.radar||j.createdAt||Date.now()),today=d0(Date.now()),order=["radar","prepared","applied","interview","closed"];
+  const pts=order.map(k=>[k,k==="radar"?r:(S[k]?d0(S[k]):null)]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);const seg=[];
+  pts.forEach(([k,t],i)=>{if(k==="closed")return;const end=pts[i+1]?pts[i+1][1]:today;seg.push({k,a:t,b:+end===+t?addD(t,1):end})});
+  const proj=[];if(j.stage!=="closed"){let t=today;
+    if(j.stage==="applied"){const iv=addD(d0(S.applied||t),14);proj.push({k:"interview",a:t,b:iv<t?addD(t,7):iv,lab:"คาดได้สัมภาษณ์"});t=proj[proj.length-1].b}
+    if(j.stage==="applied"||j.stage==="interview"){const o=j.stage==="interview"?addD(d0(S.interview||t),21):addD(t,21);const oo=o<=t?addD(t,7):o;proj.push({k:"offer",a:t,b:oo,lab:"คาดได้ผล / offer"});proj.push({k:"start",a:oo,b:addD(oo,g.notice),lab:"แจ้งออก → เริ่มงาน"})}}
+  return {seg,proj}}
+function renderTimeline(){
+  const g=goal(),H=st.tlH||(st.tlH=+lsGet("cc-tlh",3)||3),mode=st.tlMode||(st.tlMode=lsGet("cc-tlmode","gantt"));
+  $("#fb").innerHTML=`<div class="seg"><button data-tm="gantt" class="${mode==="gantt"?"on":""}">Gantt</button><button data-tm="cal" class="${mode==="cal"?"on":""}">Calendar</button></div><span class="div"></span>
+   <span>มองล่วงหน้า</span><div class="seg">${[1,3,6].map(n=>`<button data-th="${n}" class="${H===n?"on":""}">${n} เดือน</button>`).join("")}</div><span class="div"></span>
+   <label class="sortc">เริ่มนับจาก<input id="gFrom" type="date" value="${ymd(g.from)}" style="width:auto;min-height:28px"></label>
+   <label class="sortc">แจ้งออกล่วงหน้า<select id="gNotice">${[30,45,60,90].map(n=>`<option value="${n}" ${g.notice===n?"selected":""}>${n} วัน</option>`).join("")}</select></label>
+   ${mode==="gantt"?`<span class="div"></span><label class="sortc"><input id="tlR" type="checkbox" ${st.tlRadar!==false?"checked":""} style="width:auto"> แสดง Radar</label>`:""}`;
+  $("#fb").querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{st.tlMode=b.dataset.tm;lsSet("cc-tlmode",st.tlMode);renderTimeline()});
+  $("#fb").querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{st.tlH=+b.dataset.th;lsSet("cc-tlh",b.dataset.th);renderTimeline()});
+  const saveS=o=>{st.settings=Object.assign({},st.settings,o,{updatedAt:now()});save("profile","settings",st.settings);render()};
+  $("#gFrom").onchange=e=>e.target.value&&saveS({goalFrom:e.target.value});$("#gNotice").onchange=e=>saveS({notice:+e.target.value});
+  $("#tlR")&&($("#tlR").onchange=e=>{st.tlRadar=e.target.checked;renderTimeline()});
+  $("#view").innerHTML=`<div class="tlw">${planCard(g)}${mode==="cal"?calHtml(g,H):ganttHtml(g,H)}</div>`;
+  $("#view").querySelectorAll("[data-jid]").forEach(el=>el.onclick=()=>openJob(el.dataset.jid));
+}
+function planCard(g){const today=d0(Date.now()),left=Math.round((g.m3-today)/DAY),js=Object.values(st.jobs);
+  const act=js.filter(j=>["applied","interview"].includes(j.stage)).length,prep=js.filter(j=>j.stage==="prepared").length,rad=js.filter(j=>j.stage==="radar"&&!jobGone(j)).length;
+  const nx=g.plan.find(p=>p[1]>=today);
+  return `<div class="plan"><div class="pk"><b>${left>0?left:0}</b><span>วันถึงเป้า 3 เดือน<br>${dmyY(g.m3)}</span></div>
+  <ol>${g.plan.map(([n,t])=>`<li class="${t<today?"past":nx&&nx[1]===t?"next":""}"><i>${dmyY(t)}</i>${esc(n)}</li>`).join("")}</ol>
+  <p class="note">นับย้อนจากวันเริ่มงานเป้าหมาย: แจ้งออก ${g.notice} วัน · ตัดสินใจรับ offer ก่อนนั้น · สัมภาษณ์มักใช้ 3–4 สัปดาห์ · ตอนนี้ส่งแล้ว/สัมภาษณ์ <b>${act}</b> · เตรียมเอกสาร <b>${prep}</b> · ใน Radar <b>${rad}</b>${nx&&nx[1]-today<14*DAY&&act<5?` · <b class="warn">อีก ${Math.max(0,Math.round((nx[1]-today)/DAY))} วันถึง “${esc(nx[0])}” ควรส่งใบสมัครเพิ่ม</b>`:""}</p></div>`}
+function ganttHtml(g,H){
+  const today=d0(Date.now()),end=addM(g.from,H),start=addD(d0(Math.min(+g.from,+today)),-21),days=(end-start)/DAY,X=t=>Math.max(0,Math.min(100,(d0(t)-start)/DAY/days*100));
+  const W=(a,b)=>Math.max(.4,X(b)-X(a));
+  const months=[];for(let m=new Date(start.getFullYear(),start.getMonth()+1,1);m<end;m.setMonth(m.getMonth()+1))months.push(new Date(m));
+  const zones=[[g.from,g.m1,"z1","เร็วสุด"],[g.m1,g.m3,"z2","เป้าหมาย"],[g.m3,g.m6,"z3","ยังโอเค"],[g.m6,addM(g.m6,6),"z4","เริ่มเหนื่อย"]].filter(z=>z[0]<end);
+  const bg=`${zones.map(([a,b,c])=>`<div class="zb ${c}" style="left:${X(a)}%;width:${W(a,b<end?b:end)}%"></div>`).join("")}${months.map(m=>`<div class="mg" style="left:${X(m)}%"></div>`).join("")}<div class="td" style="left:${X(today)}%"></div>`;
+  const head=`<div class="gr gh"><div class="gl"></div><div class="gt">${zones.map(([a,b,c,n])=>`<div class="zl ${c}" style="left:${X(a)}%;width:${W(a,b<end?b:end)}%">${n}</div>`).join("")}${months.map(m=>`<span class="ml" style="left:${X(m)}%">${m.toLocaleDateString("th-TH-u-ca-gregory",{month:"short",year:"numeric"})}</span>`).join("")}<span class="tdl" style="left:${X(today)}%">วันนี้</span></div></div>`;
+  const planRow=`<div class="gr"><div class="gl"><b>แผนย้อนกลับ</b><small>จากเป้า 3 เดือน</small></div><div class="gt">${bg}${g.plan.map(([n,t],i)=>t>=start&&t<=end?`<span class="ms ${i===4?"goal":""}" style="left:${X(t)}%" title="${esc(n)} · ${dmyY(t)}"></span>`:"").join("")}</div></div>`;
+  const ord={interview:0,applied:1,prepared:2,radar:3,closed:4},js=Object.values(st.jobs).filter(j=>j.stage!=="closed"||(j.stageAt&&j.stageAt.closed&&d0(j.stageAt.closed)>=start)).filter(j=>st.tlRadar!==false||j.stage!=="radar")
+    .sort((a,b)=>ord[a.stage]-ord[b.stage]||jobFit(b)-jobFit(a));
+  let grp="";const rows=js.map(j=>{const c=coOf(j),{seg,proj}=segsOf(j,g),gn=STAGES.find(s=>s[0]===j.stage);
+    const hdr=grp!==j.stage?(grp=j.stage,`<div class="gg">${esc(gn?gn[1]:j.stage)} · ${js.filter(x=>x.stage===j.stage).length}</div>`):"";
+    const iv=j.interviewAt&&new Date(j.interviewAt)>=start&&new Date(j.interviewAt)<=end?`<span class="ms iv" style="left:${X(j.interviewAt)}%" title="สัมภาษณ์ ${esc(new Date(j.interviewAt).toLocaleString("th-TH-u-ca-gregory"))}"></span>`:"";
+    return hdr+`<div class="gr ${jobGone(j)?"gone":""}" data-jid="${esc(j.id)}"><div class="gl">${logoBox(c)}<span><b>${esc(c.name)}</b><small>${esc(j.title)}</small></span></div><div class="gt">${bg}
+      ${seg.filter(x=>x.b>start).map(x=>`<span class="bar" style="left:${X(x.a)}%;width:${W(x.a,x.b)}%;background:${TLC[x.k]}" title="${esc((STAGES.find(s=>s[0]===x.k)||[])[1]||x.k)} ${dmyY(x.a)}–${dmyY(x.b)}"></span>`).join("")}
+      ${proj.map(x=>x.a<end?`<span class="bar pj ${x.k}" style="left:${X(x.a)}%;width:${W(x.a,x.b<end?x.b:end)}%" title="${esc(x.lab)} ~${dmyY(x.b)}"></span>`:"").join("")}${iv}${jobGone(j)?`<span class="gx">ปิดรับแล้ว</span>`:""}</div></div>`}).join("");
+  return `<div class="gantt">${head}${planRow}${rows||`<div class="empty">ยังไม่มีตำแหน่งบนบอร์ด</div>`}</div>
+   <div class="glg"><span><i style="background:var(--muted)"></i>Radar</span><span><i style="background:var(--pu)"></i>Prepared</span><span><i style="background:var(--c2)"></i>Applied</span><span><i style="background:var(--c3)"></i>Interview</span><span><i class="pj"></i>คาดการณ์ (สัมภาษณ์ ~2 สัปดาห์หลังส่ง · ผล ~3 สัปดาห์ · แจ้งออก ${g.notice} วัน)</span><span><i class="dm"></i>นัดสัมภาษณ์ / milestone</span></div>`}
+function calEvents(g){const E=[],add=(t,k,txt,jid)=>t&&E.push({t:d0(t),k,txt,jid});
+  Object.values(st.jobs).forEach(j=>{const c=coOf(j),n=`${c.name} · ${j.title}`,S=j.stageAt||{};
+    if(j.interviewAt)add(j.interviewAt,"iv",`สัมภาษณ์ ${new Date(j.interviewAt).toLocaleTimeString("th-TH-u-ca-gregory",{hour:"2-digit",minute:"2-digit"})} · ${n}`,j.id);
+    if(S.applied)add(S.applied,"ap","ส่งใบสมัคร · "+n,j.id);if(S.interview)add(S.interview,"in","เข้าขั้นสัมภาษณ์ · "+n,j.id);
+    if(S.prepared)add(S.prepared,"pr","เตรียมเอกสาร · "+n,j.id);if(S.closed)add(S.closed,"cl",(j.outcome==="offer"?"ได้ offer · ":"ปิด · ")+n,j.id);
+    if(j.autoAt)add(j.autoAt,"nw","เจอตำแหน่งใหม่ · "+n,j.id);
+    if(j.stage!=="closed"){const {proj}=segsOf(j,g);proj.forEach(p=>p.k!=="start"&&add(p.b,"pj","คาด: "+p.lab+" · "+n,j.id))}});
+  g.plan.forEach(([n,t],i)=>add(t,i===4?"gl":"pl","แผน: "+n));add(g.m1,"gl","เร็วสุด 1 เดือน");add(g.m6,"bad","ช้าสุด 6 เดือน (หลังจากนี้เริ่มเหนื่อย)");
+  return E}
+function calHtml(g,H){const E=calEvents(g),today=d0(Date.now()),first=new Date(today.getFullYear(),today.getMonth(),1),wd=["จ","อ","พ","พฤ","ศ","ส","อา"];
+  const scan=t=>{const x=d0(t);return x>=d0("2026-12-10")&&(x.getDate()-1)%3===0&&x.getDate()<=31};
+  return `<div class="cal">${Array.from({length:H},(_,mi)=>{const m=new Date(first.getFullYear(),first.getMonth()+mi,1),dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),off=(m.getDay()+6)%7;
+    const cells=[];for(let i=0;i<off;i++)cells.push(`<div class="cd x"></div>`);
+    for(let d=1;d<=dim;d++){const t=new Date(m.getFullYear(),m.getMonth(),d),ev=E.filter(e=>+e.t===+t),zone=t<g.from?"":t<=g.m1?"z1":t<=g.m3?"z2":t<=g.m6?"z3":"z4";
+      cells.push(`<div class="cd ${zone} ${+t===+today?"today":""}"><div class="dn">${d}${scan(t)?`<i class="sc" title="สแกนตำแหน่งอัตโนมัติ 07:47">⟳</i>`:""}</div>${ev.slice(0,4).map(e=>`<div class="ev ${e.k}" ${e.jid?`data-jid="${esc(e.jid)}"`:""} title="${esc(e.txt)}">${esc(e.txt)}</div>`).join("")}${ev.length>4?`<div class="more">+${ev.length-4}</div>`:""}</div>`)}
+    return `<section class="cm"><h3>${m.toLocaleDateString("th-TH-u-ca-gregory",{month:"long",year:"numeric"})}</h3><div class="cg">${wd.map(w=>`<div class="wh">${w}</div>`).join("")}${cells.join("")}</div></section>`}).join("")}</div>
+  <div class="glg"><span><i style="background:var(--c3)"></i>สัมภาษณ์</span><span><i style="background:var(--c2)"></i>ส่งใบสมัคร</span><span><i style="background:var(--pu)"></i>เตรียมเอกสาร</span><span><i style="background:var(--c1)"></i>เจอตำแหน่งใหม่ / เป้าหมาย</span><span><i class="pj"></i>คาดการณ์ / แผน</span><span>⟳ สแกนอัตโนมัติทุก 3 วัน</span></div>`}
 
 /* ---------- map: 9-box + pay vs market ---------- */
 const TS={S:100,A:75,B:50,C:25,U:45};
@@ -1437,7 +1540,7 @@ function localDB(){
 const localDownloads={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/html"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}};
 
 /* ---------- boot ---------- */
-const h0=location.hash.slice(1);if(["funnel","flow","market","tiers","map","loc","profile","bank"].includes(h0))st.view=h0==="bank"?"profile":h0;
+const h0=location.hash.slice(1);if(["funnel","flow","time","market","tiers","map","loc","profile","bank"].includes(h0))st.view=h0==="bank"?"profile":h0;
 render();
 (async()=>{
   const timer=setTimeout(()=>{if(!Object.keys(st.co).length)toast("ยังโหลดข้อมูลไม่ได้ — ข้อมูลอาจยังไม่อัปเดต")},10000);
